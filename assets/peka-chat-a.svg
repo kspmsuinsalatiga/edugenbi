@@ -1,25 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="1120" viewBox="0 0 600 1120" role="img" aria-label="Chat A · akun resmi simulasi Bank Indonesia">
- <defs>
-  <pattern id="wall" width="76" height="76" patternUnits="userSpaceOnUse"><path d="M10 13 q8 -8 16 0 q-8 8 -16 0 M48 48 q9 -9 18 0 q-9 9 -18 0" fill="none" stroke="#d5cfc3" stroke-width="2" opacity=".34"/></pattern>
-  <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#66716b" flood-opacity=".17"/></filter>
- </defs>
- <rect width="600" height="1120" fill="#ece6dc"/><rect y="145" width="600" height="875" fill="url(#wall)"/>
- <rect width="600" height="42" fill="#075e54"/>
- <text x="28" y="28" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#fff">09:41</text>
- <g fill="#fff" opacity=".95"><rect x="500" y="17" width="7" height="12" rx="2"/><rect x="511" y="13" width="7" height="16" rx="2"/><rect x="522" y="9" width="7" height="20" rx="2"/><rect x="542" y="13" width="28" height="15" rx="4" fill="none" stroke="#fff" stroke-width="2"/><rect x="570" y="17" width="4" height="7" rx="1"/></g>
- <rect y="42" width="600" height="103" fill="#0b7165"/>
- <text x="24" y="105" font-family="Arial, sans-serif" font-size="33" font-weight="400" fill="#fff">‹</text>
- <circle cx="59" cy="91" r="29" fill="#f0e4c6"/><circle cx="59" cy="91" r="23" fill="#1e5b50"/><text x="59" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#f8f1dd">BI</text>
- <text x="104" y="82" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#fff">Bank Indonesia</text>
- <g transform="translate(278 78)"><circle r="13" fill="#1f9de0"/><path d="M-6 0 L-1 5 L8 -5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
- <text x="104" y="112" font-family="Arial, sans-serif" font-size="15" fill="#d8eee9">akun bisnis resmi · simulasi</text>
- <rect x="238" y="158" width="124" height="30" rx="15" fill="#fff" opacity=".88"/>
- <text x="300" y="178" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#67777c">HARI INI</text>
- <g filter="url(#shadow)"><rect x="25" y="205" width="520" height="110" rx="16" fill="#ffffff"/><path d="M 42 293 l -17 7 l 17 8 z" fill="#ffffff"/><text x="43" y="241" font-family="Arial, sans-serif" font-size="22" fill="#263238">Selamat siang. Terima kasih sudah</text><text x="43" y="268" font-family="Arial, sans-serif" font-size="22" fill="#263238">menghubungi layanan informasi Bank</text><text x="43" y="295" font-family="Arial, sans-serif" font-size="22" fill="#263238">Indonesia. Ada yang bisa kami bantu?</text><text x="460" y="303" font-family="Arial, sans-serif" font-size="14" fill="#819096">09.15</text></g><g filter="url(#shadow)"><rect x="145" y="330" width="430" height="82" rx="16" fill="#d9fdd3"/><path d="M 558 390 l 17 7 l -17 8 z" fill="#d9fdd3"/><text x="163" y="366" font-family="Arial, sans-serif" font-size="22" fill="#263238">Saya ingin memastikan informasi</text><text x="163" y="393" font-family="Arial, sans-serif" font-size="22" fill="#263238">QRIS Antarnegara.</text><text x="490" y="400" font-family="Arial, sans-serif" font-size="14" fill="#819096">09.16</text><text x="533" y="400" font-family="Arial, sans-serif" font-size="15" fill="#42a5a0">✓✓</text></g><g filter="url(#shadow)"><rect x="25" y="425" width="520" height="110" rx="16" fill="#ffffff"/><path d="M 42 513 l -17 7 l 17 8 z" fill="#ffffff"/><text x="43" y="461" font-family="Arial, sans-serif" font-size="22" fill="#263238">Informasi QRIS dapat dipelajari melalui</text><text x="43" y="488" font-family="Arial, sans-serif" font-size="22" fill="#263238">kanal resmi Bank Indonesia. Pastikan</text><text x="43" y="515" font-family="Arial, sans-serif" font-size="22" fill="#263238">alamat situsnya benar.</text><text x="460" y="523" font-family="Arial, sans-serif" font-size="14" fill="#819096">09.17</text></g><g filter="url(#shadow)"><rect x="25" y="548" width="520" height="76" rx="16" fill="#ffffff"/><path d="M 42 602 l -17 7 l 17 8 z" fill="#ffffff"/><text x="43" y="584" font-family="Arial, sans-serif" font-size="22" fill="#1675b7">https://www.bi.go.id</text><text x="460" y="612" font-family="Arial, sans-serif" font-size="14" fill="#819096">09.17</text></g><g filter="url(#shadow)"><rect x="25" y="638" width="520" height="135" rx="16" fill="#ffffff"/><path d="M 42 751 l -17 7 l 17 8 z" fill="#ffffff"/><text x="43" y="674" font-family="Arial, sans-serif" font-size="22" fill="#263238">Untuk keamanan, BI tidak pernah</text><text x="43" y="701" font-family="Arial, sans-serif" font-size="22" fill="#263238">meminta PIN, OTP, atau kata sandi</text><text x="43" y="728" font-family="Arial, sans-serif" font-size="22" fill="#263238">melalui pesan. Jaga data rahasia Anda.</text><text x="460" y="761" font-family="Arial, sans-serif" font-size="14" fill="#819096">09.18</text></g>
- <rect x="0" y="1018" width="600" height="102" fill="#f5f3ee"/>
- <rect x="18" y="1036" width="458" height="58" rx="29" fill="#fff" stroke="#e4e4df"/>
- <text x="47" y="1072" font-family="Arial, sans-serif" font-size="19" fill="#9aa5a5">Ketik pesan</text>
- <circle cx="535" cy="1065" r="30" fill="#008f78"/>
- <path d="M525 1052 L545 1065 L525 1078 Z" fill="#fff"/>
- <text x="300" y="1110" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#7b8584">SIMULASI EDUKASI GENBI</text>
- </svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="941" height="1672" viewBox="0 0 941 1672" role="img" aria-label="Simulasi percakapan WhatsApp Bank Indonesia">
+<defs>
+ <linearGradient id="head" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08745f"/><stop offset="1" stop-color="#075c4d"/></linearGradient>
+ <pattern id="wall" width="128" height="128" patternUnits="userSpaceOnUse">
+  <g fill="none" stroke="#d8cbbd" stroke-width="4" opacity=".42">
+   <circle cx="25" cy="22" r="15"/><path d="M80 12l8 17 18 3-13 13 3 18-16-9-16 9 3-18-13-13 18-3z"/>
+   <path d="M17 94q15-25 30 0q-15 22-30 0zm70-22l23 10-12 20-22-9z"/>
+   <circle cx="111" cy="111" r="8"/><path d="M50 55l15 12-15 12-15-12z"/>
+  </g>
+ </pattern>
+ <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<rect width="941" height="1672" fill="#f4eade"/>
+<rect y="210" width="941" height="1462" fill="url(#wall)"/>
+<rect width="941" height="210" fill="url(#head)"/>
+<text x="42" y="50" fill="white" font-family="Arial,sans-serif" font-size="31" font-weight="700">09.17</text>
+<g fill="none" stroke="white" stroke-width="5" stroke-linecap="round"><path d="M716 42h5m9-9v9m9-16v16m9-25v25"/><path d="M790 36q26-28 52 0m-40 10q14-15 28 0m-15 12h2"/></g>
+<rect x="824" y="24" width="73" height="29" rx="8" fill="none" stroke="white" stroke-width="3"/><rect x="897" y="32" width="5" height="13" rx="2" fill="white"/><text x="834" y="46" fill="white" font-size="22" font-weight="700" font-family="Arial,sans-serif">85%</text>
+<path d="M63 136H28m0 0 26-24m-26 24 26 24" fill="none" stroke="white" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="162" cy="137" r="50" fill="#1256a5" stroke="#ffffff" stroke-width="3"/>
+<text x="162" y="151" text-anchor="middle" fill="#fff" font-size="39" font-weight="700" font-family="Georgia,serif">BI</text>
+<text x="238" y="133" fill="white" font-family="Arial,sans-serif" font-size="40" font-weight="700">Bank Indonesia</text>
+<path d="M596 102l18 5 8 18-8 18-18 5-18-5-8-18 8-18z" fill="#1fc65b"/><path d="M580 124l10 9 17-20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="238" y="178" fill="#e8f7f1" font-family="Arial,sans-serif" font-size="29">Online</text>
+<g fill="white"><rect x="655" y="120" width="48" height="37" rx="6"/><path d="M704 129l28-15v50l-28-14z"/><path d="M784 122q-7 4-7 14 6 31 38 39 13 2 17-7l-15-12-10 8q-11-5-17-16l8-10z"/></g>
+<circle cx="884" cy="137" r="5"/><circle cx="884" cy="157" r="5"/><circle cx="884" cy="177" r="5"/>
+<rect x="388" y="234" width="165" height="69" rx="28" fill="#dceaf3" stroke="#d1dfe7" stroke-width="2"/>
+<text x="470" y="280" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" fill="#263746">Hari ini</text>
+<rect x="33" y="342" width="704" height="840" rx="34" fill="#ad9d8f" opacity=".13" filter="url(#shadow)"/>
+<path d="M34 356q0-18 21-18h648q35 0 35 36v805q0 35-35 35H88q-54 0-54-45z" fill="#fff"/>
+<text font-family="Arial,sans-serif" font-size="38" font-weight="400" fill="#101418"><tspan x="78" y="402">Selamat pagi, #SobatBI!</tspan><tspan x="78" y="451"></tspan><tspan x="78" y="500">Dalam rangka edukasi literasi</tspan><tspan x="78" y="549">keuangan, Bank Indonesia</tspan><tspan x="78" y="598">mengadakan program Bijak</tspan><tspan x="78" y="647">Bertransaksi Digital.</tspan><tspan x="78" y="696"></tspan><tspan x="78" y="745">Kami mengajak masyarakat untuk</tspan><tspan x="78" y="794">meningkatkan pemahaman</tspan><tspan x="78" y="843">mengenai keamanan transaksi</tspan><tspan x="78" y="892">digital.</tspan><tspan x="78" y="941"></tspan><tspan x="78" y="990">Informasi selengkapnya dapat</tspan><tspan x="78" y="1039">diakses melalui situs resmi:</tspan><tspan x="78" y="1088"></tspan><tspan x="78" y="1137">https://www.bi.go.id</tspan></text>
+<text x="680" y="1153" font-family="Arial,sans-serif" font-size="28" fill="#75818b">09.15</text>
+
+<rect x="21" y="1530" width="760" height="105" rx="54" fill="#fff" stroke="#e1d8d0" stroke-width="2"/>
+<circle cx="82" cy="1582" r="31" fill="none" stroke="#7c858e" stroke-width="5"/><circle cx="73" cy="1575" r="4" fill="#7c858e"/><circle cx="92" cy="1575" r="4" fill="#7c858e"/><path d="M67 1590q15 17 30 0" fill="none" stroke="#7c858e" stroke-width="4" stroke-linecap="round"/>
+<text x="144" y="1595" fill="#858c94" font-family="Arial,sans-serif" font-size="39">Ketik pesan</text>
+<path d="M624 1561q-9-9-18 0t0 18l32 31q14 13 27 0t0-27l-29-29" fill="none" stroke="#7c858e" stroke-width="6" stroke-linecap="round"/>
+<rect x="705" y="1552" width="49" height="55" rx="9" fill="#77808a"/><circle cx="729" cy="1579" r="13" fill="none" stroke="#fff" stroke-width="4"/>
+<circle cx="859" cy="1582" r="57" fill="#08745f"/><path d="M859 1555v44m-17-23v13a17 17 0 0034 0v-13m-17 30v15m-14 0h28" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+</svg>
