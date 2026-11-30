@@ -165,7 +165,7 @@ function buildArisHostMenu(){
  return '<details class="aris-host-menu"><summary>LIHAT KATALOG LENGKAP · 37 MENU</summary><div class="aris-host-menu-groups">'+ARIS_PROJECTOR_MENU.map(group=>'<section><h4>'+group.title+'</h4>'+group.items.map(item=>'<div><span>'+item[0]+'</span><b>฿'+item[1]+'</b></div>').join('')+'</section>').join('')+'</div></details>';
 }
 
-const MISSIONS={const MISSIONS={
+const MISSIONS={
  aris:{title:'ARIS · Kantin GENBI Goes to Thailand',questions:[
   {prompt:'Atur pesanan untuk 10 orang di warung Indonesia yang berada di Thailand. Setiap anggota harus mendapat satu porsi utama. Pilih menu, periksa total baht, lalu lakukan pembayaran simulasi dari modal kelompok.',options:[{label:'Pesanan berhasil dibayar',value:'PAID'},{label:'Pembayaran belum berhasil',value:'FAILED'}],answer:'PAID',points:100,explanation:'Transaksi berhasil jika pesanan mencukupi minimal 10 porsi utama dan total belanja masih terjangkau oleh modal kelompok. Kurs simulasi: ฿1 = Rp538.'}
  ]},
