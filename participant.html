@@ -482,7 +482,7 @@ function drawArisCartSummary(){
   $('arisDockAction').textContent=portions>=10?'Bayar pesanan':'Lengkapi 10 porsi';
 }
 function showArisReceipt(receipt,points){
- arisReceipt=receipt;$('arisWorkspace').classList.add('hidden');$('arisReceipt').classList.remove('hidden');
+ arisReceipt=receipt;$('arisWorkspace').classList.add('hidden');$('arisQuickPicks').classList.add('hidden');$('arisMobileDock').classList.add('hidden');$('arisClosedView').classList.add('hidden');$('arisReceipt').classList.remove('hidden');
  const rows=Array.isArray(receipt.items)?receipt.items:[];
  $('arisReceipt').innerHTML='<div class="aris-receipt-mark">✓</div><span class="aris-kicker">TRANSAKSI BERHASIL</span><h3>Pesanan tim berhasil dibayar.</h3><p class="aris-receipt-intro">Sepuluh orang sudah mendapatkan porsi utama. Ini rincian pembayaran kelompok.</p><div class="aris-receipt-list">'+rows.map(item=>'<div><span>'+esc(item.name)+' <small>× '+Number(item.quantity)+'</small></span><b>฿'+Number(item.line_total_baht).toLocaleString('id-ID')+'</b></div>').join('')+'</div><div class="aris-receipt-total"><span>Total dibayar</span><strong>฿'+Number(receipt.total_baht).toLocaleString('id-ID')+'</strong></div><div class="aris-conversion"><div><small>Nilai Rupiah yang terkonversi</small><strong>Rp'+Number(receipt.idr_spent).toLocaleString('id-ID')+'</strong><span>฿'+Number(receipt.total_baht)+' × Rp'+Number(receipt.exchange_rate||538).toLocaleString('id-ID')+'</span></div><div><small>Sisa dari modal kelompok</small><strong>Rp'+Number(receipt.remaining_idr).toLocaleString('id-ID')+'</strong></div></div><div class="aris-receipt-foot"><span>10 orang · '+Number(receipt.meal_portions)+' porsi utama</span><b>+'+Number(points||receipt.points_awarded||100)+' poin</b></div><p class="aris-simulation-note">Pembayaran ini merupakan simulasi edukasi. Tidak ada uang sungguhan yang dipotong.</p>';
 }
@@ -505,7 +505,7 @@ function showArisClosed(){
 }
 async function renderArisCart(){async function renderArisCart(){
  arisReceipt=null;
- $('arisWorkspace').classList.remove('hidden');$('arisReceipt').classList.add('hidden');
+ $('arisWorkspace').classList.remove('hidden');$('arisQuickPicks').classList.remove('hidden');$('arisMobileDock').classList.remove('hidden');$('arisClosedView').classList.add('hidden');$('arisReceipt').classList.add('hidden');
  drawArisCategories();drawArisMenu();drawArisCartSummary();
  $('arisFeedback').textContent='Pastikan pesanan mencukupi untuk 10 orang sebelum membayar.';
  const {data,error}=await db.rpc('participant_get_aris_receipt',{p_session_id:gameContext.sessionId,p_access_token:gameContext.token});
