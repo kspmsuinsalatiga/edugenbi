@@ -81,10 +81,49 @@ body{background:#f4f3ed;color:#25372e}
 @media(max-width:650px){.top{padding:11px 13px}.wrap{padding:14px}.head h1{font-size:24px}}
 
 .aris-host-panel{grid-column:1/-1;aspect-ratio:auto;min-height:330px;border:1px solid #ffffff20;border-radius:18px;padding:clamp(22px,3vw,38px);background:linear-gradient(145deg,#244b3b,#183329);display:flex;flex-direction:column;justify-content:center;color:#f6f3e9}.aris-host-kicker{font-size:9px;font-weight:950;letter-spacing:.17em;color:#d8bd8c}.aris-host-panel h3{font-family:Georgia,serif;font-weight:500;font-size:clamp(24px,3vw,34px);letter-spacing:-.025em;margin:9px 0 19px;color:#fff9eb}.aris-host-stat{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:10px 0;border-bottom:1px solid #ffffff22}.aris-host-stat span{font-size:10px;color:#d1dfd4}.aris-host-stat strong{font-size:clamp(15px,1.8vw,23px);color:#f2dbad;text-align:right}.aris-host-panel p{font-size:10px;line-height:1.65;color:#cbd9cf;margin:16px 0 0;max-width:620px}
+
+/* GENBI color language */
+:root{--navy:#123b66;--navy2:#1d5c8c;--ink:#1d3550;--muted:#6f8190;--line:#dfe7ed;--paper:#f2f6f8;--green:#178358;--blue:#216ba5;--red:#d94e4e;--gold:#e7b638;--shadow:0 12px 32px rgba(20,54,83,.08)}
+body{background:#f2f6f8;color:#1d3550}
+.top{position:relative;background:linear-gradient(105deg,#123b66,#1d5c8c);padding:13px 22px 16px}
+.top:after{content:"";position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#216ba5 0 25%,#d94e4e 25% 50%,#e7b638 50% 75%,#178358 75% 100%)}
+.mark{background:conic-gradient(#216ba5 0 25%,#d94e4e 25% 50%,#e7b638 50% 75%,#178358 75%);color:#fff;border:2px solid #fff;border-radius:12px}
+.brand small{letter-spacing:.08em}.wrap{max-width:1500px}
+.login{border-color:#dfe7ed;border-top:4px solid #e7b638;border-radius:21px;box-shadow:0 22px 60px #173b590d}.login h1{color:#173f68}
+.field input,.field select,.game-form select{border-color:#dce6ed;border-radius:10px;background:#fcfdfe}
+.btn{background:#178358;box-shadow:0 5px 15px #17835820}.btn.blue{background:#216ba5}.btn.red{background:#d94e4e}.btn.ghost{background:#f0f5f8;color:#315b7b;border-color:#dce7ee;box-shadow:none}
+.status{background:#e8f4ec;color:#1a7953}.stat,.panel{border-color:#dfe7ed;border-radius:16px;box-shadow:0 8px 26px #1c42600b}
+.team-item{border-color:#e0e8ef;background:#fbfdfe}.game-form{background:#f5f8fa;border-color:#dfe8ef;border-radius:14px}
+.game-info{border-color:#dfe7ed;border-radius:14px}.station-top{background:#eef5f9;border:1px solid #dce8ef}.station-top strong{color:#216ba5}
+.station-stage{background:#0b2a49;color:#f6f9fc}.stage-header{background:linear-gradient(105deg,#123b66,#1d5c8c);border-bottom:1px solid #ffffff20}
+.stage-host-header .game-top .eyebrow{color:#f3cd63}.stage-host-header .game-top h3{font-weight:750;letter-spacing:-.03em}
+.stage-qr-panel,#stageRankSlot>.panel{background:linear-gradient(150deg,#123d67,#0d2d4d);border-color:#ffffff22;border-radius:20px}
+.stage-qr-panel .stage-eyebrow{color:#f2c85c}.stage-qr-panel h2{font-weight:750;letter-spacing:-.035em}
+#stageRankSlot .station-top{background:linear-gradient(105deg,#344d6b,#344b37);border-color:#e7c15e55}
+.stage-game-slot .game-question{background:#123d67;border-color:#ffffff20}.stage-game-slot .game-option{background:#1b4e75;border-color:#ffffff24}
+.stage-game-slot .game-controls .btn.blue{background:#216ba5}
+.aris-host-panel{grid-column:1/-1;aspect-ratio:auto;min-height:290px;border:1px solid #ffffff23;border-radius:18px;padding:clamp(20px,2.8vw,34px);background:linear-gradient(145deg,#123b66,#1b5984);display:flex;flex-direction:column;justify-content:center;color:#f6f9fc}
+.aris-host-kicker{font-size:9px;font-weight:950;letter-spacing:.16em;color:#f4ce64}
+.aris-host-panel h3{font-size:clamp(22px,2.4vw,31px);letter-spacing:-.035em;margin:8px 0 15px;color:#fff}
+.aris-host-stat{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:9px 0;border-bottom:1px solid #ffffff22}
+.aris-host-stat span{font-size:10px;color:#d8e6f0}.aris-host-stat strong{font-size:clamp(15px,1.8vw,23px);color:#f4ce64;text-align:right}
+.aris-host-panel p{font-size:10px;line-height:1.65;color:#d2dfeb;margin:14px 0 0;max-width:620px}
+.aris-host-menu{margin-top:14px;border:1px solid #ffffff32;border-radius:12px;background:#ffffff0b;padding:10px}
+.aris-host-menu summary{cursor:pointer;font-size:9px;font-weight:950;letter-spacing:.08em;color:#f4ce64;padding:4px 2px}
+.aris-host-menu-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:11px;max-height:38vh;overflow:auto;padding-right:5px}
+.aris-host-menu-groups section{border:1px solid #ffffff1c;border-radius:9px;padding:9px;background:#ffffff08;min-width:0}
+.aris-host-menu-groups h4{margin:0 0 7px;font-size:8px;letter-spacing:.07em;color:#f4ce64}
+.aris-host-menu-groups section>div{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid #ffffff15;font-size:8px;color:#edf5fb}
+.aris-host-menu-groups section b{white-space:nowrap;color:#f4ce64}
+@media(max-width:1000px){.main-grid{grid-template-columns:1fr}.game-layout{grid-template-columns:1fr}.attendance{grid-template-columns:1fr 230px}}
+@media(max-width:760px){.stage-lobby{grid-template-columns:1fr}.stage-qr-holder{min-width:0;width:min(100%,360px)}.stage-game-slot{grid-template-columns:1fr}.stage-game-slot .host-media-grid{grid-column:1;grid-row:auto}.stage-game-slot .game-kicker,.stage-game-slot .game-question,.stage-game-slot .game-option-list,.stage-game-slot .answer-list,.stage-game-slot .game-controls{grid-column:1}.aris-host-menu-groups{grid-template-columns:repeat(2,minmax(0,1fr));max-height:42vh}}
+@media(max-width:650px){.top{padding:10px 12px 14px}.brand{min-width:0}.brand b{font-size:12px}.brand small{font-size:7px;letter-spacing:.02em}.mark{width:35px;height:35px}.wrap{padding:13px 11px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.attendance{grid-template-columns:1fr}.att-list{grid-template-columns:1fr}.game-layout{grid-template-columns:1fr}.host-media-grid{grid-template-columns:1fr}.stage-header{grid-template-columns:1fr;padding:10px 12px}.stage-actions{justify-content:flex-end;flex-wrap:wrap}.stage-btn{font-size:9px;padding:8px 10px}.stage-lobby{padding:10px;gap:10px}.stage-qr-panel,#stageRankSlot>.panel{padding:15px}.stage-game{padding:10px}.stage-game-slot .game-question{padding:18px}.stage-game-slot .game-option-list{grid-template-columns:1fr}.stage-game-slot .host-media-item{min-height:250px;max-height:35vh}.aris-host-panel{padding:16px;min-height:230px}.aris-host-menu-groups{grid-template-columns:1fr 1fr;gap:6px}.aris-host-menu-groups section{padding:7px}.aris-host-menu-groups section>div{font-size:7px}.head h1{font-size:23px}.head{align-items:flex-start}}
+@media(max-width:390px){.team-grid{grid-template-columns:1fr}.stats{gap:6px}.stage-actions .stage-btn{padding:7px 8px}.aris-host-menu-groups{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
-<header class="top"><div class="brand"><div class="mark">G</div><div><b>GENBI MISSION</b><small>GAME MASTER CONTROL ROOM</small></div></div><nav class="nav"><a href="./">Menu utama</a><a href="./participant.html">Halaman kelompok</a><button id="logout" class="hidden">Keluar</button></nav></header>
+<header class="top"><div class="brand"><div class="mark">G</div><div><b>GENBI MISSION</b><small>GENERASI BARU INDONESIA · GAME MASTER</small></div></div><nav class="nav"><a href="./">Menu utama</a><a href="./participant.html">Halaman kelompok</a><button id="logout" class="hidden">Keluar</button></nav></header>
 <section class="login-wrap" id="loginView"><div class="login"><div class="eyebrow">AUTHORIZED FACILITATOR ONLY</div><h1>Game Master Console</h1><p>Masuk menggunakan akun fasilitator. Dari sini fasilitator mengatur check-in kelompok, menayangkan QR game, membuka ronde, memeriksa jawaban, dan memastikan poin masuk ke scoreboard tim.</p><form id="loginForm"><div class="field"><label for="email">EMAIL FASILITATOR</label><input id="email" type="email" value="genbiedu@gmail.com" readonly required></div><div class="field"><label for="password">PASSWORD</label><input id="password" type="password" placeholder="Password akun fasilitator" required></div><button class="btn" id="loginBtn" style="width:100%;padding:13px">Masuk ke Game Master →</button></form><div id="loginNotice" class="notice">Akses hanya diberikan kepada akun fasilitator yang diizinkan.</div></div></section>
 <main id="dashboard" class="wrap hidden">
  <div class="head"><div><div class="eyebrow">GENBI MISSION · 80 PESERTA / 8 KELOMPOK</div><h1>Game Master Control Room</h1><p>Kelola kehadiran, permainan berbasis QR, ronde, dan perolehan poin delapan kelompok.</p></div><div class="head-right"><span id="sync" class="status">Memuat…</span><button class="btn ghost" id="refresh">↻ Perbarui</button></div></div>
@@ -113,7 +152,20 @@ body{background:#f4f3ed;color:#25372e}
 const SUPABASE_URL='https://gavsepqkjudrtjftuafa.supabase.co';
 const KEY='sb_publishable_gyzrYgc7Fdl1X69w2ssIXA_Jt9ytexr';
 const PEKA_MEDIA=[{url:'./assets/peka-chat-simulation.webp',label:'CHAT A',alt:'Percakapan WhatsApp A'},{url:'./assets/peka-chat-simulation.webp',label:'CHAT B',alt:'Percakapan WhatsApp B'},{url:'./assets/peka-chat-simulation.webp',label:'CHAT C',alt:'Percakapan WhatsApp C'}];
-const MISSIONS={
+
+const ARIS_PROJECTOR_MENU=[
+ {title:'PAKET NASI DAN LAUK',items:[['Ayam Geprek + Nasi',21],['Nasi Telur',15],['Nasi Tempe Tahu',13],['Nasi Ayam Kecap',28],['Nasi Ayam Suwir',24],['Nasi Goreng',28]]},
+ {title:'LAUK TAMBAHAN',items:[['Ayam Goreng',15],['Telur Ceplok',9],['Tempe Goreng',4],['Tahu Goreng',2],['Perkedel',4],['Bakwan Jagung',4]]},
+ {title:'SAYURAN DAN PELENGKAP',items:[['Nasi Putih',6],['Sayur Sop',9],['Sayur Bayam',6],['Oseng Tempe',6],['Soto',9],['Sambal',2],['Lalapan',2]]},
+ {title:'JAJANAN KANTIN',items:[['Gorengan',2],['Cilok',6],['Telur Gulung',4],['Cireng',4],['Sosis Bakar',6],['Risoles',4],['Pisang Goreng',4]]},
+ {title:'MINUMAN',items:[['Air Putih Gelas',2],['Air Putih Botol',6],['Es Teh',7],['Teh Hangat',6],['Es Jeruk',9],['Pop Ice',13],['Jus',19]]},
+ {title:'PAKET HEMAT',items:[['Nasi Putih + Telur Ceplok + Air Putih Gelas',17],['Nasi Putih + Tempe + Tahu + Es Teh',18],['Ayam Geprek + Nasi + Air Putih Gelas',22],['Nasi Ayam Suwir + Sayur Bayam',30]]}
+];
+function buildArisHostMenu(){
+ return '<details class="aris-host-menu"><summary>LIHAT KATALOG LENGKAP · 37 MENU</summary><div class="aris-host-menu-groups">'+ARIS_PROJECTOR_MENU.map(group=>'<section><h4>'+group.title+'</h4>'+group.items.map(item=>'<div><span>'+item[0]+'</span><b>฿'+item[1]+'</b></div>').join('')+'</section>').join('')+'</div></details>';
+}
+
+const MISSIONS={const MISSIONS={
  aris:{title:'ARIS · Kantin GENBI Goes to Thailand',questions:[
   {prompt:'Atur pesanan untuk 10 orang di warung Indonesia yang berada di Thailand. Setiap anggota harus mendapat satu porsi utama. Pilih menu, periksa total baht, lalu lakukan pembayaran simulasi dari modal kelompok.',options:[{label:'Pesanan berhasil dibayar',value:'PAID'},{label:'Pembayaran belum berhasil',value:'FAILED'}],answer:'PAID',points:100,explanation:'Transaksi berhasil jika pesanan mencukupi minimal 10 porsi utama dan total belanja masih terjangkau oleh modal kelompok. Kurs simulasi: ฿1 = Rp538.'}
  ]},
@@ -291,7 +343,7 @@ async function startGame(){
   $('roundLine').textContent='MENUNGGU KELOMPOK';
   $('hostQuestion').textContent='Kelompok berikutnya silakan scan QR pos.';
   $('hostAnswer').textContent='Game akan tampil di layar ini setelah kelompok berhasil masuk.';
-  $('hostMedia').innerHTML='';$('hostOptions').innerHTML='';$('answerList').innerHTML='';
+  $('hostMedia').innerHTML=key==='aris'?'<div class="aris-host-panel"><span class="aris-host-kicker">KANTIN GENBI · THAILAND</span><h3>Daftar menu dan harga</h3>'+buildArisHostMenu()+'</div>':'';$('hostOptions').innerHTML='';$('answerList').innerHTML='';
   $('nextRound').disabled=true;$('closeGame').disabled=true;$('nextGroup').classList.add('hidden');
   $('refreshGame').disabled=false;
   const url=makeParticipantUrl({station:stationId,token});
@@ -326,7 +378,7 @@ async function refreshGameStatus(){
   $('roundLine').textContent='MENUNGGU KELOMPOK';
   $('hostQuestion').textContent='Kelompok berikutnya silakan scan QR pos.';
   $('hostAnswer').textContent='Tantangan akan tampil di layar ini setelah QR dipindai.';
-  $('hostMedia').innerHTML='';$('hostOptions').innerHTML='';$('answerList').innerHTML='';
+  $('hostMedia').innerHTML=stationKey==='aris'?'<div class="aris-host-panel"><span class="aris-host-kicker">KANTIN GENBI · THAILAND</span><h3>Daftar menu dan harga</h3>'+buildArisHostMenu()+'</div>':'';$('hostOptions').innerHTML='';$('answerList').innerHTML='';
   $('nextRound').disabled=true;$('closeGame').disabled=true;$('nextGroup').classList.add('hidden');
   showStageLobby();await refreshStationLeaderboard();return;
  }
@@ -351,6 +403,8 @@ async function refreshGameStatus(){
   $('hostMedia').innerHTML=currentAnswered&&receipt
    ?'<div class="aris-host-panel"><span class="aris-host-kicker">KASIR · STRUK TRANSAKSI</span><h3>Pembayaran diterima</h3><div class="aris-host-stat"><span>Total transaksi</span><strong>฿'+Number(receipt.total_baht||0).toLocaleString('id-ID')+'</strong></div><div class="aris-host-stat"><span>Nilai Rupiah terkonversi</span><strong>Rp'+Number(receipt.idr_spent||0).toLocaleString('id-ID')+'</strong></div><div class="aris-host-stat"><span>Porsi utama</span><strong>'+Number(receipt.meal_portions||0)+' / 10 orang</strong></div><p>Kelompok '+esc(s.team_name||'')+' berhasil menyelesaikan simulasi belanja.</p></div>'
    :'<div class="aris-host-panel"><span class="aris-host-kicker">KASIR · SIMULASI BELANJA</span><h3>Warung Indonesia di Thailand</h3><div class="aris-host-stat"><span>Modal kelompok</span><strong>Rp100.000</strong></div><div class="aris-host-stat"><span>Harga pada katalog</span><strong>Baht Thailand · ฿</strong></div><div class="aris-host-stat"><span>Target pesanan</span><strong>10 porsi utama</strong></div><p>Peserta memilih menu dan menyusun keranjang dari HP. Nilai konversi Rupiah hanya ditampilkan setelah transaksi berhasil.</p></div>';
+  const arisHostPanel=$('hostMedia').querySelector('.aris-host-panel');
+  if(arisHostPanel)arisHostPanel.insertAdjacentHTML('beforeend',buildArisHostMenu());
   $('roundLine').textContent=currentAnswered?'TRANSAKSI BERHASIL · 10 ORANG TERLAYANI':'SIMULASI BELANJA · MENUNGGU PEMBAYARAN';
  }else{
   $('hostQuestion').textContent=q?.prompt||'Semua ronde telah diproses.';
