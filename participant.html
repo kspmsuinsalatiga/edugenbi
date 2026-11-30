@@ -239,7 +239,7 @@ const ARIS_MENU=[
 const ARIS_CATEGORIES=[['all','Semua menu'],['main','Paket nasi'],['side','Lauk tambahan'],['veg','Sayur & pelengkap'],['snack','Jajanan'],['drink','Minuman'],['bundle','Paket hemat']];
 let arisCart={},arisCategory='all',arisReceipt=null,arisSearchTerm='';
 
-let db=null,account=nulllet db=null,account=null,userId=null,scoreChannel=null,scanner=null,gameContext=null,attendanceChecked=false,pendingUrl=null,currentTab='home';
+let db=null,account=null,userId=null,scoreChannel=null,scanner=null,gameContext=null,attendanceChecked=false,pendingUrl=null,currentTab='home';
 const $=id=>document.getElementById(id);
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(msg){const n=$('toast');n.textContent=msg;n.classList.remove('hidden');clearTimeout(toast.timer);toast.timer=setTimeout(()=>n.classList.add('hidden'),2800);}
