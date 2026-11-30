@@ -11,7 +11,7 @@
  <text x="24" y="105" font-family="Arial, sans-serif" font-size="33" font-weight="400" fill="#fff">‹</text>
  <circle cx="59" cy="91" r="29" fill="#f0e4c6"/><circle cx="59" cy="91" r="23" fill="#1e5b50"/><text x="59" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#f8f1dd">BI</text>
  <text x="104" y="82" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#fff">Bank Indonesia</text>
- <g transform="translate(444 78)"><circle r="13" fill="#1f9de0"/><path d="M-6 0 L-1 5 L8 -5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+ <g transform="translate(278 78)"><circle r="13" fill="#1f9de0"/><path d="M-6 0 L-1 5 L8 -5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
  <text x="104" y="112" font-family="Arial, sans-serif" font-size="15" fill="#d8eee9">akun bisnis resmi · simulasi</text>
  <rect x="238" y="158" width="124" height="30" rx="15" fill="#fff" opacity=".88"/>
  <text x="300" y="178" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#67777c">HARI INI</text>
