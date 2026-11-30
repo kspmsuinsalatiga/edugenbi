@@ -619,8 +619,43 @@ async function refreshStationLeaderboard(){
  $('stationTopScore').textContent=top&&Number(top.score)>0?Number(top.score)+' poin':'—';
  $('stationLeaderboard').innerHTML=list.map(r=>'<tr><td>'+(r.rank<=3?['🥇','🥈','🥉'][r.rank-1]:'#'+r.rank)+'</td><td><b>'+esc(r.team_name)+'</b></td><td>'+Number(r.score||0)+'</td><td>'+(r.completed?'Selesai':Number(r.score)>0?'Berjalan':'Belum bermain')+'</td></tr>').join('')||'<tr><td colspan="4">Belum ada nilai.</td></tr>';
 }
+function syncPekaSlide(){
+ const m=PEKA_MEDIA[pekaSlideIndex]||PEKA_MEDIA[0];
+ const img=$('hostMedia').querySelector('#pekaSlideImage');
+ if(img){img.src=m.url;img.alt=m.alt;img.dataset.slideIndex=String(pekaSlideIndex);}
+ const title=$('hostMedia').querySelector('#pekaSlideTitle');
+ if(title)title.textContent=m.label;
+ const count=$('hostMedia').querySelector('#pekaSlideCount');
+ if(count)count.textContent=(pekaSlideIndex+1)+' / '+PEKA_MEDIA.length;
+ $('hostMedia').querySelectorAll('[data-peka-slide]').forEach(btn=>{
+  const active=Number(btn.dataset.pekaSlide)===pekaSlideIndex;
+  btn.setAttribute('aria-pressed',active?'true':'false');
+ });
+}
+function ensurePekaSlider(reset=false){
+ if(reset)pekaSlideIndex=0;
+ const root=$('hostMedia');
+ root.classList.add('peka-media-grid');
+ if(!root.querySelector('.peka-gallery')){
+  root.innerHTML='<section class="peka-gallery" aria-label="Galeri percakapan PEKA">'+
+   '<header class="peka-gallery-head"><div><span class="peka-gallery-kicker">BUKTI PERCAKAPAN · PILIH UNTUK MELIHAT</span><b class="peka-gallery-title" id="pekaSlideTitle"></b></div><span class="peka-gallery-count" id="pekaSlideCount"></span></header>'+
+   '<figure class="peka-slide"><img id="pekaSlideImage" data-peka-zoom="1" loading="eager" decoding="async" alt="Percakapan PEKA"></figure>'+
+   '<div class="peka-gallery-controls"><button type="button" class="peka-gallery-arrow" data-peka-prev>← Sebelumnya</button>'+
+   '<nav class="peka-slide-tabs" aria-label="Pilih chat">'+PEKA_MEDIA.map((m,i)=>'<button type="button" class="peka-slide-tab" data-peka-slide="'+i+'" aria-pressed="false">'+String.fromCharCode(65+i)+'</button>').join('')+'</nav>'+
+   '<button type="button" class="peka-gallery-arrow" data-peka-next>Berikutnya →</button></div>'+
+   '<p class="peka-gallery-tip">Gunakan tombol A–D atau panah untuk berpindah. Klik gambar untuk memperbesar.</p></section>';
+ }
+ syncPekaSlide();
+}
+function movePekaSlide(step){
+ pekaSlideIndex=(pekaSlideIndex+step+PEKA_MEDIA.length)%PEKA_MEDIA.length;
+ syncPekaSlide();
+}
+let refreshStatusInFlight=false;
 async function refreshGameStatus(){
- if(!activeStationId)return;
+ if(!activeStationId||refreshStatusInFlight)return;
+ refreshStatusInFlight=true;
+ try{
  const {data:station,error:stationError}=await db.rpc('facilitator_get_station_status',{p_station_id:activeStationId});
  if(stationError){setStatus('Sesi pos tidak tersedia');toast(stationError.message);return;}
  if(station.status!=='active'){
@@ -690,6 +725,12 @@ async function refreshGameStatus(){
  if(!active){closeArisPaymentModal();await returnToStationQr(true);return;}
  if(newGroupSession&&stationKey==='aris'&&!currentAnswered)await openArisPaymentModal();
  await refreshStationLeaderboard();
+ }catch(error){
+  console.error('Pembaruan layar game gagal:',error);
+  toast(error?.message||'Layar game gagal diperbarui. Tekan Perbarui status.');
+ }finally{
+  refreshStatusInFlight=false;
+ }
 }
 async function advanceGame(){
  if(!activeSession)return;
@@ -745,7 +786,7 @@ async function restoreStation(){
 async function enter(session){
  user=session.user;await authorize();showDashboard();await loadAll();await restoreStation();
  if(pollTimer)clearInterval(pollTimer);
- pollTimer=setInterval(async()=>{await refreshGameStatus();if(stationKey)await refreshStationLeaderboard();await loadAll();},4000);
+ pollTimer=setInterval(async()=>{await refreshGameStatus();if(stationKey)await refreshStationLeaderboard();await loadAll();},2000);
 }
 async function logout(){
  if(pollTimer)clearInterval(pollTimer);
@@ -766,38 +807,6 @@ async function init(){
  $('closeAttendance').addEventListener('click',closeAttendance);
  $('refreshAttendance').addEventListener('click',loadAll);
  
-function syncPekaSlide(){
- const m=PEKA_MEDIA[pekaSlideIndex]||PEKA_MEDIA[0];
- const img=$('hostMedia').querySelector('#pekaSlideImage');
- if(img){img.src=m.url;img.alt=m.alt;img.dataset.slideIndex=String(pekaSlideIndex);}
- const title=$('hostMedia').querySelector('#pekaSlideTitle');
- if(title)title.textContent=m.label;
- const count=$('hostMedia').querySelector('#pekaSlideCount');
- if(count)count.textContent=(pekaSlideIndex+1)+' / '+PEKA_MEDIA.length;
- $('hostMedia').querySelectorAll('[data-peka-slide]').forEach(btn=>{
-  const active=Number(btn.dataset.pekaSlide)===pekaSlideIndex;
-  btn.setAttribute('aria-pressed',active?'true':'false');
- });
-}
-function ensurePekaSlider(reset=false){
- if(reset)pekaSlideIndex=0;
- const root=$('hostMedia');
- root.classList.add('peka-media-grid');
- if(!root.querySelector('.peka-gallery')){
-  root.innerHTML='<section class="peka-gallery" aria-label="Galeri percakapan PEKA">'+
-   '<header class="peka-gallery-head"><div><span class="peka-gallery-kicker">BUKTI PERCAKAPAN · PILIH UNTUK MELIHAT</span><b class="peka-gallery-title" id="pekaSlideTitle"></b></div><span class="peka-gallery-count" id="pekaSlideCount"></span></header>'+
-   '<figure class="peka-slide"><img id="pekaSlideImage" data-peka-zoom="1" loading="eager" decoding="async" alt="Percakapan PEKA"></figure>'+
-   '<div class="peka-gallery-controls"><button type="button" class="peka-gallery-arrow" data-peka-prev>← Sebelumnya</button>'+
-   '<nav class="peka-slide-tabs" aria-label="Pilih chat">'+PEKA_MEDIA.map((m,i)=>'<button type="button" class="peka-slide-tab" data-peka-slide="'+i+'" aria-pressed="false">'+String.fromCharCode(65+i)+'</button>').join('')+'</nav>'+
-   '<button type="button" class="peka-gallery-arrow" data-peka-next>Berikutnya →</button></div>'+
-   '<p class="peka-gallery-tip">Gunakan tombol A–D atau panah untuk berpindah. Klik gambar untuk memperbesar.</p></section>';
- }
- syncPekaSlide();
-}
-function movePekaSlide(step){
- pekaSlideIndex=(pekaSlideIndex+step+PEKA_MEDIA.length)%PEKA_MEDIA.length;
- syncPekaSlide();
-}
 function openPekaZoom(img){
  if(!img)return;
  $('pekaZoomImage').src=img.currentSrc||img.src;
