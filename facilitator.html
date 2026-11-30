@@ -169,6 +169,33 @@ body.aris-menu-open{overflow:hidden}
 }
 @media(max-width:370px){.aris-menu-card-grid{grid-template-columns:1fr}.aris-menu-card{min-height:50px}}
 
+
+/* POS QRIS · Thai QR merchant simulation */
+.aris-host-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;margin-top:12px}
+.aris-host-actions .aris-menu-open-btn{margin:0;flex:1 1 260px}
+.aris-payment-open-btn{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:10px;text-align:left;flex:1 1 230px;min-width:220px;padding:13px 16px;border:1px solid #e6c86e66;border-radius:13px;background:linear-gradient(110deg,#f2d99f,#e8bd5f);color:#173a54}
+.aris-payment-open-btn>span{grid-row:span 2;font-size:23px}.aris-payment-open-btn b{font-size:11px}.aris-payment-open-btn small{font-size:9px;color:#5e4d2b}
+.aris-payment-modal{position:absolute;inset:0;z-index:190;display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vw,34px);background:rgba(4,18,31,.86);backdrop-filter:blur(12px);overflow:auto}
+.aris-payment-modal.hidden{display:none!important}
+.aris-payment-dialog{width:min(930px,100%);max-height:min(92vh,880px);overflow:auto;border:1px solid #ffffff25;border-radius:23px;background:linear-gradient(150deg,#f9fbf7,#edf4f1);color:#183d55;box-shadow:0 28px 90px #0008;padding:clamp(18px,2.8vw,30px)}
+.aris-payment-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:19px}
+.aris-payment-kicker{font-size:9px;font-weight:950;letter-spacing:.15em;color:#28795e}.aris-payment-head h2{font-family:Georgia,serif;font-size:clamp(23px,3vw,34px);font-weight:500;letter-spacing:-.025em;margin:7px 0;color:#183d55}.aris-payment-head p{font-size:11px;color:#607887;line-height:1.6;margin:0;max-width:650px}
+.aris-payment-close{width:39px;height:39px;flex:0 0 auto;border:1px solid #d9e5dd;border-radius:50%;background:#fff;color:#31566a;font-size:25px;line-height:1}
+.aris-merchant-list{display:grid;gap:10px}
+.aris-merchant-choice{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:15px;border:1px solid #dfe9e0;border-radius:15px;background:#fff;color:#203f54;text-align:left;box-shadow:0 5px 16px #173b590b}
+.aris-merchant-choice:hover{border-color:#c5a35f;background:#fffdf6}
+.aris-merchant-flag{width:48px;height:48px;display:grid;place-items:center;background:#f6f2e6;border-radius:13px;font-size:27px}
+.aris-merchant-copy b{display:block;font-size:13px}.aris-merchant-copy small{display:block;color:#6b7f8a;font-size:10px;margin:3px 0}.aris-merchant-copy em{font-style:normal;color:#227453;font-size:9px;font-weight:850;letter-spacing:.04em}
+.aris-merchant-arrow{font-size:10px;font-weight:900;color:#276d90;white-space:nowrap}
+.aris-payment-qr-view{margin-top:4px}.aris-payment-qr-layout{display:grid;grid-template-columns:minmax(250px,.9fr) minmax(0,1.1fr);gap:24px;align-items:center}
+.aris-payment-qr-card{display:grid;justify-items:center;gap:10px;padding:19px;border:1px solid #e0e8de;border-radius:19px;background:#fff;box-shadow:0 10px 32px #163b4e10}
+.aris-payment-standard{font-size:9px;font-weight:1000;letter-spacing:.12em;color:#176b50;text-align:center}.aris-payment-qr{width:min(100%,300px);aspect-ratio:1;display:grid;place-items:center;padding:10px;background:#fff;border-radius:10px}.aris-payment-qr img{display:block;width:100%!important;height:auto!important;max-width:100%!important;image-rendering:pixelated}.aris-payment-qr-caption{font-size:9px;font-weight:1000;letter-spacing:.16em;color:#6b7e8a}.aris-payment-qr-loading,.aris-payment-qr-error{font-size:11px;color:#7d8e96;text-align:center}
+.aris-payment-details{padding:10px 0}.aris-payment-country{font-size:10px;font-weight:950;letter-spacing:.13em;color:#bf5549}.aris-payment-details h3{font-family:Georgia,serif;font-size:clamp(22px,2.6vw,30px);line-height:1.15;font-weight:500;margin:8px 0;color:#163d56}.aris-payment-details>p{font-size:11px;color:#687f8c;margin:0 0 13px}.aris-payment-merchant-id{display:inline-flex;padding:7px 10px;border-radius:7px;background:#e7f0ec;color:#2d6250;font-size:9px;font-weight:900}
+.aris-payment-instruction{display:grid;gap:5px;padding:13px 14px;margin:17px 0;border-left:3px solid #d4aa55;border-radius:9px;background:#f7f2e4}.aris-payment-instruction b{font-size:9px;letter-spacing:.08em;color:#725a2d}.aris-payment-instruction span{font-size:10px;line-height:1.65;color:#5c6e76}
+.aris-payment-back{border:1px solid #d7e3de;border-radius:10px;padding:10px 13px;background:#fff;color:#315b70;font-size:10px;font-weight:900}
+.aris-payment-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid #dfe8e1;padding-top:13px;margin-top:20px;color:#7b8d92;font-size:9px}
+@media(max-width:650px){.aris-payment-dialog{padding:17px;border-radius:18px}.aris-merchant-choice{grid-template-columns:auto 1fr;gap:10px;padding:12px}.aris-merchant-arrow{grid-column:2;white-space:normal}.aris-payment-qr-layout{grid-template-columns:1fr;gap:13px}.aris-payment-qr{width:min(72vw,290px)}.aris-payment-details{text-align:center}.aris-payment-instruction{text-align:left}.aris-payment-foot{display:grid}}
+
 </style>
 </head>
 <body>
@@ -208,6 +235,35 @@ body.aris-menu-open{overflow:hidden}
   <footer class="aris-menu-modal-foot"><span><b>฿</b> Harga dalam baht Thailand · 1 baht = Rp538</span><button type="button" id="arisMenuDone" class="btn blue">Selesai melihat menu</button></footer>
  </section>
 </div>
+
+<div class="aris-payment-modal hidden" id="arisPaymentModal" role="dialog" aria-modal="true" aria-labelledby="arisPaymentTitle" aria-hidden="true">
+ <section class="aris-payment-dialog">
+  <header class="aris-payment-head">
+   <div><span class="aris-payment-kicker">POS QRIS · SIMULASI QRIS ANTARNEGARA</span><h2 id="arisPaymentTitle">Pilih QR merchant Thailand</h2><p>Kelompok akan memindai salah satu QR Thai QR / PromptPay ini dari HP perwakilan.</p></div>
+   <button type="button" id="arisPaymentClose" class="aris-payment-close" aria-label="Tutup pilihan QR">×</button>
+  </header>
+  <div id="arisPaymentPicker" class="aris-merchant-list"></div>
+  <section id="arisPaymentQrView" class="aris-payment-qr-view hidden">
+   <div class="aris-payment-qr-layout">
+    <div class="aris-payment-qr-card">
+     <span class="aris-payment-standard" id="arisPaymentMerchantStandard">THAI QR PAYMENT · PROMPTPAY</span>
+     <div id="arisPaymentQr" class="aris-payment-qr"></div>
+     <span class="aris-payment-qr-caption">SCAN ME · GENBI DEMO</span>
+    </div>
+    <div class="aris-payment-details">
+     <span class="aris-payment-country">🇹🇭 THAILAND</span>
+     <h3 id="arisPaymentMerchantName">GENBI Food Court Bangkok</h3>
+     <p id="arisPaymentMerchantArea">Pratunam · Bangkok, Thailand</p>
+     <div class="aris-payment-merchant-id" id="arisPaymentMerchantCode">ID merchant simulasi</div>
+     <div class="aris-payment-instruction"><b>QR MERCHANT SIAP DIPINDAI</b><span>Peserta membuka fitur “Scan QR merchant” pada halaman peserta. Setelah scan, masukkan nominal baht, periksa konversi rupiah, lalu konfirmasi simulasi.</span></div>
+     <button type="button" id="arisPaymentBack" class="aris-payment-back">← Ganti pilihan merchant</button>
+    </div>
+   </div>
+  </section>
+  <footer class="aris-payment-foot"><span>QR DEMO GENBI · bukan QR PromptPay aktif · tidak dapat menarik dana</span><span>Kurs simulasi: ฿1 = Rp538</span></footer>
+ </section>
+</div>
+
 </div>
 
 <div class="toast hidden" id="toast"></div>
@@ -227,9 +283,16 @@ const ARIS_PROJECTOR_MENU=[
  {key:'drink',title:'Minuman',items:[['Air Putih Gelas',2],['Air Putih Botol',6],['Es Teh',7],['Teh Hangat',6],['Es Jeruk',9],['Pop Ice',13],['Jus',19]]},
  {key:'bundle',title:'Paket hemat',items:[['Nasi Putih + Telur Ceplok + Air Putih Gelas',17],['Nasi Putih + Tempe + Tahu + Es Teh',18],['Ayam Geprek + Nasi + Air Putih Gelas',22],['Nasi Ayam Suwir + Sayur Bayam',30]]}
 ];
+
+const ARIS_QR_MERCHANTS=[
+ {key:'bkk',name:'GENBI Food Court Bangkok',area:'Pratunam · Bangkok, Thailand',code:'GENBI-TH-BKK-01',hint:'Merchant demo · PromptPay'},
+ {key:'cnx',name:'GENBI Night Market Chiang Mai',area:'Old City · Chiang Mai, Thailand',code:'GENBI-TH-CNX-02',hint:'Merchant demo · PromptPay'},
+ {key:'hkt',name:'GENBI Street Kitchen Phuket',area:'Patong · Phuket, Thailand',code:'GENBI-TH-HKT-03',hint:'Merchant demo · PromptPay'}
+];
+let activeArisMerchantKey=null;
 let arisMenuCategory='all',arisMenuSearch='';
-function buildArisHostMenu(){
- return '<button type="button" class="aris-menu-open-btn" data-open-aris-menu><span class="aris-menu-open-icon">▦</span><span class="aris-menu-open-copy"><b>Lihat katalog menu</b><small>37 pilihan · harga dalam baht Thailand</small></span><span class="aris-menu-open-arrow">↗</span></button>';
+function buildArisHostMenu(showPayment=false){
+ return '<div class="aris-host-actions"><button type="button" class="aris-menu-open-btn" data-open-aris-menu><span class="aris-menu-open-icon">▦</span><span class="aris-menu-open-copy"><b>Lihat katalog menu</b><small>37 pilihan · harga dalam baht Thailand</small></span><span class="aris-menu-open-arrow">↗</span></button>'+(showPayment?'<button type="button" class="aris-payment-open-btn" data-open-aris-payment><span>▦</span><b>Pilih QR pembayaran</b><small>Thai QR · PromptPay</small></button>':'')+'</div>';
 }
 function renderArisMenuModal(){
  const tabs=[['all','Semua menu'],...ARIS_PROJECTOR_MENU.map(g=>[g.key,g.title])];
@@ -254,6 +317,37 @@ function closeArisMenuModal(){
  modal.classList.add('hidden');
  modal.setAttribute('aria-hidden','true');
  document.body.classList.remove('aris-menu-open');
+}
+function renderArisMerchantChoices(){
+ $('arisPaymentPicker').innerHTML=ARIS_QR_MERCHANTS.map(m=>'<button type="button" class="aris-merchant-choice" data-arispay-merchant="'+m.key+'"><span class="aris-merchant-flag">🇹🇭</span><span class="aris-merchant-copy"><b>'+m.name+'</b><small>'+m.area+'</small><em>'+m.hint+'</em></span><span class="aris-merchant-arrow">Tampilkan QR →</span></button>').join('');
+}
+function openArisPaymentModal(){
+ if(stationKey!=='aris'||!activeSession){toast('QR pembayaran akan tersedia setelah kelompok masuk ke Pos QRIS.');return;}
+ renderArisMerchantChoices();
+ $('arisPaymentPicker').classList.remove('hidden');
+ $('arisPaymentQrView').classList.add('hidden');
+ $('arisPaymentModal').classList.remove('hidden');
+ $('arisPaymentModal').setAttribute('aria-hidden','false');
+}
+function closeArisPaymentModal(){
+ const modal=$('arisPaymentModal');if(!modal)return;
+ modal.classList.add('hidden');
+ modal.setAttribute('aria-hidden','true');
+}
+async function selectArisMerchant(key){
+ const merchant=ARIS_QR_MERCHANTS.find(x=>x.key===key);
+ if(!merchant||!activeSession){toast('Sesi QR merchant tidak tersedia.');return;}
+ activeArisMerchantKey=key;
+ $('arisPaymentPicker').classList.add('hidden');
+ $('arisPaymentQrView').classList.remove('hidden');
+ $('arisPaymentMerchantName').textContent=merchant.name;
+ $('arisPaymentMerchantArea').textContent=merchant.area;
+ $('arisPaymentMerchantCode').textContent='ID merchant simulasi · '+merchant.code;
+ $('arisPaymentMerchantStandard').textContent='THAI QR PAYMENT · PROMPTPAY';
+ $('arisPaymentQr').innerHTML='<span class="aris-payment-qr-loading">Menyiapkan QR…</span>';
+ const url=makeParticipantUrl({pay:'1',sid:activeSession,token:activeToken,merchant:key});
+ try{await drawQr('arisPaymentQr',url);}
+ catch(e){$('arisPaymentQr').innerHTML='<span class="aris-payment-qr-error">QR gagal dibuat. Muat ulang atau pilih ulang merchant.</span>';toast(e.message||'QR pembayaran gagal dibuat.');}
 }
 
 const MISSIONS={
@@ -417,7 +511,7 @@ async function resetAccount(teamId){
  if(error){toast(error.message);return;}await loadAll();toast('Akun kelompok berhasil dilepas dari perangkat lama.');
 }
 async function startGame(){
- closeArisMenuModal();
+ closeArisMenuModal();closeArisPaymentModal();activeArisMerchantKey=null;
  const key=$('gameMission').value,mission=MISSIONS[key];
  const token=randomToken(),questions=mission.questions;
  $('startGame').disabled=true;$('startGame').textContent='Membuka pos…';
@@ -464,7 +558,7 @@ async function refreshGameStatus(){
   $('nextRound').disabled=true;$('closeGame').disabled=true;return;
  }
  if(!station.active_game_session_id){
-  activeSession=null;activeToken=stationToken;
+  closeArisPaymentModal();activeArisMerchantKey=null;activeSession=null;activeToken=stationToken;
   $('activeGameLabel').textContent='POS AKTIF · '+stationKey.toUpperCase();
   $('activeGameTitle').textContent=MISSIONS[stationKey]?.title||stationKey;
   $('roundLine').textContent='MENUNGGU KELOMPOK';
@@ -474,7 +568,8 @@ async function refreshGameStatus(){
   $('nextRound').disabled=true;$('closeGame').disabled=true;$('nextGroup').classList.add('hidden');
   showStageLobby();await refreshStationLeaderboard();return;
  }
- if(activeSession!==station.active_game_session_id)closeArisMenuModal();
+ const newGroupSession=activeSession!==station.active_game_session_id;
+ if(newGroupSession){closeArisMenuModal();closeArisPaymentModal();activeArisMerchantKey=null;}
  activeSession=station.active_game_session_id;activeToken=stationToken;
  const {data:s,error}=await db.rpc('facilitator_get_game_status',{p_session_id:activeSession});
  if(error){toast(error.message);return;}
@@ -497,7 +592,8 @@ async function refreshGameStatus(){
    ?'<div class="aris-host-panel"><span class="aris-host-kicker">KASIR · STRUK TRANSAKSI</span><h3>Pembayaran diterima</h3><div class="aris-host-stat"><span>Total transaksi</span><strong>฿'+Number(receipt.total_baht||0).toLocaleString('id-ID')+'</strong></div><div class="aris-host-stat"><span>Nilai Rupiah terkonversi</span><strong>Rp'+Number(receipt.idr_spent||0).toLocaleString('id-ID')+'</strong></div><div class="aris-host-stat"><span>Porsi utama</span><strong>'+Number(receipt.meal_portions||0)+' / 10 orang</strong></div><p>Kelompok '+esc(s.team_name||'')+' berhasil menyelesaikan simulasi belanja.</p></div>'
    :'<div class="aris-host-panel"><span class="aris-host-kicker">KASIR · SIMULASI BELANJA</span><h3>Warung Indonesia di Thailand</h3><div class="aris-host-stat"><span>Modal kelompok</span><strong>Rp100.000</strong></div><div class="aris-host-stat"><span>Harga pada katalog</span><strong>Baht Thailand · ฿</strong></div><div class="aris-host-stat"><span>Target pesanan</span><strong>10 porsi utama</strong></div><p>Peserta memilih menu dan menyusun keranjang dari HP. Nilai konversi Rupiah hanya ditampilkan setelah transaksi berhasil.</p></div>';
   const arisHostPanel=$('hostMedia').querySelector('.aris-host-panel');
-  if(arisHostPanel)arisHostPanel.insertAdjacentHTML('beforeend',buildArisHostMenu());
+  if(arisHostPanel)arisHostPanel.insertAdjacentHTML('beforeend',buildArisHostMenu(!currentAnswered));
+  if(currentAnswered)closeArisPaymentModal();
   $('roundLine').textContent=currentAnswered?'TRANSAKSI BERHASIL · 10 ORANG TERLAYANI':'SIMULASI BELANJA · MENUNGGU PEMBAYARAN';
  }else{
   $('hostQuestion').textContent=q?.prompt||'Semua ronde telah diproses.';
@@ -511,7 +607,8 @@ async function refreshGameStatus(){
  $('nextRound').disabled=!active||!currentAnswered;$('closeGame').disabled=!active;$('nextGroup').classList.add('hidden');
  $('nextRound').textContent=Number(s.current_round)<total?'Buka ronde berikutnya':'Selesaikan & kembali ke QR';
  showStageGame();
- if(!active){await returnToStationQr(true);return;}
+ if(!active){closeArisPaymentModal();await returnToStationQr(true);return;}
+ if(newGroupSession&&stationKey==='aris'&&!currentAnswered)openArisPaymentModal();
  await refreshStationLeaderboard();
 }
 async function advanceGame(){
@@ -536,7 +633,7 @@ async function returnToStationQr(silent=false){
  try{
   const {error}=await db.rpc('facilitator_reset_station_for_next_group',{p_station_id:activeStationId});
   if(error)throw error;
-  activeSession=null;activeToken=stationToken;
+  closeArisPaymentModal();activeArisMerchantKey=null;activeSession=null;activeToken=stationToken;
   $('activeGameLabel').textContent='POS AKTIF · '+stationKey.toUpperCase();
   $('activeGameTitle').textContent=MISSIONS[stationKey]?.title||stationKey;
   $('roundLine').textContent='MENUNGGU KELOMPOK';
@@ -591,10 +688,15 @@ async function init(){
  
 $('hostMedia').addEventListener('click',e=>{
  if(e.target.closest('[data-open-aris-menu]'))openArisMenuModal();
+ if(e.target.closest('[data-open-aris-payment]'))openArisPaymentModal();
 });
 $('arisMenuClose').addEventListener('click',closeArisMenuModal);
 $('arisMenuDone').addEventListener('click',closeArisMenuModal);
 $('arisMenuModal').addEventListener('click',e=>{if(e.target===$('arisMenuModal'))closeArisMenuModal();});
+$('arisPaymentClose').addEventListener('click',closeArisPaymentModal);
+$('arisPaymentModal').addEventListener('click',e=>{if(e.target===$('arisPaymentModal'))closeArisPaymentModal();});
+$('arisPaymentPicker').addEventListener('click',e=>{const btn=e.target.closest('[data-arispay-merchant]');if(btn)selectArisMerchant(btn.dataset.arispayMerchant);});
+$('arisPaymentBack').addEventListener('click',()=>{activeArisMerchantKey=null;$('arisPaymentQrView').classList.add('hidden');$('arisPaymentPicker').classList.remove('hidden');renderArisMerchantChoices();});
 $('arisMenuSearch').addEventListener('input',e=>{
  arisMenuSearch=e.target.value;renderArisMenuModal();
  const field=$('arisMenuSearch');field.focus();field.setSelectionRange(field.value.length,field.value.length);
@@ -603,7 +705,7 @@ $('arisMenuTabs').addEventListener('click',e=>{
  const tab=e.target.closest('[data-menu-category]');if(!tab)return;
  arisMenuCategory=tab.dataset.menuCategory;renderArisMenuModal();
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeArisMenuModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeArisMenuModal();closeArisPaymentModal();}});
 
 $('startGame').addEventListener('click',()=>{requestStageFullscreen();startGame();});$('startGame').addEventListener('click',()=>{requestStageFullscreen();startGame();});
   $('fullscreenStage').addEventListener('click',requestStageFullscreen);
