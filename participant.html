@@ -192,7 +192,7 @@ body{background:#f4f3ed;color:#24332c}
 const SUPABASE_URL='https://gavsepqkjudrtjftuafa.supabase.co';
 const SUPABASE_KEY='sb_publishable_gyzrYgc7Fdl1X69w2ssIXA_Jt9ytexr';
 const MISSIONS=[
- {key:'aris',name:'ARIS',sub:'QRIS & QRIS Antarnegara',icon:'📲',color:'#2868d5',soft:'#eaf2ff'},
+ {key:'aris',name:'ARIS',sub:'Kantin Indonesia di Thailand',icon:'📲',color:'#2868d5',soft:'#eaf2ff'},
  {key:'peka',name:'PEKA',sub:'Perlindungan konsumen',icon:'🛡️',color:'#d95149',soft:'#fff0ed'},
  {key:'ekonomi',name:'EKONOMI CERDAS',sub:'Strategi ekonomi tim',icon:'🎯',color:'#d49a1f',soft:'#fff7e6'}, {key:'final',name:'FINAL CHALLENGE',sub:'15 soal lintas pos',icon:'🏆',color:'#7954d8',soft:'#f1edff'}
 ];
@@ -381,7 +381,7 @@ async function loadQuestion(){
 function arisQty(id){return Number(arisCart[id]||0);}
 function arisTotal(){return ARIS_MENU.reduce((sum,item)=>sum+item.price*arisQty(item.id),0);}
 function arisPortions(){
- const bundle=ARIS_MENU.filter(x=>x.group==='main'||x.group==='bundle').reduce((n,x)=>n+arisQty(x.id),0);
+ const bundle=ARIS_MENU.filter(x=>x.group==='main'||x.group==='bundle'||x.id==='soto').reduce((n,x)=>n+arisQty(x.id),0);
  const rice=arisQty('nasi-putih');
  const protein=ARIS_MENU.filter(x=>x.group==='side').reduce((n,x)=>n+arisQty(x.id),0);
  return bundle+Math.min(rice,protein);
