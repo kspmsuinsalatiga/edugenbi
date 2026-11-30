@@ -45,6 +45,41 @@
 @media(max-width:900px){.stage-header{grid-template-columns:1fr;padding:12px 16px}.stage-lobby{grid-template-columns:1fr;overflow:auto}.stage-qr-holder .qr-box{width:min(65vw,300px);height:min(65vw,300px)}.stage-game-slot{grid-template-columns:1fr}.stage-game-slot .host-media-grid{grid-column:1;grid-row:auto}.stage-game-slot .game-kicker,.stage-game-slot .game-question,.stage-game-slot .game-option-list,.stage-game-slot .answer-list,.stage-game-slot .game-controls{grid-column:1}.stage-game-slot .host-media-item{min-height:300px;max-height:45vh}}
 @media(max-width:560px){.stage-host-header .game-top{align-items:flex-start}.stage-host-header .game-top .status{display:none}.stage-actions{justify-content:flex-end}.stage-lobby{padding:12px;gap:12px}.stage-qr-panel,#stageRankSlot>.panel{padding:16px}.stage-game{padding:12px}.stage-game-slot .game-option-list{grid-template-columns:1fr}.stage-game-slot .host-media-grid{grid-template-columns:1fr}.stage-game-slot .host-media-item{min-height:320px;max-height:none}}
 
+
+/* GENBI · polished facilitator workspace */
+:root{--navy:#17352c;--navy2:#285344;--ink:#25372e;--muted:#7c897f;--line:#e2e7de;--paper:#f4f3ed;--green:#286047;--blue:#3d6f82;--red:#a75245;--gold:#c39354;--shadow:0 12px 32px rgba(29,48,37,.07)}
+body{background:#f4f3ed;color:#25372e}
+.top{background:linear-gradient(105deg,#17352c,#244a3b);padding:13px 23px;box-shadow:0 8px 24px #18362914}
+.mark{background:#e4d0a7;color:#18362c;border-radius:11px}
+.nav a,.nav button{border-radius:10px;background:#ffffff10;border-color:#ffffff28}
+.btn{background:#286047;border-radius:10px;box-shadow:0 5px 15px #1d4e3618}
+.btn.blue{background:#426f83}.btn.red{background:#a75245}.btn.ghost{background:#f5f5ef;color:#4b6253;border-color:#e1e6dc;box-shadow:none}
+.wrap{max-width:1500px;padding-top:24px}
+.login{border:1px solid #e3e5da;border-radius:23px;box-shadow:0 24px 70px #1c382217}
+.login h1{color:#233a2e}
+.field input,.field select,.game-form select{border-color:#e1e6dc;border-radius:10px;background:#fcfcf8}
+.status{background:#eaf2e9;color:#315b40}
+.stat,.panel{border-color:#e2e7de;border-radius:16px;box-shadow:0 8px 28px #1a33240a}
+.team-item{border-color:#e5e9e1;border-radius:11px;background:#fbfcf8}
+.game-form{background:#f7f7f1;border-color:#e5e8df;border-radius:15px}
+.game-info{border-color:#e2e7de;border-radius:15px}
+.notice{border-radius:11px}
+.station-top{background:#eff5ec;border:1px solid #dfe9dc}
+.station-top strong{color:#315d42}
+.station-stage{background:#101f1b;color:#f6f3e9}
+.stage-header{background:linear-gradient(105deg,#17352c,#244a3b);border-bottom:1px solid #ffffff1a}
+.stage-host-header .game-top .eyebrow{color:#b6d0b8}
+.stage-host-header .game-top h3{font-family:Georgia,serif;font-weight:500;letter-spacing:-.025em}
+.stage-actions .stage-btn{border-radius:10px;background:#ffffff12}
+.stage-qr-panel,#stageRankSlot>.panel{background:linear-gradient(150deg,#1a3c31,#132d25);border-color:#ffffff20;border-radius:20px}
+.stage-qr-panel .stage-eyebrow{color:#d7bd8f}
+.stage-qr-panel h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.025em}
+#stageRankSlot .station-top{background:linear-gradient(110deg,#50432a,#2b3a30);border-color:#b9955a44}
+.stage-game-slot .game-question{background:#1a3c31;border-color:#ffffff20}
+.stage-game-slot .game-option{background:#254a3b;border-color:#ffffff20}
+.stage-game-slot .game-controls .btn.blue{background:#4c7586}
+@media(max-width:650px){.top{padding:11px 13px}.wrap{padding:14px}.head h1{font-size:24px}}
+
 </style>
 </head>
 <body>
@@ -56,7 +91,7 @@
  <section class="panel"><h2>1. Akun kelompok & perangkat</h2><p class="sub">Setiap kelompok memakai satu kode akses dan satu perangkat utama. Reset hanya jika kelompok harus pindah perangkat; tindakan ini akan melepas akun yang sedang terhubung.</p><div id="teamGrid" class="team-grid"></div></section>
  <section class="panel"><h2>2. Scan kehadiran saat kelompok datang</h2><p class="sub">Tekan mulai kehadiran, tampilkan QR di meja registrasi, lalu setiap akun kelompok memindai QR yang sama. Sistem mencatat satu check-in per kelompok (bukan absensi nama anggota satu per satu).</p><div class="attendance"><div><div class="game-controls"><button class="btn" id="startAttendance">＋ Mulai sesi kehadiran & tampilkan QR</button><button class="btn red" id="closeAttendance" disabled>Tutup check-in</button><button class="btn ghost" id="refreshAttendance">↻ Refresh daftar</button></div><div class="notice" id="attendanceNotice">Belum ada sesi kehadiran yang dibuka.</div><div id="attendanceList" class="att-list"></div></div><div class="qr-box" id="attendanceQr"><b>QR kehadiran tampil di sini</b><small>QR akan dibuat setelah tombol mulai ditekan.</small></div></div></section>
  <section class="panel"><h2>3. Kendali permainan pos</h2><p class="sub">Pilih salah satu pos yang tersedia lalu mulai. Untuk pindah pos, tekan Ganti Pos pada bagian atas layar presentasi, pilih pos lain, lalu mulai kembali. Layar menunggu menampilkan QR dan Top Rank.</p><div class="game-layout">
-  <aside class="game-form"><div class="eyebrow" style="margin-bottom:9px">KONTROL POS</div><label for="gameMission">POS YANG DIJAGA</label><select id="gameMission"><option value="aris">Pos 1 · ARIS — QRIS Codebreaker</option><option value="peka">Pos 2 · PEKA — Detektif Chat</option><option value="ekonomi">Pos 3 · Ekonomi Cerdas — Economic Strategy</option><option value="final">Final Challenge — Bank Sentral Quiz</option></select><button class="btn blue" id="startGame" style="width:100%;padding:12px">▶ Mulai pos & tampilkan QR</button><div class="notice warn">Layar presentasi tampil penuh. Setelah kelompok scan, game muncul otomatis. Fasilitator mengatur ronde; setelah ronde terakhir ditutup, layar otomatis kembali ke QR dan Top Rank. Kelompok yang sudah menyelesaikan pos tidak dapat mengulang poin lagi.</div></aside>
+  <aside class="game-form"><div class="eyebrow" style="margin-bottom:9px">KONTROL POS</div><label for="gameMission">POS YANG DIJAGA</label><select id="gameMission"><option value="aris">Pos 1 · ARIS — Kantin GENBI di Thailand</option><option value="peka">Pos 2 · PEKA — Detektif Chat</option><option value="ekonomi">Pos 3 · Ekonomi Cerdas — Economic Strategy</option><option value="final">Final Challenge — Bank Sentral Quiz</option></select><button class="btn blue" id="startGame" style="width:100%;padding:12px">▶ Mulai pos & tampilkan QR</button><div class="notice warn">Layar presentasi tampil penuh. Setelah kelompok scan, game muncul otomatis. Fasilitator mengatur ronde; setelah ronde terakhir ditutup, layar otomatis kembali ke QR dan Top Rank. Kelompok yang sudah menyelesaikan pos tidak dapat mengulang poin lagi.</div></aside>
   <div class="game-info"><div class="game-top"><div><div class="eyebrow" id="activeGameLabel">BELUM ADA POS AKTIF</div><h3 id="activeGameTitle">Pilih pos yang dijaga</h3><p class="sub" id="activeGameMeta">QR pos akan muncul setelah tombol mulai ditekan.</p></div><span class="status" id="gameStatus">Standby</span></div><div class="qr-inline"><div class="qr-box" id="gameQr"><b>QR pos tampil di sini</b><small>QR ini dipakai ulang untuk menerima kelompok berikutnya.</small></div><div><div class="game-kicker" id="roundLine">MENUNGGU KELOMPOK</div><div class="game-question"><b id="hostQuestion">Kelompok berikutnya silakan scan QR pos.</b><p id="hostAnswer">Setelah scan berhasil, tantangan akan tampil di layar fasilitator.</p></div><div class="host-media-grid" id="hostMedia"></div><div class="game-option-list" id="hostOptions"></div><div class="answer-list" id="answerList"></div><div class="game-controls"><button class="btn blue" id="nextRound" disabled>Buka ronde berikutnya</button><button class="btn red" id="closeGame" disabled>Tutup game</button><button class="btn hidden" id="nextGroup">Kembali ke QR untuk kelompok berikutnya</button><button class="btn ghost" id="refreshGame" disabled>↻ Perbarui status</button></div></div></div></div>
  </div></section>
  <section class="panel"><h2>4. Leaderboard pos ini</h2><p class="sub">Peringkat hanya untuk pos yang sedang dipilih. Leaderboard keseluruhan tersedia di menu khusus peserta.</p><div class="station-top"><div><div class="eyebrow">PERINGKAT TERTINGGI</div><b id="stationTop">Belum ada kelompok yang memperoleh skor.</b></div><strong id="stationTopScore">—</strong></div><div class="table-wrap"><table><thead><tr><th>Rank pos</th><th>Kelompok</th><th>Skor</th><th>Status</th></tr></thead><tbody id="stationLeaderboard"><tr><td colspan="4">Pilih pos untuk melihat ranking.</td></tr></tbody></table></div></section>
@@ -78,11 +113,8 @@ const SUPABASE_URL='https://gavsepqkjudrtjftuafa.supabase.co';
 const KEY='sb_publishable_gyzrYgc7Fdl1X69w2ssIXA_Jt9ytexr';
 const PEKA_MEDIA=[{url:'./assets/peka-chat-simulation.webp',label:'CHAT A',alt:'Percakapan WhatsApp A'},{url:'./assets/peka-chat-simulation.webp',label:'CHAT B',alt:'Percakapan WhatsApp B'},{url:'./assets/peka-chat-simulation.webp',label:'CHAT C',alt:'Percakapan WhatsApp C'}];
 const MISSIONS={
- aris:{title:'ARIS · QRIS Codebreaker',questions:[
-  {prompt:'Warung menempel satu QR tetap di meja. Pembeli memindai lalu mengetik nominal sendiri. Model apakah ini?',options:[{label:'MPM Statis',value:'A'},{label:'MPM Dinamis',value:'B'},{label:'CPM',value:'C'}],answer:'A',points:25,explanation:'MPM Statis memakai kode QR tetap; nominal dimasukkan oleh pembayar.'},
-  {prompt:'Kasir memasukkan total belanja, lalu mesin membuat QR yang memuat nominal tersebut. Ini termasuk…',options:[{label:'CPM',value:'A'},{label:'MPM Dinamis',value:'B'},{label:'MPM Statis',value:'C'}],answer:'B',points:25,explanation:'Pada MPM Dinamis, merchant menyiapkan QR sesuai nominal transaksi.'},
-  {prompt:'Pelanggan membuka QR dari aplikasi pembayaran di ponselnya, lalu kasir memindai QR pelanggan. Model ini disebut…',options:[{label:'CPM (Customer Presented Mode)',value:'A'},{label:'MPM Statis',value:'B'},{label:'MPM Dinamis',value:'C'}],answer:'A',points:25,explanation:'Pada CPM, konsumen menampilkan QR dan merchant memindainya.'},
-  {prompt:'Apa manfaat utama QRIS Antarnegara bagi pengguna?',options:[{label:'Menghapus semua biaya dan kurs valuta',value:'A'},{label:'Membayar lintas negara melalui koneksi sistem QR yang bekerja sama',value:'B'},{label:'Menggantikan seluruh mata uang negara tujuan',value:'C'}],answer:'B',points:25,explanation:'QRIS Antarnegara menghubungkan sistem pembayaran QR antarnegara; ketentuan kurs dan biaya tetap mengikuti penyedia.'}
+ aris:{title:'ARIS · Kantin GENBI Goes to Thailand',questions:[
+  {prompt:'Atur pesanan untuk 10 orang di warung Indonesia yang berada di Thailand. Setiap anggota harus mendapat satu porsi utama. Pilih menu, periksa total baht, lalu lakukan pembayaran simulasi dari modal kelompok.',options:[{label:'Pesanan berhasil dibayar',value:'PAID'},{label:'Pembayaran belum berhasil',value:'FAILED'}],answer:'PAID',points:100,explanation:'Transaksi berhasil jika pesanan mencukupi minimal 10 porsi utama dan total belanja masih terjangkau oleh modal kelompok. Kurs simulasi: ฿1 = Rp538.'}
  ]},
  peka:{title:'PEKA · Detektif Chat',questions:[
   {prompt:'Amati tiga percakapan di layar fasilitator. Pilih semua chat yang perlu dicurigai sebagai penipuan.',answer_mode:'multi',options:[{label:'Chat A',value:'chat_a'},{label:'Chat B',value:'chat_b'},{label:'Chat C',value:'chat_c'}],answer:'chat_b|chat_c',points:25,explanation:'Chat A merupakan percakapan edukasi resmi. Chat B meminta OTP melalui tautan tidak resmi, sedangkan Chat C memakai ancaman pemblokiran dan meminta data rahasia.'},
@@ -307,11 +339,23 @@ async function refreshGameStatus(){
  $('activeGameMeta').textContent='Kelompok sedang bermain. Jawaban dikirim dari HP perwakilan kelompok.';
  $('gameStatus').textContent=s.status==='active'?'Permainan berlangsung':'Mengakhiri permainan';
  $('roundLine').textContent='RONDE '+s.current_round+' / '+total+' · '+answered+'/'+total+' TERJAWAB';
- $('hostQuestion').textContent=q?.prompt||'Semua ronde telah diproses.';
- $('hostAnswer').textContent=currentAnswered&&q?'Jawaban diterima. Kunci: '+q.correct_answer+' · '+q.explanation:'Kelompok sedang berdiskusi dan mengirim jawaban melalui HP perwakilan.';
- $('hostOptions').innerHTML=(q?.options||[]).map((o,i)=>'<div class="game-option"><strong>'+String.fromCharCode(65+i)+'.</strong>'+esc(o.label)+'</div>').join('');
- const media=(q?.media&&q.media.length)?q.media:(stationKey==='peka'?PEKA_MEDIA:[]);
- $('hostMedia').innerHTML=media.map((m,i)=>'<figure class="host-media-item"><img src="'+esc(m.url)+'" style="left:-'+(i*100)+'%" alt="'+esc(m.alt||m.label||('Materi '+(i+1)))+'"><figcaption>'+esc(m.label||('Materi '+(i+1)))+'</figcaption></figure>').join('');
+ if(stationKey==='aris'){
+  $('hostQuestion').textContent=q?.prompt||'Kelompok sedang menyelesaikan simulasi belanja.';
+  const answerRow=(s.answers||[]).find(a=>Number(a.round_no)===Number(s.current_round));
+  let receipt=null;try{receipt=answerRow?.answer?JSON.parse(answerRow.answer):null;}catch(_){}
+  $('hostAnswer').textContent=currentAnswered&&receipt
+   ?'PEMBAYARAN BERHASIL · '+Number(receipt.meal_portions||0)+' porsi utama · Total ฿'+Number(receipt.total_baht||0)+' · Konversi Rp'+Number(receipt.idr_spent||0).toLocaleString('id-ID')+' · '+Number(answerRow.points||0)+' poin'
+   :'Menunggu kelompok menyusun keranjang di HP dan menekan Bayar. Nilai konversi Rupiah akan tercatat setelah transaksi berhasil.';
+  $('hostOptions').innerHTML='';
+  $('hostMedia').innerHTML='';
+  $('roundLine').textContent=currentAnswered?'TRANSAKSI BERHASIL · 10 ORANG TERLAYANI':'SIMULASI BELANJA · MENUNGGU PEMBAYARAN';
+ }else{
+  $('hostQuestion').textContent=q?.prompt||'Semua ronde telah diproses.';
+  $('hostAnswer').textContent=currentAnswered&&q?'Jawaban diterima. Kunci: '+q.correct_answer+' · '+q.explanation:'Kelompok sedang berdiskusi dan mengirim jawaban melalui HP perwakilan.';
+  $('hostOptions').innerHTML=(q?.options||[]).map((o,i)=>'<div class="game-option"><strong>'+String.fromCharCode(65+i)+'.</strong>'+esc(o.label)+'</div>').join('');
+  const media=(q?.media&&q.media.length)?q.media:(stationKey==='peka'?PEKA_MEDIA:[]);
+  $('hostMedia').innerHTML=media.map((m,i)=>'<figure class="host-media-item"><img src="'+esc(m.url)+'" style="left:-'+(i*100)+'%" alt="'+esc(m.alt||m.label||('Materi '+(i+1)))+'"><figcaption>'+esc(m.label||('Materi '+(i+1)))+'</figcaption></figure>').join('');
+ }
  $('answerList').innerHTML=(s.answers||[]).map(a=>'<span class="answer-chip '+(a.correct?'good':'')+'">R'+a.round_no+' · '+(a.correct?'Benar':'Belum tepat')+' · '+a.points+' poin</span>').join('');
  const active=s.status==='active';
  $('nextRound').disabled=!active||!currentAnswered;$('closeGame').disabled=!active;$('nextGroup').classList.add('hidden');
