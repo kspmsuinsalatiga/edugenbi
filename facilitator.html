@@ -193,8 +193,6 @@ body.aris-menu-open{overflow:hidden}
   <div id="stageRankSlot" class="stage-rank-slot"></div>
  </section>
  <section id="stageGame" class="stage-game hidden"><div id="stageGameSlot" class="stage-game-slot"></div></section>
-</div>
-
 <div class="aris-menu-modal hidden" id="arisMenuModal" role="dialog" aria-modal="true" aria-labelledby="arisMenuTitle" aria-hidden="true">
  <section class="aris-menu-dialog">
   <header class="aris-menu-modal-head">
@@ -210,8 +208,9 @@ body.aris-menu-open{overflow:hidden}
   <footer class="aris-menu-modal-foot"><span><b>฿</b> Harga dalam baht Thailand · 1 baht = Rp538</span><button type="button" id="arisMenuDone" class="btn blue">Selesai melihat menu</button></footer>
  </section>
 </div>
+</div>
 
-<div class="toast hidden" id="toast"></div><div class="toast hidden" id="toast"></div>
+<div class="toast hidden" id="toast"></div>
 <script>
 (function(){
 'use strict';
@@ -475,6 +474,7 @@ async function refreshGameStatus(){
   $('nextRound').disabled=true;$('closeGame').disabled=true;$('nextGroup').classList.add('hidden');
   showStageLobby();await refreshStationLeaderboard();return;
  }
+ if(activeSession!==station.active_game_session_id)closeArisMenuModal();
  activeSession=station.active_game_session_id;activeToken=stationToken;
  const {data:s,error}=await db.rpc('facilitator_get_game_status',{p_session_id:activeSession});
  if(error){toast(error.message);return;}
