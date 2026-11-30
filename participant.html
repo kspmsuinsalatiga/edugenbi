@@ -157,12 +157,6 @@ body{background:#f2f6f8;color:#1d3550}
 .aris-step>span{flex:0 0 30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#e9f1f8;color:#195b91;font-size:11px;font-weight:950}
 .aris-step:nth-child(2)>span{background:#fff3e0;color:#ad7b14}.aris-step:nth-child(3)>span{background:#e8f5ed;color:#178358}
 .aris-step b{display:block;font-size:10px;color:#24415d}.aris-step small{display:block;color:#7c8d9b;font-size:8px;line-height:1.4;margin-top:3px}
-.aris-quick-picks{background:#fff;border:1px solid #e1e8ef;border-radius:16px;padding:16px;margin-bottom:15px}
-.aris-quick-title h3{font-size:15px;margin:4px 0;color:#24415d}.aris-quick-title p{font-size:9px;color:#75899a;margin:0 0 12px}
-.aris-quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.aris-quick-grid button{text-align:left;border:1px solid #dfe8ef;border-radius:12px;background:#f9fbfc;padding:11px;min-width:0;display:flex;flex-direction:column;gap:4px;cursor:pointer}
-.aris-quick-grid button:hover{border-color:#6f9fc5;background:#f2f8fc}.aris-preset-label{font-size:7px;letter-spacing:.12em;font-weight:950;color:#195b91}
-.aris-quick-grid b{font-size:10px;color:#263f57;line-height:1.35}.aris-quick-grid strong{font-size:18px;color:#178358}.aris-quick-grid small{font-size:8px;color:#7b8a96}
 .aris-mobile-dock{display:none}.aris-closed{max-width:650px;margin:24px auto;background:#fff;border:1px solid #dce6ed;border-radius:18px;padding:26px;text-align:center;box-shadow:0 14px 32px #1b45620d}
 .aris-closed-icon{margin:0 auto 14px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#fff3e0;color:#ad7b14;font-size:22px;font-weight:900}
 .aris-closed h3{font-size:22px;color:#1e3d59;margin:8px 0}.aris-closed p{font-size:11px;color:#708495;line-height:1.65;margin:0 auto 17px;max-width:460px}
@@ -220,14 +214,13 @@ body{background:#f2f6f8;color:#1d3550}
 <section id="arisCartView" class="aris-cart-view hidden" aria-live="polite">
  <div class="aris-scene">
   <div class="aris-scene-copy">
-   <span class="aris-kicker">ARIS · KANTIN GENBI GOES TO THAILAND</span>
+   <span class="aris-kicker">POS QRIS · KANTIN GENBI GOES TO THAILAND</span>
    <h2>Warung Indonesia,<br><em>rasa di negeri tetangga.</em></h2>
    <p>Susun belanja untuk 10 orang. Pilih menu berharga baht, atur porsi, lalu selesaikan transaksi kelompok.</p>
   </div>
   <div class="aris-wallet"><span class="wallet-label">MODAL KELOMPOK</span><strong>Rp100.000</strong><small>10 orang · satu keranjang tim</small><div class="wallet-rule"></div><span class="wallet-note">Saldo ditampilkan dalam Rupiah</span></div>
  </div>
  <div class="aris-steps"><div class="aris-step"><span>01</span><div><b>Pilih menu</b><small>Semua harga dalam baht (฿)</small></div></div><div class="aris-step"><span>02</span><div><b>Siapkan 10 porsi</b><small>Satu porsi utama untuk tiap orang</small></div></div><div class="aris-step"><span>03</span><div><b>Bayar pesanan</b><small>Konversi Rupiah muncul setelah berhasil</small></div></div></div>
- <section class="aris-quick-picks" id="arisQuickPicks"><div class="aris-quick-title"><span class="aris-kicker">MULAI LEBIH MUDAH</span><h3>Contoh paket untuk 10 orang</h3><p>Pilih salah satu sebagai dasar, lalu tambahkan menu lain sesuai kebutuhan.</p></div><div class="aris-quick-grid"><button type="button" data-aris-preset="main-tempe-tahu"><span class="aris-preset-label">HEMAT</span><b>10 × Nasi Tempe Tahu</b><strong>฿130</strong><small>10 porsi utama</small></button><button type="button" data-aris-preset="main-telur"><span class="aris-preset-label">VARIASI</span><b>10 × Nasi Telur</b><strong>฿150</strong><small>10 porsi utama</small></button><button type="button" data-aris-preset="bundle-rice-egg-water"><span class="aris-preset-label">PAKET HEMAT</span><b>10 × Nasi + Telur + Air</b><strong>฿170</strong><small>10 porsi utama</small></button></div></section>
  <div class="aris-workspace" id="arisWorkspace">
   <section class="aris-menu-panel">
    <div class="aris-menu-heading"><div><span class="aris-kicker">DAFTAR MENU</span><h3>Pilih hidangan</h3><p>Harga menu menggunakan baht Thailand (฿).</p></div><label class="aris-search"><span>⌕</span><input id="arisSearch" type="search" placeholder="Cari menu…" autocomplete="off"></label></div>
@@ -255,7 +248,7 @@ body{background:#f2f6f8;color:#1d3550}
 const SUPABASE_URL='https://gavsepqkjudrtjftuafa.supabase.co';
 const SUPABASE_KEY='sb_publishable_gyzrYgc7Fdl1X69w2ssIXA_Jt9ytexr';
 const MISSIONS=[
- {key:'aris',name:'ARIS',sub:'Kantin Indonesia di Thailand',icon:'📲',color:'#2868d5',soft:'#eaf2ff'},
+ {key:'aris',name:'POS QRIS',sub:'Kantin Indonesia di Thailand',icon:'📲',color:'#2868d5',soft:'#eaf2ff'},
  {key:'peka',name:'PEKA',sub:'Perlindungan konsumen',icon:'🛡️',color:'#d95149',soft:'#fff0ed'},
  {key:'ekonomi',name:'EKONOMI CERDAS',sub:'Strategi ekonomi tim',icon:'🎯',color:'#d49a1f',soft:'#fff7e6'}, {key:'final',name:'FINAL CHALLENGE',sub:'15 soal lintas pos',icon:'🏆',color:'#7954d8',soft:'#f1edff'}
 ];
@@ -411,7 +404,7 @@ async function loadQuestion(){
  const m=MISSIONS.find(x=>x.key===data.mission_key);
  $('gameTitle').textContent=(m?.name||'Game Tim')+' · '+account.team_name;
  if(data.mission_key==='aris'){
-  $('gameTitle').textContent='KANTIN GENBI GOES TO THAILAND · '+account.team_name;
+  $('gameTitle').textContent='POS QRIS · KANTIN GENBI GOES TO THAILAND · '+account.team_name;
   $('gameMeta').textContent='Belanja untuk sepuluh orang. Menu dalam baht, modal kelompok dalam Rupiah.';
   $('standardGameCard').classList.add('hidden');
   $('arisCartView').classList.remove('hidden');
@@ -482,30 +475,21 @@ function drawArisCartSummary(){
   $('arisDockAction').textContent=portions>=10?'Bayar pesanan':'Lengkapi 10 porsi';
 }
 function showArisReceipt(receipt,points){
- arisReceipt=receipt;$('arisWorkspace').classList.add('hidden');$('arisQuickPicks').classList.add('hidden');$('arisMobileDock').classList.add('hidden');$('arisClosedView').classList.add('hidden');$('arisReceipt').classList.remove('hidden');
+ arisReceipt=receipt;$('arisWorkspace').classList.add('hidden');$('arisMobileDock').classList.add('hidden');$('arisClosedView').classList.add('hidden');$('arisReceipt').classList.remove('hidden');
  const rows=Array.isArray(receipt.items)?receipt.items:[];
  $('arisReceipt').innerHTML='<div class="aris-receipt-mark">✓</div><span class="aris-kicker">TRANSAKSI BERHASIL</span><h3>Pesanan tim berhasil dibayar.</h3><p class="aris-receipt-intro">Sepuluh orang sudah mendapatkan porsi utama. Ini rincian pembayaran kelompok.</p><div class="aris-receipt-list">'+rows.map(item=>'<div><span>'+esc(item.name)+' <small>× '+Number(item.quantity)+'</small></span><b>฿'+Number(item.line_total_baht).toLocaleString('id-ID')+'</b></div>').join('')+'</div><div class="aris-receipt-total"><span>Total dibayar</span><strong>฿'+Number(receipt.total_baht).toLocaleString('id-ID')+'</strong></div><div class="aris-conversion"><div><small>Nilai Rupiah yang terkonversi</small><strong>Rp'+Number(receipt.idr_spent).toLocaleString('id-ID')+'</strong><span>฿'+Number(receipt.total_baht)+' × Rp'+Number(receipt.exchange_rate||538).toLocaleString('id-ID')+'</span></div><div><small>Sisa dari modal kelompok</small><strong>Rp'+Number(receipt.remaining_idr).toLocaleString('id-ID')+'</strong></div></div><div class="aris-receipt-foot"><span>10 orang · '+Number(receipt.meal_portions)+' porsi utama</span><b>+'+Number(points||receipt.points_awarded||100)+' poin</b></div><p class="aris-simulation-note">Pembayaran ini merupakan simulasi edukasi. Tidak ada uang sungguhan yang dipotong.</p>';
 }
 
-function setArisPreset(id){
- if(arisReceipt)return;
- const item=ARIS_MENU.find(x=>x.id===id);if(!item)return;
- arisCart={[id]:10};arisCategory='all';arisSearchTerm='';
- $('arisSearch').value='';
- drawArisCategories();drawArisMenu();drawArisCartSummary();
- setArisMessage('Paket awal dimasukkan. Kamu masih bisa menambah sayur, jajanan, atau minuman.','info');
- $('arisMenuGrid').scrollIntoView({behavior:'smooth',block:'start'});
-}
 function showArisClosed(){
  $('arisWorkspace').classList.add('hidden');
  $('arisReceipt').classList.add('hidden');
- $('arisQuickPicks').classList.add('hidden');
+ 
  $('arisClosedView').classList.remove('hidden');
  $('arisMobileDock').classList.add('hidden');
 }
 async function renderArisCart(){
  arisReceipt=null;
- $('arisWorkspace').classList.remove('hidden');$('arisQuickPicks').classList.remove('hidden');$('arisMobileDock').classList.remove('hidden');$('arisClosedView').classList.add('hidden');$('arisReceipt').classList.add('hidden');
+ $('arisWorkspace').classList.remove('hidden');$('arisMobileDock').classList.remove('hidden');$('arisClosedView').classList.add('hidden');$('arisReceipt').classList.add('hidden');
  drawArisCategories();drawArisMenu();drawArisCartSummary();
  $('arisFeedback').textContent='Pastikan pesanan mencukupi untuk 10 orang sebelum membayar.';
  const {data,error}=await db.rpc('participant_get_aris_receipt',{p_session_id:gameContext.sessionId,p_access_token:gameContext.token});
@@ -589,9 +573,6 @@ async function init(){
  }catch(e){showGate();showGateError(e.message||'Tidak dapat terhubung ke GENBI MISSION.');setStatus('⚠️ Koneksi bermasalah');}
 }
 
-$('arisQuickPicks').addEventListener('click',e=>{
- const button=e.target.closest('[data-aris-preset]');if(button)setArisPreset(button.dataset.arisPreset);
-});
 $('arisDockAction').addEventListener('click',()=>{
  if(arisPortions()>=10)checkoutArisCart();
  else $('arisMenuGrid').scrollIntoView({behavior:'smooth',block:'start'});
