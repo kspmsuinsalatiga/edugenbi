@@ -600,7 +600,7 @@ $('arisReturnHome').addEventListener('click',()=>{
  $('gameView').classList.add('hidden');$('scoreView').classList.remove('hidden');showTab('home');
  gameContext=null;arisCart={};arisReceipt=null;loadScoreboard();
 });
-$('arisCategories').addEventListener('click',e=>{$('arisCategories').addEventListener('click',e=>{
+$('arisCategories').addEventListener('click',e=>{
  const btn=e.target.closest('[data-aris-category]');if(!btn)return;
  arisCategory=btn.dataset.arisCategory;drawArisCategories();drawArisMenu();
 });
@@ -618,7 +618,7 @@ $('arisCartItems').addEventListener('click',e=>{
 $('arisSearch').addEventListener('input',e=>{arisSearchTerm=e.target.value.trim().toLowerCase();drawArisMenu();});
 $('arisCheckoutBtn').addEventListener('click',checkoutArisCart);
 
-$('scanBtn').addEventListener('click',startScanner);$('scanBtn').addEventListener('click',startScanner);
+$('scanBtn').addEventListener('click',startScanner);
 $('scanMain').addEventListener('click',startScanner);
 $('closeScanner').addEventListener('click',stopScanner);
 $('tabHome').addEventListener('click',()=>showTab('home'));
