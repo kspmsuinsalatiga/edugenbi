@@ -349,9 +349,7 @@ const ARIS_MENU=[
 const ARIS_CATEGORIES=[['all','Semua menu'],['main','Paket nasi'],['side','Lauk tambahan'],['veg','Sayur & pelengkap'],['snack','Jajanan'],['drink','Minuman'],['bundle','Paket hemat']];
 
 const ARIS_QR_MERCHANTS={
- bkk:{key:'bkk',name:'GENBI Food Court Bangkok',area:'Pratunam · Bangkok, Thailand',code:'GENBI-TH-BKK-01'},
- cnx:{key:'cnx',name:'GENBI Night Market Chiang Mai',area:'Old City · Chiang Mai, Thailand',code:'GENBI-TH-CNX-02'},
- hkt:{key:'hkt',name:'GENBI Street Kitchen Phuket',area:'Patong · Phuket, Thailand',code:'GENBI-TH-HKT-03'}
+ bkk:{key:'bkk',name:'GENBI Food Court Bangkok',area:'Pratunam · Bangkok, Thailand',code:'GENBI-TH-BKK-01'}
 };
 
 let arisCart={},arisCategory='all',arisReceipt=null,arisSearchTerm='',arisPaymentMerchantKey=null;
@@ -449,7 +447,13 @@ async function handleScannedUrl(value){
  }
  if(scan.type==='station'){
   const {data:joined,error}=await db.rpc('participant_join_station',{p_station_id:scan.stationId,p_access_token:scan.token});
-  if(error)throw error;
+  if(error){
+   const message=String(error.message||'');
+   if(message.includes('QR pos tidak valid')||message.includes('kedaluwarsa')||message.includes('pos sudah ditutup')){
+    throw new Error('QR pos ini sudah tidak aktif. Minta fasilitator membuka atau menampilkan QR pos terbaru, lalu scan ulang.');
+   }
+   throw error;
+  }
   const changedSession=gameContext?.sessionId!==joined.session_id;
   if(changedSession){arisCart={};arisReceipt=null;arisPaymentMerchantKey=null;}
   gameContext={sessionId:joined.session_id,token:scan.token,missionKey:joined.mission_key};
