@@ -131,11 +131,70 @@ body{background:#f4f3ed;color:#24332c}
 @media(max-width:880px){.aris-workspace{grid-template-columns:1fr}.aris-cart-panel{position:static}.aris-scene{align-items:flex-start}.aris-scene:after{right:-90px}}
 @media(max-width:620px){.top{padding:11px 14px}.wrap{padding:15px 13px 38px}.hero{padding:21px 19px}.aris-scene{display:grid;padding:21px;gap:17px}.aris-wallet{width:100%;max-width:320px;flex-basis:auto}.aris-scene:after{right:-170px;top:-125px}.aris-menu-heading{display:grid;align-items:stretch}.aris-search{width:100%}.aris-menu-grid{grid-template-columns:1fr}.aris-menu-item{min-height:125px}.aris-cart-panel{padding:15px}.aris-receipt{padding:20px}.aris-conversion{grid-template-columns:1fr}.aris-portion-copy{display:grid;gap:4px}}
 
+
+/* GENBI identity system: blue, red, yellow, green */
+:root{--navy:#123b66;--navy2:#1d5986;--ink:#1d3550;--muted:#6e8091;--line:#dfe7ed;--paper:#f2f6f8;--green:#178358;--blue:#216ba5;--red:#d94e4e;--gold:#e7b638;--shadow:0 12px 30px rgba(20,54,83,.08)}
+body{background:#f2f6f8;color:#1d3550}
+.top{position:relative;background:linear-gradient(105deg,#123b66,#1e5f8f);padding:13px 22px 16px}
+.top:after{content:"";position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#216ba5 0 25%,#d94e4e 25% 50%,#e7b638 50% 75%,#178358 75% 100%)}
+.mark{background:conic-gradient(#216ba5 0 25%,#d94e4e 25% 50%,#e7b638 50% 75%,#178358 75%);color:#fff;border:2px solid #fff;border-radius:12px;box-shadow:0 3px 12px #071b3030}
+.brand small{letter-spacing:.10em}.wrap{max-width:1240px}
+.hero{background:linear-gradient(118deg,#123b66,#1e628e);box-shadow:0 18px 38px #164b7624;border-radius:20px}
+.hero:after{content:"";width:270px;height:270px;border:2px solid #ffffff18;border-radius:50%;right:-70px;top:-95px;font-size:0;box-shadow:0 0 0 28px #ffffff08,0 0 0 56px #ffffff05}
+.hero .eyebrow{color:#f4cb60}.hero p{color:#e2edf6}.total{background:#ffffff14;border-color:#ffffff30}
+.summary,.panel,.score-card{border-color:#dfe7ed;box-shadow:0 8px 24px #16354c0b}
+.portal-tab.active{background:#123b66;border-color:#123b66}
+.btn{background:#178358;box-shadow:0 5px 14px #17835822}.btn.secondary{background:#edf3f7;color:#315674;border-color:#dce7ef;box-shadow:none}
+.gate{background:#0c2e4de8}.gate-card{border-top:4px solid #e7b638}.gate-logo{background:conic-gradient(#216ba5 0 25%,#d94e4e 25% 50%,#e7b638 50% 75%,#178358 75%);color:#fff}
+.aris-scene{background:linear-gradient(112deg,#123b66,#1d5d88 70%,#2575a0);box-shadow:0 16px 35px #163f6226}.aris-scene h2 em{color:#f4ce64}.aris-kicker{color:#f4ce64}
+.aris-wallet{background:#ffffff15;border-color:#ffffff38}.aris-workspace{grid-template-columns:minmax(0,1.4fr) minmax(310px,.75fr)}
+.aris-menu-panel,.aris-cart-panel{border-color:#dce6ed;box-shadow:0 8px 24px #1d4a6a0a}.aris-category.active{border-color:#195b91;background:#195b91}
+.aris-menu-price,.aris-cart-row-actions>strong,.aris-total-row strong{color:#195b91}.aris-add{border-color:#d7e8df;background:#edf7f0;color:#167249}
+.aris-portion-copy b{color:#1c4d77}.aris-progress span{background:#178358}.aris-pay-btn{background:#178358}
+.aris-receipt-mark{background:#e8f5ed;color:#178358}.aris-conversion>div{background:#eef4f8}.aris-receipt-foot{background:#edf5ef}.aris-receipt-foot b{color:#178358}
+.aris-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0 0 14px}
+.aris-step{display:flex;align-items:center;gap:11px;padding:12px 13px;background:#fff;border:1px solid #e0e8ef;border-radius:13px;min-width:0}
+.aris-step>span{flex:0 0 30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#e9f1f8;color:#195b91;font-size:11px;font-weight:950}
+.aris-step:nth-child(2)>span{background:#fff3e0;color:#ad7b14}.aris-step:nth-child(3)>span{background:#e8f5ed;color:#178358}
+.aris-step b{display:block;font-size:10px;color:#24415d}.aris-step small{display:block;color:#7c8d9b;font-size:8px;line-height:1.4;margin-top:3px}
+.aris-quick-picks{background:#fff;border:1px solid #e1e8ef;border-radius:16px;padding:16px;margin-bottom:15px}
+.aris-quick-title h3{font-size:15px;margin:4px 0;color:#24415d}.aris-quick-title p{font-size:9px;color:#75899a;margin:0 0 12px}
+.aris-quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.aris-quick-grid button{text-align:left;border:1px solid #dfe8ef;border-radius:12px;background:#f9fbfc;padding:11px;min-width:0;display:flex;flex-direction:column;gap:4px;cursor:pointer}
+.aris-quick-grid button:hover{border-color:#6f9fc5;background:#f2f8fc}.aris-preset-label{font-size:7px;letter-spacing:.12em;font-weight:950;color:#195b91}
+.aris-quick-grid b{font-size:10px;color:#263f57;line-height:1.35}.aris-quick-grid strong{font-size:18px;color:#178358}.aris-quick-grid small{font-size:8px;color:#7b8a96}
+.aris-mobile-dock{display:none}.aris-closed{max-width:650px;margin:24px auto;background:#fff;border:1px solid #dce6ed;border-radius:18px;padding:26px;text-align:center;box-shadow:0 14px 32px #1b45620d}
+.aris-closed-icon{margin:0 auto 14px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#fff3e0;color:#ad7b14;font-size:22px;font-weight:900}
+.aris-closed h3{font-size:22px;color:#1e3d59;margin:8px 0}.aris-closed p{font-size:11px;color:#708495;line-height:1.65;margin:0 auto 17px;max-width:460px}
+@media(max-width:880px){.aris-workspace{grid-template-columns:1fr}.aris-cart-panel{position:static}.aris-quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){
+ .top{padding:10px 12px 14px;align-items:center;gap:7px}.brand{gap:8px;min-width:0}.brand b{font-size:12px}.brand small{font-size:7px;letter-spacing:.04em}.mark{width:35px;height:35px;flex:0 0 35px}
+ .top-actions{gap:5px}.top-actions .pill{padding:6px 8px;font-size:8px}.top-actions .btn{padding:8px 9px;font-size:9px}
+ .wrap{padding:13px 11px 38px}.hero{border-radius:16px;padding:17px}.hero h1{font-size:26px}.hero p{font-size:10px;line-height:1.55}
+ .summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.summary{min-width:0}.aris-cart-view{gap:10px;margin-top:7px;padding-bottom:86px}
+ .aris-scene{display:grid;grid-template-columns:1fr;padding:19px;border-radius:16px;gap:14px;min-height:auto}.aris-scene:after{right:-170px;top:-125px}.aris-scene h2{font-size:26px}.aris-scene p{font-size:10px}
+ .aris-wallet{width:100%;max-width:none;padding:12px 14px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 8px}.aris-wallet strong{font-size:22px;margin:2px 0}.wallet-label{font-size:7px}.aris-wallet small{font-size:8px}.wallet-rule{display:none}.wallet-note{grid-column:1/-1;font-size:8px}
+ .aris-steps{grid-template-columns:1fr;gap:6px;margin-bottom:0}.aris-step{padding:9px 11px;gap:9px}.aris-step>span{width:27px;height:27px;flex-basis:27px}.aris-step b{font-size:9px}.aris-step small{font-size:8px}
+ .aris-quick-picks{padding:12px;border-radius:13px;margin-bottom:0}.aris-quick-title h3{font-size:13px}.aris-quick-grid{grid-template-columns:1fr;gap:7px}
+ .aris-quick-grid button{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:9px 11px}.aris-quick-grid button .aris-preset-label{grid-column:1/-1}.aris-quick-grid button b{font-size:9px}.aris-quick-grid button strong{font-size:14px;grid-column:2;grid-row:2}.aris-quick-grid button small{font-size:7px}
+ .aris-workspace{display:flex;flex-direction:column;gap:10px;min-width:0}.aris-menu-panel,.aris-cart-panel{width:100%;padding:13px;border-radius:14px}
+ .aris-menu-heading{display:grid;grid-template-columns:1fr;gap:9px;align-items:stretch;margin-bottom:10px}.aris-menu-heading h3,.aris-cart-heading h3{font-size:17px}.aris-menu-heading p{font-size:9px}.aris-search{min-width:0;width:100%;min-height:38px}.aris-search input{font-size:12px}
+ .aris-categories{gap:6px;padding-bottom:9px}.aris-category{font-size:8px;padding:7px 9px}.aris-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .aris-menu-item{min-height:130px;padding:10px;border-radius:11px}.aris-menu-meta>span:first-child{font-size:7px}.aris-menu-price{font-size:10px}.aris-menu-item h4{font-size:10px;line-height:1.35}.aris-menu-item p{font-size:8px}.aris-add{padding:7px 8px;font-size:8px}.aris-mini-qty{gap:5px}.aris-mini-qty button{width:26px;height:26px}
+ .aris-cart-panel{position:relative;top:auto}.aris-cart-items{max-height:300px;min-height:72px}.aris-cart-row-copy b{font-size:9px}.aris-cart-row-actions>strong{font-size:10px}.aris-total-row strong{font-size:23px}.aris-cart-footer>p{font-size:8px}.aris-pay-btn{min-height:43px;font-size:10px}.aris-feedback{font-size:9px}
+ .aris-receipt{padding:17px;border-radius:16px}.aris-receipt h3{font-size:21px}.aris-receipt-list>div{font-size:9px}.aris-conversion{grid-template-columns:1fr;gap:7px}.aris-conversion>div{padding:10px}.aris-conversion strong{font-size:18px}.aris-receipt-foot{align-items:flex-start;flex-direction:column}
+ .aris-closed{padding:20px 16px}.aris-closed h3{font-size:19px}
+ .aris-mobile-dock{position:fixed;z-index:45;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #dce6ed;box-shadow:0 -8px 25px #153b5717}
+ .aris-mobile-dock>div{min-width:0}.aris-mobile-dock small{display:block;font-size:8px;color:#788b9b}.aris-mobile-dock strong{display:block;color:#195b91;font-size:19px;line-height:1.2}
+ .aris-mobile-dock button{border:0;border-radius:10px;padding:11px 15px;background:#178358;color:#fff;font-size:10px;font-weight:950;min-width:136px;white-space:nowrap}.aris-mobile-dock button:disabled{opacity:.45}
+}
+@media(max-width:380px){.top-actions .pill:nth-child(2){display:none}.aris-menu-grid{grid-template-columns:1fr}.aris-menu-item{min-height:112px}.aris-mobile-dock button{min-width:120px;padding:10px 11px}}
+
 </style>
 </head>
 <body>
 <header class="top">
- <div class="brand"><div class="mark">G</div><div><b>GENBI MISSION</b><small>TEAM PLAYER PORTAL</small></div></div>
+ <div class="brand"><div class="mark">G</div><div><b>GENBI MISSION</b><small>GENERASI BARU INDONESIA · TEAM PORTAL</small></div></div>
  <div class="top-actions"><span class="pill" id="teamLabel">Belum login</span><span class="pill" id="sync">Menghubungkan…</span><button class="btn secondary" id="scanBtn" type="button" disabled>▦ Scan QR</button></div>
 </header>
 <main class="wrap hidden" id="appView">
@@ -167,6 +226,8 @@ body{background:#f4f3ed;color:#24332c}
   </div>
   <div class="aris-wallet"><span class="wallet-label">MODAL KELOMPOK</span><strong>Rp100.000</strong><small>10 orang · satu keranjang tim</small><div class="wallet-rule"></div><span class="wallet-note">Saldo ditampilkan dalam Rupiah</span></div>
  </div>
+ <div class="aris-steps"><div class="aris-step"><span>01</span><div><b>Pilih menu</b><small>Semua harga dalam baht (฿)</small></div></div><div class="aris-step"><span>02</span><div><b>Siapkan 10 porsi</b><small>Satu porsi utama untuk tiap orang</small></div></div><div class="aris-step"><span>03</span><div><b>Bayar pesanan</b><small>Konversi Rupiah muncul setelah berhasil</small></div></div></div>
+ <section class="aris-quick-picks" id="arisQuickPicks"><div class="aris-quick-title"><span class="aris-kicker">MULAI LEBIH MUDAH</span><h3>Contoh paket untuk 10 orang</h3><p>Pilih salah satu sebagai dasar, lalu tambahkan menu lain sesuai kebutuhan.</p></div><div class="aris-quick-grid"><button type="button" data-aris-preset="main-tempe-tahu"><span class="aris-preset-label">HEMAT</span><b>10 × Nasi Tempe Tahu</b><strong>฿130</strong><small>10 porsi utama</small></button><button type="button" data-aris-preset="main-telur"><span class="aris-preset-label">VARIASI</span><b>10 × Nasi Telur</b><strong>฿150</strong><small>10 porsi utama</small></button><button type="button" data-aris-preset="bundle-rice-egg-water"><span class="aris-preset-label">PAKET HEMAT</span><b>10 × Nasi + Telur + Air</b><strong>฿170</strong><small>10 porsi utama</small></button></div></section>
  <div class="aris-workspace" id="arisWorkspace">
   <section class="aris-menu-panel">
    <div class="aris-menu-heading"><div><span class="aris-kicker">DAFTAR MENU</span><h3>Pilih hidangan</h3><p>Harga menu menggunakan baht Thailand (฿).</p></div><label class="aris-search"><span>⌕</span><input id="arisSearch" type="search" placeholder="Cari menu…" autocomplete="off"></label></div>
@@ -181,6 +242,8 @@ body{background:#f4f3ed;color:#24332c}
   </aside>
  </div>
  <section id="arisReceipt" class="aris-receipt hidden"></section>
+ <section id="arisClosedView" class="aris-closed hidden" role="status"><div class="aris-closed-icon">↻</div><span class="aris-kicker">SESI POS 1</span><h3>Sesi permainan sudah ditutup.</h3><p>Fasilitator mungkin sudah menyelesaikan ronde atau mengganti QR. Pesanan dari sesi lama tidak dapat dibayar lagi.</p><button class="btn" id="arisReturnHome" type="button">Kembali ke beranda & scan QR terbaru</button></section>
+ <div class="aris-mobile-dock" id="arisMobileDock"><div><small><span id="arisDockCount">0 item</span> · Total belanja</small><strong id="arisDockTotal">฿0</strong></div><button type="button" id="arisDockAction" disabled>Lengkapi pesanan</button></div>
 </section></section>
 </main>
 <div class="gate" id="gate"><div class="gate-card"><div class="gate-logo">G</div><div class="eyebrow">LOGIN AKUN KELOMPOK</div><h2 id="gateTitle">Masuk sebagai satu tim</h2><p id="gateSub">Masukkan kode akun kelompok dari fasilitator. Satu kode hanya dapat diklaim pada satu perangkat/browser.</p><form id="teamLogin"><div class="field"><label for="teamCode">KODE KELOMPOK</label><input id="teamCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Masukkan 8 karakter" required minlength="8" maxlength="8"></div><button class="btn" id="loginBtn" style="width:100%;padding:13px">Masuk ke akun kelompok →</button></form><div class="error" id="gateError"></div><div class="note">Setelah login, gunakan perangkat yang sama untuk scan QR kehadiran dan QR setiap pos. Simpan kode kelompok dengan baik. Jika perangkat berganti, minta fasilitator reset akun kelompok.</div></div></div>
@@ -331,7 +394,8 @@ async function handleScannedUrl(value){
  if(scan.type==='station'){
   const {data:joined,error}=await db.rpc('participant_join_station',{p_station_id:scan.stationId,p_access_token:scan.token});
   if(error)throw error;
-  gameContext={sessionId:joined.session_id,token:scan.token};
+  if(gameContext?.sessionId!==joined.session_id){arisCart={};arisReceipt=null;}
+   gameContext={sessionId:joined.session_id,token:scan.token,missionKey:joined.mission_key};
   toast(joined.status==='already_joined'?'Kembali ke sesi kelompok.':'Pos berhasil dimasuki: '+joined.team_name+'.');
  }else{
   gameContext={sessionId:scan.sessionId,token:scan.token};
@@ -412,20 +476,42 @@ function drawArisCartSummary(){
  $('arisPortionFill').style.width=Math.min(100,portions/10*100)+'%';
  $('arisCartItems').innerHTML=rows.length?rows.map(item=>'<div class="aris-cart-row"><div class="aris-cart-row-copy"><b>'+esc(item.name)+'</b><small>฿'+item.price+' × '+arisQty(item.id)+'</small></div><div class="aris-cart-row-actions"><strong>฿'+(item.price*arisQty(item.id))+'</strong><div class="aris-mini-qty"><button type="button" data-aris-dec="'+item.id+'" aria-label="Kurangi">−</button><b>'+arisQty(item.id)+'</b><button type="button" data-aris-inc="'+item.id+'" aria-label="Tambah">+</button></div></div></div>').join(''):'<div class="aris-cart-empty"><span>＋</span><b>Keranjang masih kosong</b><small>Pilih menu dari daftar di sebelah kiri.</small></div>';
  $('arisCheckoutBtn').disabled=!rows.length;
+  $('arisDockCount').textContent=rows.reduce((n,x)=>n+arisQty(x.id),0)+' item';
+  $('arisDockTotal').textContent='฿'+total.toLocaleString('id-ID');
+  $('arisDockAction').disabled=!rows.length||!!arisReceipt;
+  $('arisDockAction').textContent=portions>=10?'Bayar pesanan':'Lengkapi 10 porsi';
 }
 function showArisReceipt(receipt,points){
  arisReceipt=receipt;$('arisWorkspace').classList.add('hidden');$('arisReceipt').classList.remove('hidden');
  const rows=Array.isArray(receipt.items)?receipt.items:[];
  $('arisReceipt').innerHTML='<div class="aris-receipt-mark">✓</div><span class="aris-kicker">TRANSAKSI BERHASIL</span><h3>Pesanan tim berhasil dibayar.</h3><p class="aris-receipt-intro">Sepuluh orang sudah mendapatkan porsi utama. Ini rincian pembayaran kelompok.</p><div class="aris-receipt-list">'+rows.map(item=>'<div><span>'+esc(item.name)+' <small>× '+Number(item.quantity)+'</small></span><b>฿'+Number(item.line_total_baht).toLocaleString('id-ID')+'</b></div>').join('')+'</div><div class="aris-receipt-total"><span>Total dibayar</span><strong>฿'+Number(receipt.total_baht).toLocaleString('id-ID')+'</strong></div><div class="aris-conversion"><div><small>Nilai Rupiah yang terkonversi</small><strong>Rp'+Number(receipt.idr_spent).toLocaleString('id-ID')+'</strong><span>฿'+Number(receipt.total_baht)+' × Rp'+Number(receipt.exchange_rate||538).toLocaleString('id-ID')+'</span></div><div><small>Sisa dari modal kelompok</small><strong>Rp'+Number(receipt.remaining_idr).toLocaleString('id-ID')+'</strong></div></div><div class="aris-receipt-foot"><span>10 orang · '+Number(receipt.meal_portions)+' porsi utama</span><b>+'+Number(points||receipt.points_awarded||100)+' poin</b></div><p class="aris-simulation-note">Pembayaran ini merupakan simulasi edukasi. Tidak ada uang sungguhan yang dipotong.</p>';
 }
-async function renderArisCart(){
+
+function setArisPreset(id){
+ if(arisReceipt)return;
+ const item=ARIS_MENU.find(x=>x.id===id);if(!item)return;
+ arisCart={[id]:10};arisCategory='all';arisSearchTerm='';
+ $('arisSearch').value='';
+ drawArisCategories();drawArisMenu();drawArisCartSummary();
+ setArisMessage('Paket awal dimasukkan. Kamu masih bisa menambah sayur, jajanan, atau minuman.','info');
+ $('arisMenuGrid').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function showArisClosed(){
+ $('arisWorkspace').classList.add('hidden');
+ $('arisReceipt').classList.add('hidden');
+ $('arisQuickPicks').classList.add('hidden');
+ $('arisClosedView').classList.remove('hidden');
+ $('arisMobileDock').classList.add('hidden');
+}
+async function renderArisCart(){async function renderArisCart(){
  arisReceipt=null;
  $('arisWorkspace').classList.remove('hidden');$('arisReceipt').classList.add('hidden');
  drawArisCategories();drawArisMenu();drawArisCartSummary();
  $('arisFeedback').textContent='Pastikan pesanan mencukupi untuk 10 orang sebelum membayar.';
  const {data,error}=await db.rpc('participant_get_aris_receipt',{p_session_id:gameContext.sessionId,p_access_token:gameContext.token});
  if(error)throw error;
- if(data?.paid){showArisReceipt(data.receipt,100);}
+ if(data?.paid){showArisReceipt(data.receipt,100);return;}
+ if(data?.session_status!=='active'||data?.session_expired){showArisClosed();}
 }
 async function checkoutArisCart(){
  if(!gameContext||arisReceipt)return;
@@ -438,7 +524,9 @@ async function checkoutArisCart(){
  try{
   const {data,error}=await db.rpc('participant_submit_aris_cart',{p_session_id:gameContext.sessionId,p_access_token:gameContext.token,p_items:items});
   if(error)throw error;
-  if(data.status==='insufficient'){
+  if(data.status==='closed'){
+   showArisClosed();
+  }else if(data.status==='insufficient'){
    setArisMessage('Pembayaran gagal karena saldo Rupiah tidak mencukupi. Kurangi beberapa menu, lalu coba bayar kembali.','error');
   }else if(data.status==='needs_meals'){
    setArisMessage('Porsi utama belum cukup untuk 10 orang. Tambahkan '+Number(data.needed_portions||1)+' porsi utama lagi.','warn');
@@ -501,7 +589,18 @@ async function init(){
  }catch(e){showGate();showGateError(e.message||'Tidak dapat terhubung ke GENBI MISSION.');setStatus('⚠️ Koneksi bermasalah');}
 }
 
-$('arisCategories').addEventListener('click',e=>{
+$('arisQuickPicks').addEventListener('click',e=>{
+ const button=e.target.closest('[data-aris-preset]');if(button)setArisPreset(button.dataset.arisPreset);
+});
+$('arisDockAction').addEventListener('click',()=>{
+ if(arisPortions()>=10)checkoutArisCart();
+ else $('arisMenuGrid').scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('arisReturnHome').addEventListener('click',()=>{
+ $('gameView').classList.add('hidden');$('scoreView').classList.remove('hidden');showTab('home');
+ gameContext=null;arisCart={};arisReceipt=null;loadScoreboard();
+});
+$('arisCategories').addEventListener('click',e=>{$('arisCategories').addEventListener('click',e=>{
  const btn=e.target.closest('[data-aris-category]');if(!btn)return;
  arisCategory=btn.dataset.arisCategory;drawArisCategories();drawArisMenu();
 });
