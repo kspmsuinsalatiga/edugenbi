@@ -120,6 +120,55 @@ body{background:#f2f6f8;color:#1d3550}
 @media(max-width:650px){.top{padding:10px 12px 14px}.brand{min-width:0}.brand b{font-size:12px}.brand small{font-size:7px;letter-spacing:.02em}.mark{width:35px;height:35px}.wrap{padding:13px 11px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.attendance{grid-template-columns:1fr}.att-list{grid-template-columns:1fr}.game-layout{grid-template-columns:1fr}.host-media-grid{grid-template-columns:1fr}.stage-header{grid-template-columns:1fr;padding:10px 12px}.stage-actions{justify-content:flex-end;flex-wrap:wrap}.stage-btn{font-size:9px;padding:8px 10px}.stage-lobby{padding:10px;gap:10px}.stage-qr-panel,#stageRankSlot>.panel{padding:15px}.stage-game{padding:10px}.stage-game-slot .game-question{padding:18px}.stage-game-slot .game-option-list{grid-template-columns:1fr}.stage-game-slot .host-media-item{min-height:250px;max-height:35vh}.aris-host-panel{padding:16px;min-height:230px}.aris-host-menu-groups{grid-template-columns:1fr 1fr;gap:6px}.aris-host-menu-groups section{padding:7px}.aris-host-menu-groups section>div{font-size:7px}.head h1{font-size:23px}.head{align-items:flex-start}}
 @media(max-width:390px){.team-grid{grid-template-columns:1fr}.stats{gap:6px}.stage-actions .stage-btn{padding:7px 8px}.aris-host-menu-groups{grid-template-columns:1fr}}
 
+
+/* Pos QRIS catalog modal */
+body.aris-menu-open{overflow:hidden}
+.aris-menu-open-btn{width:100%;display:flex;align-items:center;gap:12px;text-align:left;margin-top:16px;padding:13px 15px;border:1px solid #ffffff38;border-radius:13px;background:#ffffff12;color:#fff;cursor:pointer;transition:background .16s,border-color .16s}
+.aris-menu-open-btn:hover{background:#ffffff20;border-color:#f4ce64}
+.aris-menu-open-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:11px;background:#f4ce64;color:#123b66;font-size:20px;font-weight:900}
+.aris-menu-open-copy{min-width:0;flex:1}.aris-menu-open-copy b{display:block;font-size:11px;color:#fff}.aris-menu-open-copy small{display:block;margin-top:3px;font-size:8px;color:#d6e4ee}
+.aris-menu-open-arrow{color:#f4ce64;font-size:18px}
+.aris-menu-modal{position:fixed;inset:0;z-index:50000;background:rgba(5,25,45,.78);backdrop-filter:blur(9px);display:grid;place-items:center;padding:22px}
+.aris-menu-dialog{width:min(1040px,100%);max-height:min(90vh,900px);display:flex;flex-direction:column;overflow:hidden;border-radius:23px;background:#f4f7fa;color:#183a59;border:1px solid #ffffff5c;box-shadow:0 32px 100px #00142670}
+.aris-menu-modal-head{padding:23px 25px 18px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;background:linear-gradient(112deg,#123b66,#1e628e);color:#fff}
+.aris-menu-modal-kicker{font-size:9px;letter-spacing:.15em;font-weight:950;color:#f4ce64}
+.aris-menu-modal-head h2{font-size:clamp(22px,3vw,31px);letter-spacing:-.04em;margin:6px 0 5px;color:#fff}
+.aris-menu-modal-head p{font-size:10px;color:#dbe7f0;line-height:1.5;margin:0;max-width:610px}
+.aris-menu-close{width:38px;height:38px;flex:0 0 38px;border:1px solid #ffffff4a;border-radius:50%;background:#ffffff15;color:#fff;font-size:25px;line-height:1;cursor:pointer}
+.aris-menu-modal-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 22px 10px;background:#fff}
+.aris-menu-modal-search{display:flex;align-items:center;gap:9px;flex:1;max-width:520px;border:1px solid #dce5ed;border-radius:11px;background:#f8fafc;padding:9px 12px}
+.aris-menu-modal-search span{font-size:18px;color:#5d7c98}.aris-menu-modal-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#173a59;font-size:11px}
+.aris-menu-result-count{font-size:9px;color:#6d8293;font-weight:850;white-space:nowrap}
+.aris-menu-tabs{display:flex;gap:7px;padding:3px 22px 13px;background:#fff;overflow-x:auto;scrollbar-width:thin}
+.aris-menu-tab{white-space:nowrap;border:1px solid #dce5ed;border-radius:999px;background:#f7fafc;color:#557087;padding:8px 11px;font-size:8px;font-weight:900;cursor:pointer}
+.aris-menu-tab.active{background:#123b66;border-color:#123b66;color:#fff}
+.aris-menu-modal-content{padding:14px 22px 20px;overflow:auto;min-height:180px}
+.aris-menu-category-section+.aris-menu-category-section{margin-top:19px}
+.aris-menu-category-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px}
+.aris-menu-category-heading h3{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#1c4f77;margin:0}
+.aris-menu-category-heading span{font-size:8px;color:#7c8e9d}
+.aris-menu-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.aris-menu-card{display:flex;align-items:center;justify-content:space-between;gap:9px;min-width:0;min-height:60px;border:1px solid #e0e8ef;border-radius:12px;padding:10px 12px;background:#fff}
+.aris-menu-card>div{min-width:0}.aris-menu-card b{display:block;font-size:9px;line-height:1.35;color:#29465f}.aris-menu-card small{display:block;margin-top:4px;color:#8b9aa7;font-size:7px}
+.aris-menu-card strong{flex:0 0 auto;color:#148259;font-size:14px}
+.aris-menu-empty{padding:50px 15px;text-align:center;border:1px dashed #cbd9e3;border-radius:14px;color:#71889b;font-size:11px}
+.aris-menu-modal-foot{padding:13px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #e0e8ef;background:#fff}
+.aris-menu-modal-foot>span{font-size:8px;color:#75899a}.aris-menu-modal-foot>span b{color:#16815c;font-size:13px}
+.aris-menu-modal-foot .btn{font-size:9px;padding:10px 14px;white-space:nowrap}
+@media(max-width:700px){
+ .aris-menu-modal{padding:0;place-items:end center}
+ .aris-menu-dialog{width:100%;max-height:94dvh;border-radius:19px 19px 0 0;border-bottom:0}
+ .aris-menu-modal-head{padding:18px 16px 14px}.aris-menu-modal-head p{font-size:9px}
+ .aris-menu-modal-tools{padding:11px 14px 8px;align-items:stretch;flex-direction:column;gap:7px}
+ .aris-menu-modal-search{max-width:none;min-height:39px}.aris-menu-result-count{align-self:flex-end}
+ .aris-menu-tabs{padding:3px 14px 11px}.aris-menu-modal-content{padding:11px 14px 18px}
+ .aris-menu-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .aris-menu-card{min-height:58px;padding:9px}.aris-menu-card b{font-size:8px}.aris-menu-card strong{font-size:12px}
+ .aris-menu-modal-foot{padding:10px 14px calc(10px + env(safe-area-inset-bottom));align-items:stretch;flex-direction:column}
+ .aris-menu-modal-foot .btn{width:100%;min-height:42px}
+}
+@media(max-width:370px){.aris-menu-card-grid{grid-template-columns:1fr}.aris-menu-card{min-height:50px}}
+
 </style>
 </head>
 <body>
@@ -131,7 +180,7 @@ body{background:#f2f6f8;color:#1d3550}
  <section class="panel"><h2>1. Akun kelompok & perangkat</h2><p class="sub">Setiap kelompok memakai satu kode akses dan satu perangkat utama. Reset hanya jika kelompok harus pindah perangkat; tindakan ini akan melepas akun yang sedang terhubung.</p><div id="teamGrid" class="team-grid"></div></section>
  <section class="panel"><h2>2. Scan kehadiran saat kelompok datang</h2><p class="sub">Tekan mulai kehadiran, tampilkan QR di meja registrasi, lalu setiap akun kelompok memindai QR yang sama. Sistem mencatat satu check-in per kelompok (bukan absensi nama anggota satu per satu).</p><div class="attendance"><div><div class="game-controls"><button class="btn" id="startAttendance">＋ Mulai sesi kehadiran & tampilkan QR</button><button class="btn red" id="closeAttendance" disabled>Tutup check-in</button><button class="btn ghost" id="refreshAttendance">↻ Refresh daftar</button></div><div class="notice" id="attendanceNotice">Belum ada sesi kehadiran yang dibuka.</div><div id="attendanceList" class="att-list"></div></div><div class="qr-box" id="attendanceQr"><b>QR kehadiran tampil di sini</b><small>QR akan dibuat setelah tombol mulai ditekan.</small></div></div></section>
  <section class="panel"><h2>3. Kendali permainan pos</h2><p class="sub">Pilih salah satu pos yang tersedia lalu mulai. Untuk pindah pos, tekan Ganti Pos pada bagian atas layar presentasi, pilih pos lain, lalu mulai kembali. Layar menunggu menampilkan QR dan Top Rank.</p><div class="game-layout">
-  <aside class="game-form"><div class="eyebrow" style="margin-bottom:9px">KONTROL POS</div><label for="gameMission">POS YANG DIJAGA</label><select id="gameMission"><option value="aris">Pos 1 · ARIS — Kantin GENBI di Thailand</option><option value="peka">Pos 2 · PEKA — Detektif Chat</option><option value="ekonomi">Pos 3 · Ekonomi Cerdas — Economic Strategy</option><option value="final">Final Challenge — Bank Sentral Quiz</option></select><button class="btn blue" id="startGame" style="width:100%;padding:12px">▶ Mulai pos & tampilkan QR</button><div class="notice warn">Layar presentasi tampil penuh. Setelah kelompok scan, game muncul otomatis. Fasilitator mengatur ronde; setelah ronde terakhir ditutup, layar otomatis kembali ke QR dan Top Rank. Kelompok yang sudah menyelesaikan pos tidak dapat mengulang poin lagi.</div></aside>
+  <aside class="game-form"><div class="eyebrow" style="margin-bottom:9px">KONTROL POS</div><label for="gameMission">POS YANG DIJAGA</label><select id="gameMission"><option value="aris">Pos 1 · POS QRIS — Kantin Indonesia di Thailand</option><option value="peka">Pos 2 · PEKA — Detektif Chat</option><option value="ekonomi">Pos 3 · Ekonomi Cerdas — Economic Strategy</option><option value="final">Final Challenge — Bank Sentral Quiz</option></select><button class="btn blue" id="startGame" style="width:100%;padding:12px">▶ Mulai pos & tampilkan QR</button><div class="notice warn">Layar presentasi tampil penuh. Setelah kelompok scan, game muncul otomatis. Fasilitator mengatur ronde; setelah ronde terakhir ditutup, layar otomatis kembali ke QR dan Top Rank. Kelompok yang sudah menyelesaikan pos tidak dapat mengulang poin lagi.</div></aside>
   <div class="game-info"><div class="game-top"><div><div class="eyebrow" id="activeGameLabel">BELUM ADA POS AKTIF</div><h3 id="activeGameTitle">Pilih pos yang dijaga</h3><p class="sub" id="activeGameMeta">QR pos akan muncul setelah tombol mulai ditekan.</p></div><span class="status" id="gameStatus">Standby</span></div><div class="qr-inline"><div class="qr-box" id="gameQr"><b>QR pos tampil di sini</b><small>QR ini dipakai ulang untuk menerima kelompok berikutnya.</small></div><div><div class="game-kicker" id="roundLine">MENUNGGU KELOMPOK</div><div class="game-question"><b id="hostQuestion">Kelompok berikutnya silakan scan QR pos.</b><p id="hostAnswer">Setelah scan berhasil, tantangan akan tampil di layar fasilitator.</p></div><div class="host-media-grid" id="hostMedia"></div><div class="game-option-list" id="hostOptions"></div><div class="answer-list" id="answerList"></div><div class="game-controls"><button class="btn blue" id="nextRound" disabled>Buka ronde berikutnya</button><button class="btn red" id="closeGame" disabled>Tutup game</button><button class="btn hidden" id="nextGroup">Kembali ke QR untuk kelompok berikutnya</button><button class="btn ghost" id="refreshGame" disabled>↻ Perbarui status</button></div></div></div></div>
  </div></section>
  <section class="panel"><h2>4. Leaderboard pos ini</h2><p class="sub">Peringkat hanya untuk pos yang sedang dipilih. Leaderboard keseluruhan tersedia di menu khusus peserta.</p><div class="station-top"><div><div class="eyebrow">PERINGKAT TERTINGGI</div><b id="stationTop">Belum ada kelompok yang memperoleh skor.</b></div><strong id="stationTopScore">—</strong></div><div class="table-wrap"><table><thead><tr><th>Rank pos</th><th>Kelompok</th><th>Skor</th><th>Status</th></tr></thead><tbody id="stationLeaderboard"><tr><td colspan="4">Pilih pos untuk melihat ranking.</td></tr></tbody></table></div></section>
@@ -145,7 +194,24 @@ body{background:#f2f6f8;color:#1d3550}
  </section>
  <section id="stageGame" class="stage-game hidden"><div id="stageGameSlot" class="stage-game-slot"></div></section>
 </div>
-<div class="toast hidden" id="toast"></div>
+
+<div class="aris-menu-modal hidden" id="arisMenuModal" role="dialog" aria-modal="true" aria-labelledby="arisMenuTitle" aria-hidden="true">
+ <section class="aris-menu-dialog">
+  <header class="aris-menu-modal-head">
+   <div><span class="aris-menu-modal-kicker">POS QRIS · KATALOG WARUNG</span><h2 id="arisMenuTitle">Daftar menu kantin</h2><p>Pilih kategori atau cari nama menu. Harga seluruh menu menggunakan baht Thailand.</p></div>
+   <button type="button" id="arisMenuClose" class="aris-menu-close" aria-label="Tutup katalog">×</button>
+  </header>
+  <div class="aris-menu-modal-tools">
+   <label class="aris-menu-modal-search"><span>⌕</span><input id="arisMenuSearch" type="search" placeholder="Cari nama menu…" autocomplete="off"></label>
+   <span id="arisMenuResultCount" class="aris-menu-result-count">37 menu</span>
+  </div>
+  <nav id="arisMenuTabs" class="aris-menu-tabs" aria-label="Kategori menu"></nav>
+  <div id="arisMenuCards" class="aris-menu-modal-content"></div>
+  <footer class="aris-menu-modal-foot"><span><b>฿</b> Harga dalam baht Thailand · 1 baht = Rp538</span><button type="button" id="arisMenuDone" class="btn blue">Selesai melihat menu</button></footer>
+ </section>
+</div>
+
+<div class="toast hidden" id="toast"></div><div class="toast hidden" id="toast"></div>
 <script>
 (function(){
 'use strict';
@@ -153,20 +219,46 @@ const SUPABASE_URL='https://gavsepqkjudrtjftuafa.supabase.co';
 const KEY='sb_publishable_gyzrYgc7Fdl1X69w2ssIXA_Jt9ytexr';
 const PEKA_MEDIA=[{url:'./assets/peka-chat-simulation.webp',label:'CHAT A',alt:'Percakapan WhatsApp A'},{url:'./assets/peka-chat-simulation.webp',label:'CHAT B',alt:'Percakapan WhatsApp B'},{url:'./assets/peka-chat-simulation.webp',label:'CHAT C',alt:'Percakapan WhatsApp C'}];
 
+
 const ARIS_PROJECTOR_MENU=[
- {title:'PAKET NASI DAN LAUK',items:[['Ayam Geprek + Nasi',21],['Nasi Telur',15],['Nasi Tempe Tahu',13],['Nasi Ayam Kecap',28],['Nasi Ayam Suwir',24],['Nasi Goreng',28]]},
- {title:'LAUK TAMBAHAN',items:[['Ayam Goreng',15],['Telur Ceplok',9],['Tempe Goreng',4],['Tahu Goreng',2],['Perkedel',4],['Bakwan Jagung',4]]},
- {title:'SAYURAN DAN PELENGKAP',items:[['Nasi Putih',6],['Sayur Sop',9],['Sayur Bayam',6],['Oseng Tempe',6],['Soto',9],['Sambal',2],['Lalapan',2]]},
- {title:'JAJANAN KANTIN',items:[['Gorengan',2],['Cilok',6],['Telur Gulung',4],['Cireng',4],['Sosis Bakar',6],['Risoles',4],['Pisang Goreng',4]]},
- {title:'MINUMAN',items:[['Air Putih Gelas',2],['Air Putih Botol',6],['Es Teh',7],['Teh Hangat',6],['Es Jeruk',9],['Pop Ice',13],['Jus',19]]},
- {title:'PAKET HEMAT',items:[['Nasi Putih + Telur Ceplok + Air Putih Gelas',17],['Nasi Putih + Tempe + Tahu + Es Teh',18],['Ayam Geprek + Nasi + Air Putih Gelas',22],['Nasi Ayam Suwir + Sayur Bayam',30]]}
+ {key:'main',title:'Paket nasi dan lauk',items:[['Ayam Geprek + Nasi',21],['Nasi Telur',15],['Nasi Tempe Tahu',13],['Nasi Ayam Kecap',28],['Nasi Ayam Suwir',24],['Nasi Goreng',28]]},
+ {key:'side',title:'Lauk tambahan',items:[['Ayam Goreng',15],['Telur Ceplok',9],['Tempe Goreng',4],['Tahu Goreng',2],['Perkedel',4],['Bakwan Jagung',4]]},
+ {key:'veg',title:'Sayuran dan pelengkap',items:[['Nasi Putih',6],['Sayur Sop',9],['Sayur Bayam',6],['Oseng Tempe',6],['Soto',9],['Sambal',2],['Lalapan',2]]},
+ {key:'snack',title:'Jajanan kantin',items:[['Gorengan',2],['Cilok',6],['Telur Gulung',4],['Cireng',4],['Sosis Bakar',6],['Risoles',4],['Pisang Goreng',4]]},
+ {key:'drink',title:'Minuman',items:[['Air Putih Gelas',2],['Air Putih Botol',6],['Es Teh',7],['Teh Hangat',6],['Es Jeruk',9],['Pop Ice',13],['Jus',19]]},
+ {key:'bundle',title:'Paket hemat',items:[['Nasi Putih + Telur Ceplok + Air Putih Gelas',17],['Nasi Putih + Tempe + Tahu + Es Teh',18],['Ayam Geprek + Nasi + Air Putih Gelas',22],['Nasi Ayam Suwir + Sayur Bayam',30]]}
 ];
+let arisMenuCategory='all',arisMenuSearch='';
 function buildArisHostMenu(){
- return '<details class="aris-host-menu"><summary>LIHAT KATALOG LENGKAP · 37 MENU</summary><div class="aris-host-menu-groups">'+ARIS_PROJECTOR_MENU.map(group=>'<section><h4>'+group.title+'</h4>'+group.items.map(item=>'<div><span>'+item[0]+'</span><b>฿'+item[1]+'</b></div>').join('')+'</section>').join('')+'</div></details>';
+ return '<button type="button" class="aris-menu-open-btn" data-open-aris-menu><span class="aris-menu-open-icon">▦</span><span class="aris-menu-open-copy"><b>Lihat katalog menu</b><small>37 pilihan · harga dalam baht Thailand</small></span><span class="aris-menu-open-arrow">↗</span></button>';
+}
+function renderArisMenuModal(){
+ const tabs=[['all','Semua menu'],...ARIS_PROJECTOR_MENU.map(g=>[g.key,g.title])];
+ $('arisMenuTabs').innerHTML=tabs.map(([key,label])=>'<button type="button" class="aris-menu-tab '+(arisMenuCategory===key?'active':'')+'" data-menu-category="'+key+'">'+label+'</button>').join('');
+ const query=arisMenuSearch.trim().toLowerCase();
+ const groups=ARIS_PROJECTOR_MENU.map(group=>({...group,items:group.items.filter(item=>(arisMenuCategory==='all'||arisMenuCategory===group.key)&&(!query||item[0].toLowerCase().includes(query)))})).filter(group=>group.items.length);
+ const total=groups.reduce((count,group)=>count+group.items.length,0);
+ $('arisMenuResultCount').textContent=total+' menu ditampilkan';
+ $('arisMenuCards').innerHTML=groups.map(group=>'<section class="aris-menu-category-section"><div class="aris-menu-category-heading"><h3>'+group.title+'</h3><span>'+group.items.length+' menu</span></div><div class="aris-menu-card-grid">'+group.items.map(item=>'<article class="aris-menu-card"><div><b>'+item[0]+'</b><small>'+group.title+'</small></div><strong>฿'+item[1]+'</strong></article>').join('')+'</div></section>').join('')||'<div class="aris-menu-empty">Menu tidak ditemukan. Coba kata pencarian lain.</div>';
+}
+function openArisMenuModal(){
+ arisMenuCategory='all';arisMenuSearch='';
+ $('arisMenuSearch').value='';
+ renderArisMenuModal();
+ $('arisMenuModal').classList.remove('hidden');
+ $('arisMenuModal').setAttribute('aria-hidden','false');
+ document.body.classList.add('aris-menu-open');
+ $('arisMenuSearch').focus();
+}
+function closeArisMenuModal(){
+ const modal=$('arisMenuModal');if(!modal)return;
+ modal.classList.add('hidden');
+ modal.setAttribute('aria-hidden','true');
+ document.body.classList.remove('aris-menu-open');
 }
 
 const MISSIONS={
- aris:{title:'ARIS · Kantin GENBI Goes to Thailand',questions:[
+ aris:{title:'POS QRIS · Kantin GENBI Goes to Thailand',questions:[
   {prompt:'Atur pesanan untuk 10 orang di warung Indonesia yang berada di Thailand. Setiap anggota harus mendapat satu porsi utama. Pilih menu, periksa total baht, lalu lakukan pembayaran simulasi dari modal kelompok.',options:[{label:'Pesanan berhasil dibayar',value:'PAID'},{label:'Pembayaran belum berhasil',value:'FAILED'}],answer:'PAID',points:100,explanation:'Transaksi berhasil jika pesanan mencukupi minimal 10 porsi utama dan total belanja masih terjangkau oleh modal kelompok. Kurs simulasi: ฿1 = Rp538.'}
  ]},
  peka:{title:'PEKA · Detektif Chat',questions:[
@@ -326,6 +418,7 @@ async function resetAccount(teamId){
  if(error){toast(error.message);return;}await loadAll();toast('Akun kelompok berhasil dilepas dari perangkat lama.');
 }
 async function startGame(){
+ closeArisMenuModal();
  const key=$('gameMission').value,mission=MISSIONS[key];
  const token=randomToken(),questions=mission.questions;
  $('startGame').disabled=true;$('startGame').textContent='Membuka pos…';
@@ -343,7 +436,7 @@ async function startGame(){
   $('roundLine').textContent='MENUNGGU KELOMPOK';
   $('hostQuestion').textContent='Kelompok berikutnya silakan scan QR pos.';
   $('hostAnswer').textContent='Game akan tampil di layar ini setelah kelompok berhasil masuk.';
-  $('hostMedia').innerHTML=key==='aris'?'<div class="aris-host-panel"><span class="aris-host-kicker">KANTIN GENBI · THAILAND</span><h3>Daftar menu dan harga</h3>'+buildArisHostMenu()+'</div>':'';$('hostOptions').innerHTML='';$('answerList').innerHTML='';
+  $('hostMedia').innerHTML=key==='aris'?'<div class="aris-host-panel"><span class="aris-host-kicker">POS QRIS · KANTIN GENBI GOES TO THAILAND</span><h3>Daftar menu dan harga</h3>'+buildArisHostMenu()+'</div>':'';$('hostOptions').innerHTML='';$('answerList').innerHTML='';
   $('nextRound').disabled=true;$('closeGame').disabled=true;$('nextGroup').classList.add('hidden');
   $('refreshGame').disabled=false;
   const url=makeParticipantUrl({station:stationId,token});
@@ -378,7 +471,7 @@ async function refreshGameStatus(){
   $('roundLine').textContent='MENUNGGU KELOMPOK';
   $('hostQuestion').textContent='Kelompok berikutnya silakan scan QR pos.';
   $('hostAnswer').textContent='Tantangan akan tampil di layar ini setelah QR dipindai.';
-  $('hostMedia').innerHTML=stationKey==='aris'?'<div class="aris-host-panel"><span class="aris-host-kicker">KANTIN GENBI · THAILAND</span><h3>Daftar menu dan harga</h3>'+buildArisHostMenu()+'</div>':'';$('hostOptions').innerHTML='';$('answerList').innerHTML='';
+  $('hostMedia').innerHTML=stationKey==='aris'?'<div class="aris-host-panel"><span class="aris-host-kicker">POS QRIS · KANTIN GENBI GOES TO THAILAND</span><h3>Daftar menu dan harga</h3>'+buildArisHostMenu()+'</div>':'';$('hostOptions').innerHTML='';$('answerList').innerHTML='';
   $('nextRound').disabled=true;$('closeGame').disabled=true;$('nextGroup').classList.add('hidden');
   showStageLobby();await refreshStationLeaderboard();return;
  }
@@ -495,7 +588,24 @@ async function init(){
  $('startAttendance').addEventListener('click',startAttendance);
  $('closeAttendance').addEventListener('click',closeAttendance);
  $('refreshAttendance').addEventListener('click',loadAll);
- $('startGame').addEventListener('click',()=>{requestStageFullscreen();startGame();});
+ 
+$('hostMedia').addEventListener('click',e=>{
+ if(e.target.closest('[data-open-aris-menu]'))openArisMenuModal();
+});
+$('arisMenuClose').addEventListener('click',closeArisMenuModal);
+$('arisMenuDone').addEventListener('click',closeArisMenuModal);
+$('arisMenuModal').addEventListener('click',e=>{if(e.target===$('arisMenuModal'))closeArisMenuModal();});
+$('arisMenuSearch').addEventListener('input',e=>{
+ arisMenuSearch=e.target.value;renderArisMenuModal();
+ const field=$('arisMenuSearch');field.focus();field.setSelectionRange(field.value.length,field.value.length);
+});
+$('arisMenuTabs').addEventListener('click',e=>{
+ const tab=e.target.closest('[data-menu-category]');if(!tab)return;
+ arisMenuCategory=tab.dataset.menuCategory;renderArisMenuModal();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeArisMenuModal();});
+
+$('startGame').addEventListener('click',()=>{requestStageFullscreen();startGame();});$('startGame').addEventListener('click',()=>{requestStageFullscreen();startGame();});
   $('fullscreenStage').addEventListener('click',requestStageFullscreen);
   $('changeStageStation').addEventListener('click',changeStageStation);
  $('nextRound').addEventListener('click',advanceGame);
