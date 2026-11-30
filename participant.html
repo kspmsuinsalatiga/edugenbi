@@ -631,7 +631,7 @@ function continueArisPayment(){
 }
 async function confirmArisPayment(){
  const pin=$('arisPayPin').value.trim();
- if(!/^\\d{6}$/.test(pin)){showArisPayError('arisPayPinError','Masukkan 6 digit PIN simulasi. Jangan gunakan PIN bank sungguhan.');return;}
+ if(!/^\d{6}$/.test(pin)){showArisPayError('arisPayPinError','Masukkan 6 digit PIN simulasi. Jangan gunakan PIN bank sungguhan.');return;}
  showArisPayError('arisPayPinError','');
  const btn=$('arisPayConfirm');btn.disabled=true;btn.textContent='Memproses simulasi…';
  try{await checkoutArisCart();}
