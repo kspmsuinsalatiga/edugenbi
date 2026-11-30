@@ -176,6 +176,9 @@ body.aris-menu-open{overflow:hidden}
 .aris-payment-open-btn{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:10px;text-align:left;flex:1 1 230px;min-width:220px;padding:13px 16px;border:1px solid #e6c86e66;border-radius:13px;background:linear-gradient(110deg,#f2d99f,#e8bd5f);color:#173a54}
 .aris-payment-open-btn>span{grid-row:span 2;font-size:23px}.aris-payment-open-btn b{font-size:11px}.aris-payment-open-btn small{font-size:9px;color:#5e4d2b}
 .aris-payment-modal{position:absolute;inset:0;z-index:190;display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vw,34px);background:rgba(4,18,31,.86);backdrop-filter:blur(12px);overflow:auto}
+/* Keep stage controls reachable even while an in-stage dialog is open. */
+.station-stage>.stage-header{position:relative;z-index:60010}
+.stage-header .stage-actions{position:relative;z-index:60011}
 .aris-payment-modal.hidden{display:none!important}
 .aris-payment-dialog{width:min(930px,100%);max-height:min(92vh,880px);overflow:auto;border:1px solid #ffffff25;border-radius:23px;background:linear-gradient(150deg,#f9fbf7,#edf4f1);color:#183d55;box-shadow:0 28px 90px #0008;padding:clamp(18px,2.8vw,30px)}
 .aris-payment-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:19px}
@@ -239,11 +242,10 @@ body.aris-menu-open{overflow:hidden}
 <div class="aris-payment-modal hidden" id="arisPaymentModal" role="dialog" aria-modal="true" aria-labelledby="arisPaymentTitle" aria-hidden="true">
  <section class="aris-payment-dialog">
   <header class="aris-payment-head">
-   <div><span class="aris-payment-kicker">POS QRIS · SIMULASI QRIS ANTARNEGARA</span><h2 id="arisPaymentTitle">Pilih QR merchant Thailand</h2><p>Kelompok akan memindai salah satu QR Thai QR / PromptPay ini dari HP perwakilan.</p></div>
-   <button type="button" id="arisPaymentClose" class="aris-payment-close" aria-label="Tutup pilihan QR">×</button>
+   <div><span class="aris-payment-kicker">POS QRIS · SIMULASI QRIS ANTARNEGARA</span><h2 id="arisPaymentTitle">QR Merchant Thailand</h2><p>Scan QR Thai QR / PromptPay demo ini dari HP perwakilan kelompok.</p></div>
+   <button type="button" id="arisPaymentClose" class="aris-payment-close" aria-label="Tutup QR pembayaran">×</button>
   </header>
-  <div id="arisPaymentPicker" class="aris-merchant-list"></div>
-  <section id="arisPaymentQrView" class="aris-payment-qr-view hidden">
+  <section id="arisPaymentQrView" class="aris-payment-qr-view">
    <div class="aris-payment-qr-layout">
     <div class="aris-payment-qr-card">
      <span class="aris-payment-standard" id="arisPaymentMerchantStandard">THAI QR PAYMENT · PROMPTPAY</span>
@@ -256,7 +258,6 @@ body.aris-menu-open{overflow:hidden}
      <p id="arisPaymentMerchantArea">Pratunam · Bangkok, Thailand</p>
      <div class="aris-payment-merchant-id" id="arisPaymentMerchantCode">ID merchant simulasi</div>
      <div class="aris-payment-instruction"><b>QR MERCHANT SIAP DIPINDAI</b><span>Peserta membuka fitur “Scan QR merchant” pada halaman peserta. Setelah scan, masukkan nominal baht, periksa konversi rupiah, lalu konfirmasi simulasi.</span></div>
-     <button type="button" id="arisPaymentBack" class="aris-payment-back">← Ganti pilihan merchant</button>
     </div>
    </div>
   </section>
@@ -284,15 +285,11 @@ const ARIS_PROJECTOR_MENU=[
  {key:'bundle',title:'Paket hemat',items:[['Nasi Putih + Telur Ceplok + Air Putih Gelas',17],['Nasi Putih + Tempe + Tahu + Es Teh',18],['Ayam Geprek + Nasi + Air Putih Gelas',22],['Nasi Ayam Suwir + Sayur Bayam',30]]}
 ];
 
-const ARIS_QR_MERCHANTS=[
- {key:'bkk',name:'GENBI Food Court Bangkok',area:'Pratunam · Bangkok, Thailand',code:'GENBI-TH-BKK-01',hint:'Merchant demo · PromptPay'},
- {key:'cnx',name:'GENBI Night Market Chiang Mai',area:'Old City · Chiang Mai, Thailand',code:'GENBI-TH-CNX-02',hint:'Merchant demo · PromptPay'},
- {key:'hkt',name:'GENBI Street Kitchen Phuket',area:'Patong · Phuket, Thailand',code:'GENBI-TH-HKT-03',hint:'Merchant demo · PromptPay'}
-];
+const ARIS_QR_MERCHANT={key:'bkk',name:'GENBI Food Court Bangkok',area:'Pratunam · Bangkok, Thailand',code:'GENBI-TH-BKK-01'};
 let activeArisMerchantKey=null;
 let arisMenuCategory='all',arisMenuSearch='';
 function buildArisHostMenu(showPayment=false){
- return '<div class="aris-host-actions"><button type="button" class="aris-menu-open-btn" data-open-aris-menu><span class="aris-menu-open-icon">▦</span><span class="aris-menu-open-copy"><b>Lihat katalog menu</b><small>37 pilihan · harga dalam baht Thailand</small></span><span class="aris-menu-open-arrow">↗</span></button>'+(showPayment?'<button type="button" class="aris-payment-open-btn" data-open-aris-payment><span>▦</span><b>Pilih QR pembayaran</b><small>Thai QR · PromptPay</small></button>':'')+'</div>';
+ return '<div class="aris-host-actions"><button type="button" class="aris-menu-open-btn" data-open-aris-menu><span class="aris-menu-open-icon">▦</span><span class="aris-menu-open-copy"><b>Lihat katalog menu</b><small>37 pilihan · harga dalam baht Thailand</small></span><span class="aris-menu-open-arrow">↗</span></button>'+(showPayment?'<button type="button" class="aris-payment-open-btn" data-open-aris-payment><span>▦</span><b>Tampilkan QR pembayaran</b><small>Merchant Thailand · PromptPay demo</small></button>':'')+'</div>';
 }
 function renderArisMenuModal(){
  const tabs=[['all','Semua menu'],...ARIS_PROJECTOR_MENU.map(g=>[g.key,g.title])];
@@ -318,36 +315,25 @@ function closeArisMenuModal(){
  modal.setAttribute('aria-hidden','true');
  document.body.classList.remove('aris-menu-open');
 }
-function renderArisMerchantChoices(){
- $('arisPaymentPicker').innerHTML=ARIS_QR_MERCHANTS.map(m=>'<button type="button" class="aris-merchant-choice" data-arispay-merchant="'+m.key+'"><span class="aris-merchant-flag">🇹🇭</span><span class="aris-merchant-copy"><b>'+m.name+'</b><small>'+m.area+'</small><em>'+m.hint+'</em></span><span class="aris-merchant-arrow">Tampilkan QR →</span></button>').join('');
-}
-function openArisPaymentModal(){
- if(stationKey!=='aris'||!activeSession){toast('QR pembayaran akan tersedia setelah kelompok masuk ke Pos QRIS.');return;}
- renderArisMerchantChoices();
- $('arisPaymentPicker').classList.remove('hidden');
- $('arisPaymentQrView').classList.add('hidden');
+async function openArisPaymentModal(){
+ if(stationKey!=='aris'||!activeSession){toast('QR pembayaran tersedia setelah kelompok masuk ke Pos QRIS.');return;}
+ const merchant=ARIS_QR_MERCHANT;
+ activeArisMerchantKey=merchant.key;
  $('arisPaymentModal').classList.remove('hidden');
  $('arisPaymentModal').setAttribute('aria-hidden','false');
-}
-function closeArisPaymentModal(){
- const modal=$('arisPaymentModal');if(!modal)return;
- modal.classList.add('hidden');
- modal.setAttribute('aria-hidden','true');
-}
-async function selectArisMerchant(key){
- const merchant=ARIS_QR_MERCHANTS.find(x=>x.key===key);
- if(!merchant||!activeSession){toast('Sesi QR merchant tidak tersedia.');return;}
- activeArisMerchantKey=key;
- $('arisPaymentPicker').classList.add('hidden');
- $('arisPaymentQrView').classList.remove('hidden');
  $('arisPaymentMerchantName').textContent=merchant.name;
  $('arisPaymentMerchantArea').textContent=merchant.area;
  $('arisPaymentMerchantCode').textContent='ID merchant simulasi · '+merchant.code;
  $('arisPaymentMerchantStandard').textContent='THAI QR PAYMENT · PROMPTPAY';
  $('arisPaymentQr').innerHTML='<span class="aris-payment-qr-loading">Menyiapkan QR…</span>';
- const url=makeParticipantUrl({pay:'1',sid:activeSession,token:activeToken,merchant:key});
+ const url=makeParticipantUrl({pay:'1',sid:activeSession,token:activeToken,merchant:merchant.key});
  try{await drawQr('arisPaymentQr',url);}
- catch(e){$('arisPaymentQr').innerHTML='<span class="aris-payment-qr-error">QR gagal dibuat. Muat ulang atau pilih ulang merchant.</span>';toast(e.message||'QR pembayaran gagal dibuat.');}
+ catch(e){$('arisPaymentQr').innerHTML='<span class="aris-payment-qr-error">QR gagal dibuat. Muat ulang halaman fasilitator.</span>';toast(e.message||'QR pembayaran gagal dibuat.');}
+}
+function closeArisPaymentModal(){
+ const modal=$('arisPaymentModal');if(!modal)return;
+ modal.classList.add('hidden');
+ modal.setAttribute('aria-hidden','true');
 }
 
 const MISSIONS={
@@ -390,7 +376,7 @@ const MISSIONS={
   {prompt:'Kebijakan makroprudensial bertujuan…',options:[{label:'Menjaga ketahanan sistem keuangan dan memitigasi risiko sistemik',value:'A'},{label:'Menentukan harga satu produk',value:'B'},{label:'Mengatur pilihan belanja keluarga',value:'C'}],answer:'A',points:6,explanation:'Kebijakan makroprudensial memperhatikan stabilitas sistem keuangan secara keseluruhan.'}
  ]}
 };
-let db=null,user=null,data={teams:[],accounts:[],attendance:{active:false,teams:[]}},activeSession=null,activeToken=null,activeStationId=null,stationToken=null,stationKey=null,attendanceToken=null,pollTimer=null,refreshing=false,stationReturning=false;
+let db=null,user=null,data={teams:[],accounts:[],attendance:{active:false,teams:[]}},activeSession=null,activeToken=null,activeStationId=null,stationToken=null,stationKey=null,attendanceToken=null,pollTimer=null,refreshing=false,stationReturning=false,startingGame=false,switchingStation=false;
 const $=id=>document.getElementById(id);
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function toast(s){const el=$('toast');el.textContent=s;el.classList.remove('hidden');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.add('hidden'),2800);}
@@ -411,13 +397,37 @@ function showStageLobby(){$('stageLobby').classList.remove('hidden');$('stageGam
 function showStageGame(){$('stageLobby').classList.add('hidden');$('stageGame').classList.remove('hidden');}
 function enterStageMode(){prepareStageDOM();$('stationStage').classList.remove('hidden');document.body.classList.add('kiosk-active');}
 function leaveStageMode(){$('stationStage').classList.add('hidden');document.body.classList.remove('kiosk-active');if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});}
-function changeStageStation(){
- if(activeSession){toast('Selesaikan permainan kelompok saat ini terlebih dahulu sebelum ganti pos.');return;}
- leaveStageMode();
- const selector=$('gameMission');
- selector.scrollIntoView({behavior:'smooth',block:'center'});
- selector.focus({preventScroll:true});
- toast('Pilih pos baru, lalu tekan Mulai pos.');
+async function changeStageStation(){
+ if(switchingStation)return;
+ switchingStation=true;
+ const btn=$('changeStageStation');
+ const original=btn.textContent;
+ btn.disabled=true;btn.textContent='Menutup pos…';
+ closeArisMenuModal();closeArisPaymentModal();
+ try{
+  if(activeStationId){
+   const {data:station,error:statusError}=await db.rpc('facilitator_get_station_status',{p_station_id:activeStationId});
+   if(statusError)throw statusError;
+   if(station?.status==='active'){
+    const hasActiveGroup=!!activeSession||!!station.active_game_session_id;
+    if(hasActiveGroup&&!confirm('Kelompok masih memiliki sesi permainan yang berjalan. Tutup sesi dan ganti pos sekarang? Poin yang sudah diperoleh tetap tersimpan, tetapi pos tidak dianggap selesai jika masih ada ronde yang belum dijawab. QR lama akan dinonaktifkan.'))return;
+    const {error}=await db.rpc('facilitator_close_station',{p_station_id:activeStationId});
+    if(error)throw error;
+   }
+  }
+  activeSession=null;activeToken=null;activeStationId=null;stationToken=null;stationKey=null;
+  sessionStorage.removeItem('genbi-active-station');
+  leaveStageMode();
+  await loadAll();
+  const selector=$('gameMission');
+  selector.scrollIntoView({behavior:'smooth',block:'center'});
+  selector.focus({preventScroll:true});
+  toast('Pos sebelumnya ditutup. Pilih pos baru, lalu tekan Mulai pos.');
+ }catch(e){
+  toast(e.message||'Pos belum berhasil ditutup. Coba ulangi.');
+ }finally{
+  btn.disabled=false;btn.textContent=original;switchingStation=false;
+ }
 }
 function requestStageFullscreen(){if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});}
 
@@ -511,6 +521,8 @@ async function resetAccount(teamId){
  if(error){toast(error.message);return;}await loadAll();toast('Akun kelompok berhasil dilepas dari perangkat lama.');
 }
 async function startGame(){
+ if(startingGame||switchingStation)return;
+ startingGame=true;
  closeArisMenuModal();closeArisPaymentModal();activeArisMerchantKey=null;
  const key=$('gameMission').value,mission=MISSIONS[key];
  const token=randomToken(),questions=mission.questions;
@@ -537,7 +549,7 @@ async function startGame(){
   await refreshGameStatus();
   toast('Pos dibuka. QR siap dipindai kelompok.');
  }catch(e){toast(e.message||'Pos belum berhasil dibuka.');}
- finally{$('startGame').disabled=false;$('startGame').textContent='▶ Mulai pos & tampilkan QR';}
+ finally{startingGame=false;$('startGame').disabled=false;$('startGame').textContent='▶ Mulai pos & tampilkan QR';}
 }
 async function refreshStationLeaderboard(){
  if(!stationKey)return;
@@ -554,8 +566,13 @@ async function refreshGameStatus(){
  const {data:station,error:stationError}=await db.rpc('facilitator_get_station_status',{p_station_id:activeStationId});
  if(stationError){setStatus('Sesi pos tidak tersedia');toast(stationError.message);return;}
  if(station.status!=='active'){
-  $('gameStatus').textContent='Pos ditutup';$('activeGameMeta').textContent='Sesi pos telah ditutup atau kedaluwarsa.';
-  $('nextRound').disabled=true;$('closeGame').disabled=true;return;
+  $('gameStatus').textContent='Pos ditutup';$('activeGameMeta').textContent='QR pos ini sudah tidak aktif. Pilih pos lalu mulai sesi baru.';
+  $('nextRound').disabled=true;$('closeGame').disabled=true;
+  sessionStorage.removeItem('genbi-active-station');
+  activeSession=null;activeToken=null;activeStationId=null;stationToken=null;stationKey=null;
+  leaveStageMode();
+  toast('Sesi QR sudah tidak aktif. Silakan mulai pos baru.');
+  return;
  }
  if(!station.active_game_session_id){
   closeArisPaymentModal();activeArisMerchantKey=null;activeSession=null;activeToken=stationToken;
@@ -608,7 +625,7 @@ async function refreshGameStatus(){
  $('nextRound').textContent=Number(s.current_round)<total?'Buka ronde berikutnya':'Selesaikan & kembali ke QR';
  showStageGame();
  if(!active){closeArisPaymentModal();await returnToStationQr(true);return;}
- if(newGroupSession&&stationKey==='aris'&&!currentAnswered)openArisPaymentModal();
+ if(newGroupSession&&stationKey==='aris'&&!currentAnswered)await openArisPaymentModal();
  await refreshStationLeaderboard();
 }
 async function advanceGame(){
@@ -695,8 +712,7 @@ $('arisMenuDone').addEventListener('click',closeArisMenuModal);
 $('arisMenuModal').addEventListener('click',e=>{if(e.target===$('arisMenuModal'))closeArisMenuModal();});
 $('arisPaymentClose').addEventListener('click',closeArisPaymentModal);
 $('arisPaymentModal').addEventListener('click',e=>{if(e.target===$('arisPaymentModal'))closeArisPaymentModal();});
-$('arisPaymentPicker').addEventListener('click',e=>{const btn=e.target.closest('[data-arispay-merchant]');if(btn)selectArisMerchant(btn.dataset.arispayMerchant);});
-$('arisPaymentBack').addEventListener('click',()=>{activeArisMerchantKey=null;$('arisPaymentQrView').classList.add('hidden');$('arisPaymentPicker').classList.remove('hidden');renderArisMerchantChoices();});
+
 $('arisMenuSearch').addEventListener('input',e=>{
  arisMenuSearch=e.target.value;renderArisMenuModal();
  const field=$('arisMenuSearch');field.focus();field.setSelectionRange(field.value.length,field.value.length);
@@ -707,7 +723,7 @@ $('arisMenuTabs').addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeArisMenuModal();closeArisPaymentModal();}});
 
-$('startGame').addEventListener('click',()=>{requestStageFullscreen();startGame();});$('startGame').addEventListener('click',()=>{requestStageFullscreen();startGame();});
+$('startGame').addEventListener('click',()=>{requestStageFullscreen();startGame();});
   $('fullscreenStage').addEventListener('click',requestStageFullscreen);
   $('changeStageStation').addEventListener('click',changeStageStation);
  $('nextRound').addEventListener('click',advanceGame);
