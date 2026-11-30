@@ -28,7 +28,7 @@
 <rect x="388" y="234" width="165" height="69" rx="28" fill="#dceaf3" stroke="#d1dfe7" stroke-width="2"/>
 <text x="470" y="280" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" fill="#263746">Hari ini</text>
 <rect x="33" y="342" width="704" height="890" rx="34" fill="#ad9d8f" opacity=".13" filter="url(#shadow)"/>
-<path d="M34 356q0-18 21-18h648q35 0 35 36v855q0 35-35 35H88q-54 0-54-45z" fill="#fff"/>
+<path d="M34 356q0-18 21-18h648q35 0 35 36v915q0 35-35 35H88q-54 0-54-45z" fill="#fff"/>
 <text font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#101418"><tspan x="78" y="402">Assalamualaikum, selamat siang.</tspan><tspan x="78" y="446"></tspan><tspan x="78" y="490">Kami dari Customer Service</tspan><tspan x="78" y="534">Bank Indonesia ingin</tspan><tspan x="78" y="578">menginformasikan bahwa akun</tspan><tspan x="78" y="622">Anda perlu melakukan verifikasi</tspan><tspan x="78" y="666">ulang.</tspan><tspan x="78" y="710"></tspan><tspan x="78" y="754">Akun Anda berpotensi diblokir</tspan><tspan x="78" y="798">sementara apabila proses verifikasi</tspan><tspan x="78" y="842">tidak diselesaikan.</tspan><tspan x="78" y="886"></tspan><tspan x="78" y="930">Silakan lakukan verifikasi melalui</tspan><tspan x="78" y="974">tautan berikut:</tspan><tspan x="78" y="1018"></tspan><tspan x="78" y="1062">https://bi-verifikasi.example</tspan><tspan x="78" y="1106"></tspan><tspan x="78" y="1150">Masukkan informasi yang diminta</tspan><tspan x="78" y="1194">untuk menyelesaikan proses</tspan><tspan x="78" y="1238">verifikasi.</tspan></text>
 <text x="680" y="1203" font-family="Arial,sans-serif" font-size="28" fill="#75818b">09.16</text>
 
