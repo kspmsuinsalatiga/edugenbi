@@ -231,17 +231,17 @@ body{background:#f2f6f8;color:#1d3550}
    <section class="panel"><div class="table-wrap"><table class="leader"><thead><tr><th>Rank</th><th>Kelompok</th><th>Poin total</th><th>Pos selesai</th></tr></thead><tbody id="leaderRows"><tr><td colspan="4">Menyiapkan leaderboard…</td></tr></tbody></table></div></section>
   </section>
  </section>
- <section id="gameView" class="hidden"><div class="section-head"><div><div class="eyebrow">LIVE GROUP CHALLENGE</div><h2 id="gameTitle">Permainan Kelompok</h2><p id="gameMeta">Diskusikan jawaban sebelum dikirim.</p></div><button class="btn secondary" id="backScore">← Papan skor</button></div><article class="game-card" id="standardGameCard"><div class="game-kicker" id="roundLabel">RONDE 1</div><h2 class="game-question" id="questionText">Memuat soal…</h2><div class="option-list" id="options"></div><div id="answerResult"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:13px"><button class="btn secondary" id="reloadQuestion">↻ Periksa ronde terbaru</button></div></article>
+ <section id="gameView" class="hidden"><div class="section-head"><div><div class="eyebrow">LIVE GROUP CHALLENGE</div><h2 id="gameTitle">Permainan Kelompok</h2><p id="gameMeta">Diskusikan jawaban sebelum dikirim.</p></div><button class="btn secondary" id="backScore">← Papan skor</button></div><article class="game-card" id="standardGameCard"><div class="game-kicker" id="roundLabel">RONDE 1</div><h2 class="game-question" id="questionText">Memuat soal…</h2><div class="option-list" id="options"></div><div id="answerResult"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:13px"><button class="btn secondary hidden" id="reloadQuestion" type="button">Jawaban Selanjutnya →</button></div></article>
 <section id="arisCartView" class="aris-cart-view hidden" aria-live="polite">
  <div class="aris-scene">
   <div class="aris-scene-copy">
    <span class="aris-kicker">POS QRIS · KANTIN GENBI GOES TO THAILAND</span>
    <h2>Warung Indonesia,<br><em>rasa di negeri tetangga.</em></h2>
-   <p>Susun belanja untuk 10 orang. Pilih menu berharga baht, atur porsi, lalu selesaikan transaksi kelompok.</p>
+   <p>Pilih menu berharga baht, susun keranjang kelompok, lalu selesaikan pembayaran simulasi.</p>
   </div>
-  <div class="aris-wallet"><span class="wallet-label">MODAL KELOMPOK</span><strong>Rp100.000</strong><small>10 orang · satu keranjang tim</small><div class="wallet-rule"></div><span class="wallet-note">Saldo ditampilkan dalam Rupiah</span></div>
+  <div class="aris-wallet"><span class="wallet-label">MODAL KELOMPOK</span><strong>Rp100.000</strong><small>Satu keranjang untuk seluruh kelompok</small><div class="wallet-rule"></div><span class="wallet-note">Saldo ditampilkan dalam Rupiah</span></div>
  </div>
- <div class="aris-steps"><div class="aris-step"><span>01</span><div><b>Pilih menu</b><small>Semua harga dalam baht (฿)</small></div></div><div class="aris-step"><span>02</span><div><b>Siapkan 10 porsi</b><small>Satu porsi utama untuk tiap orang</small></div></div><div class="aris-step"><span>03</span><div><b>Scan QR merchant</b><small>Konfirmasi baht, rupiah, dan PIN demo</small></div></div></div>
+ <div class="aris-steps"><div class="aris-step"><span>01</span><div><b>Pilih menu</b><small>Semua harga dalam baht (฿)</small></div></div><div class="aris-step"><span>02</span><div><b>Atur jumlah menu</b><small>Sesuaikan kebutuhan kelompok</small></div></div><div class="aris-step"><span>03</span><div><b>Scan QR merchant</b><small>Konfirmasi baht, rupiah, dan PIN demo</small></div></div></div>
  <div class="aris-workspace" id="arisWorkspace">
   <section class="aris-menu-panel">
    <div class="aris-menu-heading"><div><span class="aris-kicker">DAFTAR MENU</span><h3>Pilih hidangan</h3><p>Harga menu menggunakan baht Thailand (฿).</p></div><label class="aris-search"><span>⌕</span><input id="arisSearch" type="search" placeholder="Cari menu…" autocomplete="off"></label></div>
@@ -250,9 +250,8 @@ body{background:#f2f6f8;color:#1d3550}
   </section>
   <aside class="aris-cart-panel">
    <div class="aris-cart-heading"><div><span class="aris-kicker">KERANJANG KELOMPOK</span><h3>Pesanan tim</h3></div><span class="aris-cart-count" id="arisCartCount">0 item</span></div>
-   <div class="aris-portion-progress"><div class="aris-portion-copy"><b id="arisPortionText">0 / 10 porsi utama</b><span id="arisPortionHint">Lengkapi kebutuhan makan seluruh tim.</span></div><div class="aris-progress"><span id="arisPortionFill"></span></div></div>
    <div class="aris-cart-items" id="arisCartItems"><div class="aris-cart-empty"><span>＋</span><b>Keranjang masih kosong</b><small>Pilih menu dari daftar di sebelah kiri.</small></div></div>
-   <div class="aris-cart-footer"><div class="aris-total-row"><span>Total belanja</span><strong id="arisTotal">฿0</strong></div><p>Nilai konversi Rupiah baru ditampilkan setelah pembayaran berhasil.</p><button class="btn aris-pay-btn" id="arisCheckoutBtn" type="button">Scan QR untuk bayar <span>↗</span></button><div class="aris-feedback" id="arisFeedback" role="status">Pastikan pesanan mencukupi untuk 10 orang sebelum membayar.</div></div>
+   <div class="aris-cart-footer"><div class="aris-total-row"><span>Total belanja</span><strong id="arisTotal">฿0</strong></div><p>Nilai konversi Rupiah baru ditampilkan setelah pembayaran berhasil.</p><button class="btn aris-pay-btn" id="arisCheckoutBtn" type="button">Scan QR untuk bayar <span>↗</span></button><div class="aris-feedback" id="arisFeedback" role="status">Pilih menu sesuai kebutuhan, lalu lanjutkan ke pembayaran simulasi.</div></div>
   </aside>
  </div>
  <section id="arisReceipt" class="aris-receipt hidden"></section>
@@ -290,7 +289,7 @@ body{background:#f2f6f8;color:#1d3550}
 </div>
 
  <section id="arisClosedView" class="aris-closed hidden" role="status"><div class="aris-closed-icon">↻</div><span class="aris-kicker">SESI POS 1</span><h3>Sesi permainan sudah ditutup.</h3><p>Fasilitator mungkin sudah menyelesaikan ronde atau mengganti QR. Pesanan dari sesi lama tidak dapat dibayar lagi.</p><button class="btn" id="arisReturnHome" type="button">Kembali ke beranda & scan QR terbaru</button></section>
- <div class="aris-mobile-dock" id="arisMobileDock"><div><small><span id="arisDockCount">0 item</span> · Total belanja</small><strong id="arisDockTotal">฿0</strong></div><button type="button" id="arisDockAction" disabled>Lengkapi pesanan</button></div>
+ <div class="aris-mobile-dock" id="arisMobileDock"><div><small><span id="arisDockCount">0 item</span> · Total belanja</small><strong id="arisDockTotal">฿0</strong></div><button type="button" id="arisDockAction" disabled>Scan QR & bayar</button></div>
 </section></section>
 </main>
 <div class="gate" id="gate"><div class="gate-card"><div class="gate-logo">G</div><div class="eyebrow">LOGIN AKUN KELOMPOK</div><h2 id="gateTitle">Masuk sebagai satu tim</h2><p id="gateSub">Masukkan kode akun kelompok dari fasilitator. Satu kode hanya dapat diklaim pada satu perangkat/browser.</p><form id="teamLogin"><div class="field"><label for="teamCode">KODE KELOMPOK</label><input id="teamCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Masukkan 8 karakter" required minlength="8" maxlength="8"></div><button class="btn" id="loginBtn" style="width:100%;padding:13px">Masuk ke akun kelompok →</button></form><div class="error" id="gateError"></div><div class="note">Setelah login, gunakan perangkat yang sama untuk scan QR kehadiran dan QR setiap pos. Simpan kode kelompok dengan baik. Jika perangkat berganti, minta fasilitator reset akun kelompok.</div></div></div>
@@ -341,12 +340,8 @@ const ARIS_MENU=[
  {id:'drink-orange',name:'Es Jeruk',category:'Minuman',group:'drink',price:9,desc:'Jeruk dingin.'},
  {id:'drink-pop-ice',name:'Pop Ice',category:'Minuman',group:'drink',price:13,desc:'Minuman Pop Ice.'},
  {id:'drink-juice',name:'Jus',category:'Minuman',group:'drink',price:19,desc:'Jus buah.'},
- {id:'bundle-rice-egg-water',name:'Nasi Putih + Telur Ceplok + Air Putih Gelas',category:'Paket hemat',group:'bundle',price:17,desc:'Paket hemat siap santap.'},
- {id:'bundle-rice-tempe-tofu-tea',name:'Nasi Putih + Tempe + Tahu + Es Teh',category:'Paket hemat',group:'bundle',price:18,desc:'Paket hemat dengan lauk dan minum.'},
- {id:'bundle-geprek-water',name:'Ayam Geprek + Nasi + Air Putih Gelas',category:'Paket hemat',group:'bundle',price:22,desc:'Paket ayam geprek dan air putih.'},
- {id:'bundle-suwir-bayam',name:'Nasi Ayam Suwir + Sayur Bayam',category:'Paket hemat',group:'bundle',price:30,desc:'Paket nasi, ayam suwir, dan sayur.'}
 ];
-const ARIS_CATEGORIES=[['all','Semua menu'],['main','Paket nasi'],['side','Lauk tambahan'],['veg','Sayur & pelengkap'],['snack','Jajanan'],['drink','Minuman'],['bundle','Paket hemat']];
+const ARIS_CATEGORIES=[['all','Semua menu'],['main','Paket nasi'],['side','Lauk tambahan'],['veg','Sayur & pelengkap'],['snack','Jajanan'],['drink','Minuman']];
 
 const ARIS_QR_MERCHANTS={
  bkk:{key:'bkk',name:'GENBI Food Court Bangkok',area:'Pratunam · Bangkok, Thailand',code:'GENBI-TH-BKK-01'}
@@ -492,11 +487,13 @@ async function loadQuestion(){
  const {data,error}=await db.rpc('participant_get_game_question',{p_session_id:gameContext.sessionId,p_access_token:gameContext.token});
  if(error)throw error;
  gameContext.missionKey=data.mission_key;
+ gameContext.roundNo=Number(data.round_no||1);
+ gameContext.roundTotal=Number(data.round_total||1);
  const m=MISSIONS.find(x=>x.key===data.mission_key);
  $('gameTitle').textContent=(m?.name||'Game Tim')+' · '+account.team_name;
  if(data.mission_key==='aris'){
   $('gameTitle').textContent='POS QRIS · KANTIN GENBI GOES TO THAILAND · '+account.team_name;
-  $('gameMeta').textContent='Belanja untuk sepuluh orang. Menu dalam baht, modal kelompok dalam Rupiah.';
+  $('gameMeta').textContent='Pilih menu berharga baht dan selesaikan pembayaran simulasi menggunakan modal kelompok. Tidak ada jumlah pesanan minimum.';
   $('standardGameCard').classList.add('hidden');
   $('arisCartView').classList.remove('hidden');
   await renderArisCart();
@@ -505,12 +502,12 @@ async function loadQuestion(){
  $('gameView').classList.remove('aris-mode');
  $('standardGameCard').classList.remove('hidden');
  $('arisCartView').classList.add('hidden');
- $('gameMeta').textContent='Tantangan dan gambar ditampilkan di layar fasilitator. Diskusikan bersama, lalu kirim jawaban kelompok dari HP ini.';
- $('roundLabel').textContent='RONDE '+data.round_no+' / '+data.round_total+' · '+data.points+' POIN';
+ $('gameMeta').textContent='Tantangan dan materi ditampilkan di layar fasilitator. Diskusikan bersama, lalu kirim jawaban kelompok dari HP ini. Nilai akan diinput fasilitator.';
+ $('roundLabel').textContent='RONDE '+data.round_no+' / '+data.round_total+' · PENILAIAN FASILITATOR';
  $('questionText').textContent=data.answer_mode==='multi'?'Pilih semua jawaban yang sesuai':'Pilih satu jawaban terbaik';
  const result=data.answer_result;
  if(data.answer_mode==='multi'){
-  $('options').innerHTML='<div class="multi-options">'+data.options.map(o=>'<label class="multi-option"><input type="checkbox" value="'+esc(o.value)+'" '+(data.already_answered?'disabled':'')+'><span>'+esc(o.label)+'</span></label>').join('')+'</div>' +
+  $('options').innerHTML='<div class="multi-options">'+data.options.map(o=>'<label class="multi-option"><input type="checkbox" value="'+esc(o.value)+'" '+(data.already_answered?'disabled':'')+'><span>'+esc(o.label)+'</span></label>').join('')+'</div>'+
    (data.already_answered?'':'<button class="btn multi-submit" id="submitMulti" type="button">Kirim jawaban kelompok →</button>');
   const multiSubmit=$('submitMulti');
   if(multiSubmit)multiSubmit.addEventListener('click',()=>{
@@ -523,9 +520,38 @@ async function loadQuestion(){
   $('options').innerHTML=data.options.map((o,i)=>'<button class="option" data-answer="'+esc(o.value)+'" '+(data.already_answered?'disabled':'')+'><span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(o.label)+'</span></button>').join('');
   $('options').querySelectorAll('[data-answer]').forEach(btn=>btn.addEventListener('click',()=>submitAnswer(btn.dataset.answer,btn)));
  }
- $('answerResult').innerHTML=data.already_answered?'<div class="result '+(result?.correct?'':'bad')+'">'+(result?.correct?'Jawaban tim benar!':'Jawaban belum tepat.')+' Poin ronde: <b>'+Number(result?.points||0)+'</b>. Tunggu fasilitator membuka ronde berikutnya.</div>':'<div class="note">Lihat instruksi dan materi tantangan di layar fasilitator. Satu jawaban saja yang diterima untuk setiap kelompok di ronde ini.</div>';
+ $('answerResult').innerHTML=data.already_answered
+  ?'<div class="result '+(result?.correct?'':'bad')+'">'+(result?.correct?'✅ Jawaban kelompok benar.':'Jawaban kelompok sudah tercatat.')+' Nilai pos akan ditentukan oleh fasilitator. Tekan “Jawaban Selanjutnya” untuk memeriksa ronde berikutnya.</div>'
+  :'<div class="note">Lihat instruksi dan materi tantangan di layar fasilitator. Satu jawaban diterima untuk setiap kelompok pada ronde ini.</div>';
+ const next=$('reloadQuestion');
+ next.dataset.sessionClosed='false';next.textContent='Jawaban Selanjutnya →';next.disabled=false;
+ next.classList.toggle('hidden',!data.already_answered);
 }
-
+async function checkNextQuestion(){
+ const btn=$('reloadQuestion');
+ if(btn.dataset.sessionClosed==='true'){
+  $('gameView').classList.add('hidden');$('scoreView').classList.remove('hidden');await loadScoreboard();return;
+ }
+ if(!gameContext)return;
+ btn.disabled=true;btn.textContent='Memeriksa soal berikutnya…';
+ try{
+  const {data,error}=await db.rpc('participant_get_game_question',{p_session_id:gameContext.sessionId,p_access_token:gameContext.token});
+  if(error){
+   const message=String(error.message||'');
+   if(message.includes('Sesi permainan sudah ditutup fasilitator')){
+    btn.dataset.sessionClosed='true';btn.disabled=false;btn.textContent='Kembali ke papan skor';
+    $('answerResult').innerHTML='<div class="result">Permainan sudah ditutup fasilitator. Nilai akhir akan ditampilkan di papan skor setelah diinput.</div>';
+    return;
+   }
+   throw error;
+  }
+  if(Number(data.round_no)>Number(gameContext.roundNo||0)){await loadQuestion();toast('Soal berikutnya sudah dibuka.');}
+  else{
+   btn.disabled=false;btn.textContent='Periksa soal berikutnya ↻';
+   $('answerResult').innerHTML='<div class="result">Jawaban sudah tercatat. Fasilitator belum membuka soal berikutnya. Tekan tombol ini lagi setelah ronde baru dibuka.</div>';
+  }
+ }catch(e){btn.disabled=false;btn.textContent='Coba periksa lagi ↻';toast(e.message||'Soal berikutnya belum tersedia.');}
+}
 function arisQty(id){return Number(arisCart[id]||0);}
 function arisTotal(){return ARIS_MENU.reduce((sum,item)=>sum+item.price*arisQty(item.id),0);}
 function arisPortions(){
@@ -563,27 +589,25 @@ function drawArisMenu(){
  $('arisMenuGrid').innerHTML=rows.map(item=>'<article class="aris-menu-item"><div class="aris-menu-meta"><span>'+esc(item.category)+'</span><span class="aris-menu-price">฿'+item.price+'</span></div><h4>'+esc(item.name)+'</h4><p>'+esc(item.desc)+'</p><div class="aris-menu-bottom">'+(arisQty(item.id)>0?'<div class="aris-mini-qty"><button type="button" data-aris-dec="'+item.id+'" aria-label="Kurangi">−</button><b>'+arisQty(item.id)+'</b><button type="button" data-aris-inc="'+item.id+'" aria-label="Tambah">+</button></div>':'<button type="button" class="aris-add" data-aris-add="'+item.id+'">Tambah <span>＋</span></button>')+'</div></article>').join('')||'<div class="aris-no-results">Menu tidak ditemukan. Coba kata pencarian lain.</div>';
 }
 function drawArisCartSummary(){
- const rows=arisSelected(),total=arisTotal(),portions=arisPortions();
+ const rows=arisSelected(),total=arisTotal();
  $('arisCartCount').textContent=rows.reduce((n,x)=>n+arisQty(x.id),0)+' item';
  $('arisTotal').textContent='฿'+total.toLocaleString('id-ID');
- $('arisPortionText').textContent=Math.min(portions,10)+' / 10 porsi utama';
- $('arisPortionHint').textContent=portions>=10?'Porsi utama untuk seluruh anggota sudah terpenuhi.':(10-portions)+' porsi utama lagi untuk 10 orang.';
- $('arisPortionFill').style.width=Math.min(100,portions/10*100)+'%';
  $('arisCartItems').innerHTML=rows.length?rows.map(item=>'<div class="aris-cart-row"><div class="aris-cart-row-copy"><b>'+esc(item.name)+'</b><small>฿'+item.price+' × '+arisQty(item.id)+'</small></div><div class="aris-cart-row-actions"><strong>฿'+(item.price*arisQty(item.id))+'</strong><div class="aris-mini-qty"><button type="button" data-aris-dec="'+item.id+'" aria-label="Kurangi">−</button><b>'+arisQty(item.id)+'</b><button type="button" data-aris-inc="'+item.id+'" aria-label="Tambah">+</button></div></div></div>').join(''):'<div class="aris-cart-empty"><span>＋</span><b>Keranjang masih kosong</b><small>Pilih menu dari daftar di sebelah kiri.</small></div>';
  $('arisCheckoutBtn').disabled=!rows.length;
-  $('arisDockCount').textContent=rows.reduce((n,x)=>n+arisQty(x.id),0)+' item';
-  $('arisDockTotal').textContent='฿'+total.toLocaleString('id-ID');
-  $('arisDockAction').disabled=!rows.length||!!arisReceipt;
-  $('arisDockAction').textContent=portions>=10?'Scan QR & bayar':'Lengkapi 10 porsi';
+ $('arisDockCount').textContent=rows.reduce((n,x)=>n+arisQty(x.id),0)+' item';
+ $('arisDockTotal').textContent='฿'+total.toLocaleString('id-ID');
+ $('arisDockAction').disabled=!rows.length||!!arisReceipt;
+ $('arisDockAction').textContent='Scan QR & bayar';
 }
-function showArisReceipt(receipt,points){
+function showArisReceipt(receipt){
  arisReceipt=receipt;closeArisPaymentFlow();
  try{localStorage.removeItem('genbi-aris-cart-v1');}catch(_){}
  $('arisWorkspace').classList.add('hidden');$('arisMobileDock').classList.add('hidden');$('arisClosedView').classList.add('hidden');$('arisReceipt').classList.remove('hidden');
  const rows=Array.isArray(receipt.items)?receipt.items:[];
  const merchant=arisPaymentMerchantKey?ARIS_QR_MERCHANTS[arisPaymentMerchantKey]:null;
  const channel='<div class="aris-paid-channel"><span>METODE PEMBAYARAN SIMULASI</span><b>QRIS ANTARNEGARA · THAI QR / PROMPTPAY</b><small>'+(merchant?esc(merchant.name)+' · '+esc(merchant.code):'Merchant Thailand · GENBI Demo')+'</small></div>';
- $('arisReceipt').innerHTML='<div class="aris-receipt-mark">✓</div><span class="aris-kicker">TRANSAKSI BERHASIL</span><h3>Pesanan tim berhasil dibayar.</h3><p class="aris-receipt-intro">Sepuluh orang sudah mendapatkan porsi utama. Ini rincian pembayaran kelompok.</p>'+channel+'<div class="aris-receipt-list">'+rows.map(item=>'<div><span>'+esc(item.name)+' <small>× '+Number(item.quantity)+'</small></span><b>฿'+Number(item.line_total_baht).toLocaleString('id-ID')+'</b></div>').join('')+'</div><div class="aris-receipt-total"><span>Total dibayar</span><strong>฿'+Number(receipt.total_baht).toLocaleString('id-ID')+'</strong></div><div class="aris-conversion"><div><small>Nilai Rupiah yang terkonversi</small><strong>Rp'+Number(receipt.idr_spent).toLocaleString('id-ID')+'</strong><span>฿'+Number(receipt.total_baht)+' × Rp'+Number(receipt.exchange_rate||538).toLocaleString('id-ID')+'</span></div><div><small>Sisa dari modal kelompok</small><strong>Rp'+Number(receipt.remaining_idr).toLocaleString('id-ID')+'</strong></div></div><div class="aris-receipt-foot"><span>10 orang · '+Number(receipt.meal_portions)+' porsi utama</span><b>+'+Number(points||receipt.points_awarded||100)+' poin</b></div><p class="aris-simulation-note">Pembayaran ini merupakan simulasi edukasi. Tidak ada uang sungguhan yang dipotong.</p>';
+ const itemCount=rows.reduce((n,item)=>n+Number(item.quantity||0),0);
+ $('arisReceipt').innerHTML='<div class="aris-receipt-mark">✓</div><span class="aris-kicker">TRANSAKSI BERHASIL</span><h3>Pesanan tim berhasil dibayar.</h3><p class="aris-receipt-intro">Pembayaran simulasi berhasil. Ini rincian pembayaran kelompok.</p>'+channel+'<div class="aris-receipt-list">'+rows.map(item=>'<div><span>'+esc(item.name)+' <small>× '+Number(item.quantity)+'</small></span><b>฿'+Number(item.line_total_baht).toLocaleString('id-ID')+'</b></div>').join('')+'</div><div class="aris-receipt-total"><span>Total dibayar</span><strong>฿'+Number(receipt.total_baht).toLocaleString('id-ID')+'</strong></div><div class="aris-conversion"><div><small>Nilai Rupiah yang terkonversi</small><strong>Rp'+Number(receipt.idr_spent).toLocaleString('id-ID')+'</strong><span>฿'+Number(receipt.total_baht)+' × Rp'+Number(receipt.exchange_rate||538).toLocaleString('id-ID')+'</span></div><div><small>Sisa dari modal kelompok</small><strong>Rp'+Number(receipt.remaining_idr).toLocaleString('id-ID')+'</strong></div></div><div class="aris-receipt-foot"><span>'+itemCount+' item dipesan</span><b>Nilai pos diinput fasilitator</b></div><p class="aris-simulation-note">Pembayaran ini merupakan simulasi edukasi. Tidak ada uang sungguhan yang dipotong.</p>';
 }
 
 function showArisClosed(){
@@ -607,7 +631,6 @@ function openArisPaymentFlow(merchantKey){
  const merchant=ARIS_QR_MERCHANTS[merchantKey];
  if(!merchant)throw new Error('Merchant QR tidak dikenal.');
  if(arisReceipt)throw new Error('Transaksi kelompok sudah selesai.');
- if(arisPortions()<10)throw new Error('Pesanan harus mencukupi 10 porsi utama sebelum pembayaran.');
  arisPaymentMerchantKey=merchantKey;
  $('arisPayMerchantName').textContent=merchant.name;
  $('arisPayMerchantArea').textContent=merchant.area;
@@ -645,10 +668,10 @@ async function renderArisCart(){
  arisReceipt=null;
  $('arisWorkspace').classList.remove('hidden');$('arisMobileDock').classList.remove('hidden');$('arisClosedView').classList.add('hidden');$('arisReceipt').classList.add('hidden');
  drawArisCategories();drawArisMenu();drawArisCartSummary();
- $('arisFeedback').textContent='Pastikan pesanan mencukupi untuk 10 orang sebelum membayar.';
+ $('arisFeedback').textContent='Pilih menu sesuai kebutuhan, lalu lanjutkan ke pembayaran simulasi.';
  const {data,error}=await db.rpc('participant_get_aris_receipt',{p_session_id:gameContext.sessionId,p_access_token:gameContext.token});
  if(error)throw error;
- if(data?.paid){showArisReceipt(data.receipt,100);return;}
+ if(data?.paid){showArisReceipt(data.receipt);return;}
  if(data?.session_status!=='active'||data?.session_expired){showArisClosed();}
 }
 async function checkoutArisCart(){
@@ -656,41 +679,29 @@ async function checkoutArisCart(){
  if(!arisPaymentMerchantKey){showArisPayError('arisPayPinError','Scan QR merchant terlebih dahulu.');return;}
  const items=arisSelected().map(item=>({id:item.id,qty:arisQty(item.id)}));
  if(!items.length){setArisMessage('Pilih menu terlebih dahulu.','warn');return;}
- const portions=arisPortions();
- if(portions<10){setArisMessage('Porsi utama belum cukup untuk 10 orang. Tambahkan paket nasi atau padukan nasi putih dengan lauk.','warn');return;}
  const btn=$('arisCheckoutBtn');btn.disabled=true;btn.innerHTML='Memproses pembayaran…';
  setArisMessage('Kasir sedang memeriksa pesanan kelompok.','info');
  try{
   const {data,error}=await db.rpc('participant_submit_aris_cart',{p_session_id:gameContext.sessionId,p_access_token:gameContext.token,p_items:items});
   if(error)throw error;
-  if(data.status==='closed'){
-   showArisClosed();
-  }else if(data.status==='insufficient'){
+  if(data.status==='closed')showArisClosed();
+  else if(data.status==='insufficient'){
    setArisMessage('Pembayaran gagal karena saldo Rupiah tidak mencukupi. Kurangi beberapa menu, lalu coba bayar kembali.','error');
    showArisPayError('arisPayPinError','Saldo simulasi tidak mencukupi. Kembali ke keranjang dan sesuaikan pesanan.');
-  }else if(data.status==='needs_meals'){
-   setArisMessage('Porsi utama belum cukup untuk 10 orang. Tambahkan '+Number(data.needed_portions||1)+' porsi utama lagi.','warn');
-   showArisPayError('arisPayPinError','Porsi utama belum cukup untuk seluruh anggota kelompok.');
-  }else if(data.status==='paid'){
-   showArisReceipt(data.receipt,data.points_awarded);
-   await loadScoreboard();
-  }else{
-   throw new Error('Status pembayaran tidak dikenali.');
-  }
- }catch(e){
-  setArisMessage(e.message||'Pembayaran belum dapat diproses. Coba kembali.','error');
- }finally{
-  if(!arisReceipt){btn.disabled=!arisSelected().length;btn.textContent='Bayar pesanan →';}
- }
+  }else if(data.status==='paid'){showArisReceipt(data.receipt);await loadScoreboard();}
+  else throw new Error('Status pembayaran tidak dikenali.');
+ }catch(e){setArisMessage(e.message||'Pembayaran belum dapat diproses. Coba kembali.','error');}
+ finally{if(!arisReceipt){btn.disabled=!arisSelected().length;btn.textContent='Bayar pesanan →';}}
 }
-
 async function submitAnswer(answer,button){
  if(button)button.disabled=true;
  try{
   const {data,error}=await db.rpc('participant_submit_game_answer',{p_session_id:gameContext.sessionId,p_access_token:gameContext.token,p_answer:answer});
   if(error)throw error;
-  $('answerResult').innerHTML='<div class="result '+(data.correct?'':'bad')+'">'+(data.correct?'✅ Jawaban benar!':'Belum tepat, tetap semangat!')+'<br>Poin ronde: <b>+'+data.points_awarded+'</b><br>Total nilai pos saat ini: <b>'+data.total_score+'</b><br>'+esc(data.explanation||'')+'</div>';
-  $('options').querySelectorAll('button').forEach(x=>x.disabled=true);
+  $('answerResult').innerHTML='<div class="result '+(data.correct?'':'bad')+'">'+(data.correct?'✅ Jawaban benar!':'Jawaban sudah tersimpan.')+'<br>Nilai pos akan ditentukan oleh fasilitator.<br>'+esc(data.explanation||'')+'</div>';
+  $('options').querySelectorAll('button,input').forEach(x=>x.disabled=true);
+  $('reloadQuestion').classList.remove('hidden');$('reloadQuestion').dataset.sessionClosed='false';
+  $('reloadQuestion').disabled=false;$('reloadQuestion').textContent='Jawaban Selanjutnya →';
   await loadScoreboard();
  }catch(e){if(button)button.disabled=false;toast(e.message||'Jawaban gagal dikirim.');}
 }
@@ -780,7 +791,7 @@ $('closeScanner').addEventListener('click',stopScanner);
 $('tabHome').addEventListener('click',()=>showTab('home'));
 $('tabLeaderboard').addEventListener('click',()=>showTab('leaderboard'));
 $('backScore').addEventListener('click',()=>{$('gameView').classList.add('hidden');$('scoreView').classList.remove('hidden');showTab('home');gameContext=null;loadScoreboard();});
-$('reloadQuestion').addEventListener('click',()=>loadQuestion().catch(e=>toast(e.message||'Ronde belum tersedia.')));
+$('reloadQuestion').addEventListener('click',()=>checkNextQuestion());
 $('refreshScore').addEventListener('click',()=>loadScoreboard().then(()=>toast('Skor diperbarui.')).catch(e=>toast(e.message)));
 document.addEventListener('DOMContentLoaded',init,{once:true});
 if(document.readyState!=='loading')init();
