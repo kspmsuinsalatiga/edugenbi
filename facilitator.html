@@ -901,16 +901,25 @@ async function refreshGameStatus(){
   if(currentAnswered)closeArisPaymentModal();
   $('roundLine').textContent=currentAnswered?'TRANSAKSI BERHASIL':'SIMULASI BELANJA · MENUNGGU PEMBAYARAN';
  }else if(stationKey==='ekonomi'){
-  $('hostMedia').classList.add('cbpr-host-grid');
-  const answerRow=(s.answers||[]).find(a=>Number(a.round_no)===Number(s.current_round));
-  $('hostQuestion').textContent=q?.prompt||'Puzzle selesai. Periksa kembali desain Rupiah kelompok.';
-  $('hostAnswer').textContent=currentAnswered&&answerRow
-   ?(answerRow.correct?'✓ Detail berhasil dipasang. ':'✕ Detail belum tepat. ')+(q?.explanation||'')
-   :'Pilih detail yang benar dari HP kelompok. Setiap jawaban benar akan melengkapi satu bagian desain uang.';
-  $('hostOptions').innerHTML='';
-  $('hostMedia').classList.remove('peka-media-grid');
-  $('hostMedia').innerHTML=buildCbprPuzzle(s);
-  $('roundLine').textContent=currentAnswered?'PUZZLE SELESAI · 16 KEPING':'PUZZLE SUSUN · 16 KEPING';
+  const isJigsawSession=Number(s.round_total)===1&&(q?.options||[]).some(o=>o.value==='puzzle_selesai');
+  if(isJigsawSession){
+   $('hostMedia').classList.add('cbpr-host-grid');
+   const answerRow=(s.answers||[]).find(a=>Number(a.round_no)===Number(s.current_round));
+   $('hostQuestion').textContent=q?.prompt||'Puzzle selesai. Periksa kedua sisi Rupiah.';
+   $('hostAnswer').textContent=currentAnswered&&answerRow
+    ?'✓ Puzzle susun telah diselesaikan. Nilai akhir tetap diinput fasilitator.'
+    :'Kelompok menyusun 16 keping gambar dari HP: 8 keping sisi depan dan 8 keping sisi belakang.';
+   $('hostOptions').innerHTML='';
+   $('hostMedia').classList.remove('peka-media-grid');
+   $('hostMedia').innerHTML=buildCbprPuzzle(s);
+   $('roundLine').textContent=currentAnswered?'PUZZLE SELESAI · 16 KEPING':'PUZZLE SUSUN · 16 KEPING';
+  }else{
+   $('hostMedia').classList.remove('cbpr-host-grid','peka-media-grid');
+   $('hostQuestion').textContent=q?.prompt||'Sesi Pos 3 versi sebelumnya.';
+   $('hostAnswer').textContent=currentAnswered&&q?'Jawaban ronde lama sudah tercatat. Fasilitator dapat membuka ronde berikutnya.':'Sesi ini dibuat sebelum pembaruan puzzle susun. Selesaikan sesi lama ini terlebih dahulu.';
+   $('hostOptions').innerHTML=(q?.options||[]).map((o,i)=>'<div class="game-option"><strong>'+String.fromCharCode(65+i)+'.</strong>'+esc(o.label)+'</div>').join('');
+   $('hostMedia').innerHTML='';
+  }
  }else{
   $('hostQuestion').textContent=q?.prompt||'Semua ronde telah diproses.';
   $('hostAnswer').textContent=currentAnswered&&q?'Jawaban diterima. Kunci: '+q.correct_answer+' · '+q.explanation:'Kelompok sedang berdiskusi dan mengirim jawaban melalui HP perwakilan.';
