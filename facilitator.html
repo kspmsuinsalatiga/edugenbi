@@ -601,7 +601,7 @@ async function loadSelectedManualScore(){
  const {data:row,error}=await db.from('facilitator_assessments').select('score,completed').eq('team_id',teamId).eq('mission_key',missionKey).maybeSingle();
  if(error)throw error;
  $('scoreValue').value=Number(row?.score||0);
- $('scoreCompleted').checked=row?!!row.completed:true;
+ $('scoreCompleted').checked=row?!!row.completed:false;
  $('currentScoreLabel').textContent='Nilai saat ini: '+Number(row?.score||0)+' poin · '+(row?.completed?'Pos selesai':'Belum ditandai selesai');
 }
 function answerLabel(answer,options,missionKey){
