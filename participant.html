@@ -473,7 +473,7 @@ async function handleScannedUrl(value){
    cleanUrl();
   }
   if(arisReceipt){toast('Transaksi kelompok ini sudah selesai.');return;}
-  if(!arisSelected().length||arisPortions()<10)throw new Error('Keranjang belum siap. Susun pesanan untuk 10 orang terlebih dahulu, lalu scan kembali QR merchant.');
+  if(!arisSelected().length)throw new Error('Pilih menu terlebih dahulu, lalu scan kembali QR merchant.');
   openArisPaymentFlow(scan.merchantKey);
   toast('QR merchant '+merchant.name+' berhasil dipindai.');
   return;
@@ -554,12 +554,6 @@ async function checkNextQuestion(){
 }
 function arisQty(id){return Number(arisCart[id]||0);}
 function arisTotal(){return ARIS_MENU.reduce((sum,item)=>sum+item.price*arisQty(item.id),0);}
-function arisPortions(){
- const bundle=ARIS_MENU.filter(x=>x.group==='main'||x.group==='bundle'||x.id==='soto').reduce((n,x)=>n+arisQty(x.id),0);
- const rice=arisQty('nasi-putih');
- const protein=ARIS_MENU.filter(x=>x.group==='side').reduce((n,x)=>n+arisQty(x.id),0);
- return bundle+Math.min(rice,protein);
-}
 function arisSelected(){return ARIS_MENU.filter(x=>arisQty(x.id)>0);}
 function setArisMessage(message,type='info'){
  const box=$('arisFeedback');box.textContent=message;box.className='aris-feedback '+type;
