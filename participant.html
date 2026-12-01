@@ -303,7 +303,9 @@ const SUPABASE_KEY='sb_publishable_gyzrYgc7Fdl1X69w2ssIXA_Jt9ytexr';
 const MISSIONS=[
  {key:'aris',name:'POS QRIS',sub:'Kantin Indonesia di Thailand',icon:'📲',color:'#2868d5',soft:'#eaf2ff'},
  {key:'peka',name:'PEKA',sub:'Perlindungan konsumen',icon:'🛡️',color:'#d95149',soft:'#fff0ed'},
- {key:'ekonomi',name:'CBPR',sub:'Cinta, Bangga, Paham Rupiah',icon:'🇮🇩',color:'#c84f49',soft:'#fff0ed'}, {key:'final',name:'FINAL CHALLENGE',sub:'15 soal lintas pos',icon:'🏆',color:'#7954d8',soft:'#f1edff'}
+ {key:'ekonomi',name:'CBPR',sub:'Cinta, Bangga, Paham Rupiah',icon:'🇮🇩',color:'#c84f49',soft:'#fff0ed'},
+ {key:'bi',name:'KE-BANK SENTRALAN',sub:'BI Control Room',icon:'🏦',color:'#327b91',soft:'#eaf5f7'},
+ {key:'final',name:'FINAL CHALLENGE',sub:'15 soal lintas pos',icon:'🏆',color:'#7954d8',soft:'#f1edff'}
 ];
 
 const ARIS_MENU=[
@@ -415,7 +417,7 @@ async function loadScoreboard(){
  const mine=rows.find(x=>x.team_id===account.team_id);
  const total=Number(mine?.total_score||0);
  $('totalScore').textContent=total.toLocaleString('id-ID');
- $('donePosts').textContent=MISSIONS.slice(0,3).filter(m=>assessments.some(r=>r.mission_key===m.key&&r.completed)).length+'/3';
+ $('donePosts').textContent=MISSIONS.slice(0,4).filter(m=>assessments.some(r=>r.mission_key===m.key&&r.completed)).length+'/4';
  $('finalStatus').textContent=assessments.some(r=>r.mission_key==='final'&&r.completed)?'Selesai':'Belum';
  const rank=rows.findIndex(x=>x.team_id===account.team_id)+1;
  attendanceChecked=!!c.data?.checked_in;
