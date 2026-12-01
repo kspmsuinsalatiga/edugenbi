@@ -243,6 +243,27 @@ body.aris-menu-open{overflow:hidden}
 @media(max-width:900px){.stage-game-slot .host-media-grid.peka-media-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.stage-game-slot .host-media-item.peka-chat-card{max-height:58vh}}
 @media(max-width:600px){.stage-game-slot .host-media-grid.peka-media-grid{grid-template-columns:1fr}.stage-game-slot .host-media-item.peka-chat-card{width:min(100%,430px);height:65vh;max-height:65vh;aspect-ratio:auto;margin:0 auto}.peka-zoom-dialog{padding:9px}}
 
+
+.facilitator-tools-panel{border-top:4px solid #e7b638}
+.fac-tools-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);gap:12px;margin:14px 0}
+.fac-tool-card{display:grid;gap:8px;align-content:start;padding:15px;border:1px solid #e0e8ef;border-radius:14px;background:#fbfdfe}
+.fac-tool-card>.eyebrow{margin-bottom:2px}.fac-tool-card label{font-size:10px;font-weight:850;color:#50677b}
+.fac-tool-card select,.fac-tool-card input[type=number],.fac-history-filters select{width:100%;border:1px solid #dbe5eb;border-radius:9px;padding:10px;background:#fff;color:#1d3550;font:inherit;font-size:11px}
+.fac-check{display:flex;align-items:center;gap:8px!important;font-size:10px!important}.fac-check input{width:16px;height:16px}
+.fac-tools-actions{display:flex;flex-wrap:wrap;gap:8px}.fac-tools-actions .btn{flex:1}
+.fac-score-current{padding:9px 11px;border-radius:9px;background:#eef5f9;font-size:11px;font-weight:900;color:#1b5279}.fac-tool-note{font-size:9px;color:#718595;margin:0}
+.fac-reset-card{background:#fffaf8;border-color:#f0dfdc}.fac-reset-card>b{font-size:13px}.fac-reset-card p{font-size:10px;color:#6f7f8d;line-height:1.6;margin:0}.fac-reset-divider{height:1px;background:#eadbd8;margin:4px 0}
+.fac-history-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:20px 0 10px}
+.fac-history-filters{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.fac-history-filters select{width:auto;min-width:150px}
+.fac-history-list{display:grid;gap:9px}.fac-history-item{border:1px solid #dfe8ee;border-radius:12px;overflow:hidden;background:#fff}
+.fac-history-item summary{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;cursor:pointer;list-style:none}
+.fac-history-item summary::-webkit-details-marker{display:none}.fac-history-item summary b{font-size:11px}
+.fac-history-meta{display:flex;gap:7px;align-items:center;flex-wrap:wrap;font-size:9px;color:#718391}
+.fac-history-body{padding:0 14px 14px}.fac-round-result{padding:10px 0;border-top:1px solid #edf1f4;display:grid;gap:4px}
+.fac-round-result b{font-size:10px;color:#254b69}.fac-round-result p{font-size:10px;line-height:1.6;color:#536b7c;margin:0;overflow-wrap:anywhere}
+.fac-round-result .fac-correct-answer{color:#17714d;font-weight:850}
+.fac-history-empty{border:1px dashed #cfdde6;border-radius:12px;padding:20px;text-align:center;color:#718391;font-size:11px}
+@media(max-width:760px){.fac-tools-grid{grid-template-columns:1fr}.fac-history-head{align-items:stretch}.fac-history-filters{display:grid;grid-template-columns:1fr 1fr}.fac-history-filters select{width:100%;min-width:0}.fac-history-filters button{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -254,10 +275,41 @@ body.aris-menu-open{overflow:hidden}
  <section class="panel"><h2>1. Akun kelompok & perangkat</h2><p class="sub">Setiap kelompok memakai satu kode akses dan satu perangkat utama. Reset hanya jika kelompok harus pindah perangkat; tindakan ini akan melepas akun yang sedang terhubung.</p><div id="teamGrid" class="team-grid"></div></section>
  <section class="panel"><h2>2. Scan kehadiran saat kelompok datang</h2><p class="sub">Tekan mulai kehadiran, tampilkan QR di meja registrasi, lalu setiap akun kelompok memindai QR yang sama. Sistem mencatat satu check-in per kelompok (bukan absensi nama anggota satu per satu).</p><div class="attendance"><div><div class="game-controls"><button class="btn" id="startAttendance">＋ Mulai sesi kehadiran & tampilkan QR</button><button class="btn red" id="closeAttendance" disabled>Tutup check-in</button><button class="btn ghost" id="refreshAttendance">↻ Refresh daftar</button></div><div class="notice" id="attendanceNotice">Belum ada sesi kehadiran yang dibuka.</div><div id="attendanceList" class="att-list"></div></div><div class="qr-box" id="attendanceQr"><b>QR kehadiran tampil di sini</b><small>QR akan dibuat setelah tombol mulai ditekan.</small></div></div></section>
  <section class="panel"><h2>3. Kendali permainan pos</h2><p class="sub">Pilih salah satu pos yang tersedia lalu mulai. Untuk pindah pos, tekan Ganti Pos pada bagian atas layar presentasi, pilih pos lain, lalu mulai kembali. Layar menunggu menampilkan QR dan Top Rank.</p><div class="game-layout">
-  <aside class="game-form"><div class="eyebrow" style="margin-bottom:9px">KONTROL POS</div><label for="gameMission">POS YANG DIJAGA</label><select id="gameMission"><option value="aris">Pos 1 · POS QRIS — Kantin Indonesia di Thailand</option><option value="peka">Pos 2 · PEKA — Detektif Chat</option><option value="ekonomi">Pos 3 · Ekonomi Cerdas — Economic Strategy</option><option value="final">Final Challenge — Bank Sentral Quiz</option></select><button class="btn blue" id="startGame" style="width:100%;padding:12px">▶ Mulai pos & tampilkan QR</button><div class="notice warn">Layar presentasi tampil penuh. Setelah kelompok scan, game muncul otomatis. Fasilitator mengatur ronde; setelah ronde terakhir ditutup, layar otomatis kembali ke QR dan Top Rank. Kelompok yang sudah menyelesaikan pos tidak dapat mengulang poin lagi.</div></aside>
-  <div class="game-info"><div class="game-top"><div><div class="eyebrow" id="activeGameLabel">BELUM ADA POS AKTIF</div><h3 id="activeGameTitle">Pilih pos yang dijaga</h3><p class="sub" id="activeGameMeta">QR pos akan muncul setelah tombol mulai ditekan.</p></div><span class="status" id="gameStatus">Standby</span></div><div class="qr-inline"><div class="qr-box" id="gameQr"><b>QR pos tampil di sini</b><small>QR ini dipakai ulang untuk menerima kelompok berikutnya.</small></div><div><div class="game-kicker" id="roundLine">MENUNGGU KELOMPOK</div><div class="game-question"><b id="hostQuestion">Kelompok berikutnya silakan scan QR pos.</b><p id="hostAnswer">Setelah scan berhasil, tantangan akan tampil di layar fasilitator.</p></div><div class="host-media-grid" id="hostMedia"></div><div class="game-option-list" id="hostOptions"></div><div class="answer-list" id="answerList"></div><div class="game-controls"><button class="btn blue" id="nextRound" disabled>Buka ronde berikutnya</button><button class="btn red" id="closeGame" disabled>Tutup game</button><button class="btn hidden" id="nextGroup">Kembali ke QR untuk kelompok berikutnya</button><button class="btn ghost" id="refreshGame" disabled>↻ Perbarui status</button></div></div></div></div>
+  <aside class="game-form"><div class="eyebrow" style="margin-bottom:9px">KONTROL POS</div><label for="gameMission">POS YANG DIJAGA</label><select id="gameMission"><option value="aris">Pos 1 · POS QRIS — Kantin Indonesia di Thailand</option><option value="peka">Pos 2 · PEKA — Detektif Chat</option><option value="ekonomi">Pos 3 · Ekonomi Cerdas — Economic Strategy</option><option value="bi">Pos 4 · KE-BANK SENTRALAN — BI Control Room</option><option value="final">Final Challenge — Bank Sentral Quiz</option></select><button class="btn blue" id="startGame" style="width:100%;padding:12px">▶ Mulai pos & tampilkan QR</button><div class="notice warn">Layar presentasi tampil penuh. Setelah kelompok scan, game muncul otomatis. Fasilitator mengatur ronde; setelah ronde terakhir ditutup, layar otomatis kembali ke QR dan Top Rank. Kelompok yang ditandai selesai oleh fasilitator tidak dapat masuk ulang sampai statusnya direset.</div></aside>
+  <div class="game-info"><div class="game-top"><div><div class="eyebrow" id="activeGameLabel">BELUM ADA POS AKTIF</div><h3 id="activeGameTitle">Pilih pos yang dijaga</h3><p class="sub" id="activeGameMeta">QR pos akan muncul setelah tombol mulai ditekan.</p></div><span class="status" id="gameStatus">Standby</span></div><div class="qr-inline"><div class="qr-box" id="gameQr"><b>QR pos tampil di sini</b><small>QR ini dipakai ulang untuk menerima kelompok berikutnya.</small></div><div><div class="game-kicker" id="roundLine">MENUNGGU KELOMPOK</div><div class="game-question"><b id="hostQuestion">Kelompok berikutnya silakan scan QR pos.</b><p id="hostAnswer">Setelah scan berhasil, tantangan akan tampil di layar fasilitator.</p></div><div class="host-media-grid" id="hostMedia"></div><div class="game-option-list" id="hostOptions"></div><div class="answer-list" id="answerList"></div><div class="game-controls"><button class="btn blue" id="nextRound" disabled>Buka soal berikutnya →</button><button class="btn red" id="closeGame" disabled>Tutup game</button><button class="btn hidden" id="nextGroup">Kembali ke QR untuk kelompok berikutnya</button><button class="btn ghost" id="refreshGame" disabled>↻ Perbarui status</button></div></div></div></div>
  </div></section>
- <section class="panel"><h2>4. Leaderboard pos ini</h2><p class="sub">Peringkat hanya untuk pos yang sedang dipilih. Leaderboard keseluruhan tersedia di menu khusus peserta.</p><div class="station-top"><div><div class="eyebrow">PERINGKAT TERTINGGI</div><b id="stationTop">Belum ada kelompok yang memperoleh skor.</b></div><strong id="stationTopScore">—</strong></div><div class="table-wrap"><table><thead><tr><th>Rank pos</th><th>Kelompok</th><th>Skor</th><th>Status</th></tr></thead><tbody id="stationLeaderboard"><tr><td colspan="4">Pilih pos untuk melihat ranking.</td></tr></tbody></table></div></section>
+ 
+ <section class="panel facilitator-tools-panel">
+  <h2>4. Hasil permainan & penilaian fasilitator</h2>
+  <p class="sub">Lihat jawaban setiap kelompok, lalu tentukan nilai secara manual. Nilai per pos maksimal 100 poin. Kelompok tetap dapat dinilai meskipun tidak sempat memainkan game.</p>
+  <div class="fac-tools-grid">
+   <div class="fac-tool-card">
+    <div class="eyebrow">INPUT NILAI MANUAL</div>
+    <label for="scoreTeam">Kelompok</label><select id="scoreTeam"></select>
+    <label for="scoreMission">Pos yang dinilai</label><select id="scoreMission"><option value="aris">Pos 1 · QRIS</option><option value="peka">Pos 2 · PEKA</option><option value="ekonomi">Pos 3 · Ekonomi Cerdas</option><option value="bi">Pos 4 · Ke-bank Sentralan</option><option value="final">Final Challenge</option></select>
+    <label for="scoreValue">Poin (0–100)</label><input id="scoreValue" type="number" min="0" max="100" step="1" value="0">
+    <label class="fac-check"><input id="scoreCompleted" type="checkbox" checked> Tandai pos selesai agar tidak dimainkan ulang</label>
+    <div class="fac-tools-actions"><button class="btn blue" id="saveTeamScore" type="button">Simpan / atur nilai</button><button class="btn" id="addTeamScore" type="button">＋ Tambah poin</button></div>
+    <div class="fac-score-current" id="currentScoreLabel">Nilai saat ini: —</div>
+    <p class="fac-tool-note">Tambah poin akan menjumlahkan nilai sebelumnya, dengan batas maksimal 100 poin untuk satu pos.</p>
+   </div>
+   <div class="fac-tool-card fac-reset-card">
+    <div class="eyebrow">RESET UNTUK TESTING / HARI H</div>
+    <b>Reset nilai kelompok</b>
+    <p>Reset hanya mengosongkan nilai dan status selesai kelompok terpilih. Riwayat jawaban, akun perangkat, pendaftaran, dan kehadiran tetap ada.</p>
+    <button class="btn red" id="resetTeamPoints" type="button">Reset seluruh poin kelompok</button>
+    <div class="fac-reset-divider"></div>
+    <b>Reset semua kelompok</b>
+    <p>Semua nilai pos kembali nol dan sesi game yang sedang berjalan ditutup agar seluruh kelompok bisa bermain ulang.</p>
+    <button class="btn red" id="resetAllPoints" type="button">Reset semua poin kelompok</button>
+   </div>
+  </div>
+  <div class="fac-history-head"><div><div class="eyebrow">RIWAYAT JAWABAN</div><b>Hasil permainan per kelompok</b><p class="sub">Jawaban, kunci jawaban, status benar/salah, dan bukti transaksi Pos 1 tampil di sini.</p></div>
+   <div class="fac-history-filters"><select id="resultsMission"><option value="">Semua pos</option><option value="aris">Pos 1 · QRIS</option><option value="peka">Pos 2 · PEKA</option><option value="ekonomi">Pos 3 · Ekonomi Cerdas</option><option value="bi">Pos 4 · Ke-bank Sentralan</option><option value="final">Final Challenge</option></select><select id="resultsTeam"><option value="">Semua kelompok</option></select><button class="btn ghost" id="loadGameResults" type="button">↻ Muat hasil</button></div>
+  </div>
+  <div id="gameResultsList" class="fac-history-list"><div class="fac-history-empty">Tekan “Muat hasil” untuk melihat riwayat permainan.</div></div>
+ </section>
+<section class="panel"><h2>5. Leaderboard pos ini</h2><p class="sub">Peringkat hanya untuk pos yang sedang dipilih. Leaderboard keseluruhan tersedia di menu khusus peserta.</p><div class="station-top"><div><div class="eyebrow">PERINGKAT TERTINGGI</div><b id="stationTop">Belum ada kelompok yang memperoleh skor.</b></div><strong id="stationTopScore">—</strong></div><div class="table-wrap"><table><thead><tr><th>Rank pos</th><th>Kelompok</th><th>Skor</th><th>Status</th></tr></thead><tbody id="stationLeaderboard"><tr><td colspan="4">Pilih pos untuk melihat ranking.</td></tr></tbody></table></div></section>
 </main>
 
 <div id="stationStage" class="station-stage hidden" aria-live="polite">
@@ -340,14 +392,13 @@ const ARIS_PROJECTOR_MENU=[
  {key:'veg',title:'Sayuran dan pelengkap',items:[['Nasi Putih',6],['Sayur Sop',9],['Sayur Bayam',6],['Oseng Tempe',6],['Soto',9],['Sambal',2],['Lalapan',2]]},
  {key:'snack',title:'Jajanan kantin',items:[['Gorengan',2],['Cilok',6],['Telur Gulung',4],['Cireng',4],['Sosis Bakar',6],['Risoles',4],['Pisang Goreng',4]]},
  {key:'drink',title:'Minuman',items:[['Air Putih Gelas',2],['Air Putih Botol',6],['Es Teh',7],['Teh Hangat',6],['Es Jeruk',9],['Pop Ice',13],['Jus',19]]},
- {key:'bundle',title:'Paket hemat',items:[['Nasi Putih + Telur Ceplok + Air Putih Gelas',17],['Nasi Putih + Tempe + Tahu + Es Teh',18],['Ayam Geprek + Nasi + Air Putih Gelas',22],['Nasi Ayam Suwir + Sayur Bayam',30]]}
 ];
 
 const ARIS_QR_MERCHANT={key:'bkk',name:'GENBI Food Court Bangkok',area:'Pratunam · Bangkok, Thailand',code:'GENBI-TH-BKK-01'};
 let activeArisMerchantKey=null;
 let arisMenuCategory='all',arisMenuSearch='';
 function buildArisHostMenu(showPayment=false){
- return '<div class="aris-host-actions"><button type="button" class="aris-menu-open-btn" data-open-aris-menu><span class="aris-menu-open-icon">▦</span><span class="aris-menu-open-copy"><b>Lihat katalog menu</b><small>37 pilihan · harga dalam baht Thailand</small></span><span class="aris-menu-open-arrow">↗</span></button>'+(showPayment?'<button type="button" class="aris-payment-open-btn" data-open-aris-payment><span>▦</span><b>Tampilkan QR pembayaran</b><small>Merchant Thailand · PromptPay demo</small></button>':'')+'</div>';
+ return '<div class="aris-host-actions"><button type="button" class="aris-menu-open-btn" data-open-aris-menu><span class="aris-menu-open-icon">▦</span><span class="aris-menu-open-copy"><b>Lihat katalog menu</b><small>33 pilihan · harga dalam baht Thailand</small></span><span class="aris-menu-open-arrow">↗</span></button>'+(showPayment?'<button type="button" class="aris-payment-open-btn" data-open-aris-payment><span>▦</span><b>Tampilkan QR pembayaran</b><small>Merchant Thailand · PromptPay demo</small></button>':'')+'</div>';
 }
 function renderArisMenuModal(){
  const tabs=[['all','Semua menu'],...ARIS_PROJECTOR_MENU.map(g=>[g.key,g.title])];
@@ -396,10 +447,10 @@ function closeArisPaymentModal(){
 
 const MISSIONS={
  aris:{title:'POS QRIS · Kantin GENBI Goes to Thailand',questions:[
-  {prompt:'Atur pesanan untuk 10 orang di warung Indonesia yang berada di Thailand. Setiap anggota harus mendapat satu porsi utama. Pilih menu, periksa total baht, lalu lakukan pembayaran simulasi dari modal kelompok.',options:[{label:'Pesanan berhasil dibayar',value:'PAID'},{label:'Pembayaran belum berhasil',value:'FAILED'}],answer:'PAID',points:100,explanation:'Transaksi berhasil jika pesanan mencukupi minimal 10 porsi utama dan total belanja masih terjangkau oleh modal kelompok. Kurs simulasi: ฿1 = Rp538.'}
+  {prompt:'Susun pesanan kelompok di warung Indonesia yang berada di Thailand. Pilih menu, periksa total baht, lalu lakukan pembayaran simulasi menggunakan modal kelompok. Tidak ada kewajiban jumlah porsi tertentu.',options:[{label:'Pesanan berhasil dibayar',value:'PAID'},{label:'Pembayaran belum berhasil',value:'FAILED'}],answer:'PAID',points:100,explanation:'Transaksi berhasil jika nominal belanja masih dalam batas modal kelompok. Kurs simulasi: ฿1 = Rp538.'}
  ]},
  peka:{title:'PEKA · Detektif Chat',questions:[
-  {prompt:'Amati empat percakapan pada layar fasilitator. Pilih semua chat yang merupakan modus penipuan atau perlu dicurigai.',answer_mode:'multi',options:[{label:'Chat A',value:'chat_a'},{label:'Chat B',value:'chat_b'},{label:'Chat C',value:'chat_c'},{label:'Chat D',value:'chat_d'}],answer:'chat_b|chat_c|chat_d',points:25,explanation:'Jawaban benar: Chat B, Chat C, dan Chat D. Chat A berisi informasi edukasi dan mengarahkan ke situs resmi bi.go.id. Chat B menjanjikan hadiah saldo dengan tautan pendek dan kuota terbatas. Chat C mengaku sebagai BI lalu meminta OTP. Chat D mengaku customer service, mengancam pemblokiran, memakai tautan verifikasi yang tidak resmi, dan meminta data pribadi.'},
+  {prompt:'Dari empat percakapan pada layar fasilitator, manakah yang merupakan informasi resmi Bank Indonesia?',options:[{label:'Chat A',value:'chat_a'},{label:'Chat B',value:'chat_b'},{label:'Chat C',value:'chat_c'},{label:'Chat D',value:'chat_d'}],answer:'chat_a',points:25,explanation:'Jawaban benar: Chat A. Pesan tersebut berisi informasi edukasi dan mengarahkan pengguna ke situs resmi bi.go.id. Chat B menawarkan hadiah saldo melalui tautan pendek, Chat C meminta kode OTP, dan Chat D menggunakan ancaman pemblokiran serta tautan verifikasi tidak resmi.'},
   {prompt:'Tandai semua tanda bahaya yang muncul pada Chat B, C, dan D.',answer_mode:'multi',options:[{label:'Hadiah atau bantuan uang yang tidak jelas asalnya',value:'reward'},{label:'Tautan pendek atau alamat situs yang tidak dikenal',value:'link'},{label:'Permintaan OTP, PIN, password, atau data pribadi',value:'secret'},{label:'Tekanan waktu atau ancaman akun diblokir',value:'pressure'},{label:'Mengakses sendiri situs resmi tanpa mengirimkan data rahasia',value:'official'}],answer:'reward|link|secret|pressure',points:25,explanation:'Jawaban benar: hadiah/bantuan yang tidak jelas, tautan pendek atau domain tidak dikenal, permintaan data rahasia, serta tekanan atau ancaman. Jangan menilai keaslian hanya dari nama, foto profil, logo, atau tanda centang; periksa kanal dan alamat resmi secara mandiri.'},
   {prompt:'Jika menerima pesan yang mengatasnamakan BI atau penyelenggara pembayaran lalu meminta OTP, PIN, atau password, apa tindakan paling aman?',options:[{label:'Mengirim kode agar akun segera pulih',value:'A'},{label:'Mengeklik tautan dan mengisi data agar tidak diblokir',value:'B'},{label:'Jangan bagikan kode/data, jangan klik tautan, dan verifikasi melalui kanal resmi yang dicari sendiri',value:'C'}],answer:'C',points:25,explanation:'Jawaban benar: C. Jangan pernah membagikan OTP, PIN, atau password. Hentikan interaksi dan verifikasi melalui kanal resmi BI atau penyelenggara pembayaran yang dicari secara mandiri.'},
   {prompt:'Jika mengalami kendala transaksi dan pengaduan kepada penyelenggara belum menyelesaikan masalah, apa langkah berikutnya?',options:[{label:'Membalas chat yang mencurigakan dan mengirimkan data agar dibantu',value:'A'},{label:'Mengajukan pengaduan melalui kanal resmi Bank Indonesia; BI memfasilitasi penyelesaian dan bila belum selesai dapat dilanjutkan melalui LAPS-SK',value:'B'},{label:'Menyebarkan nomor rekening dan bukti transaksi ke media sosial',value:'C'}],answer:'B',points:25,explanation:'Jawaban benar: B. Jalur pengaduan dimulai dari penyelenggara jasa pembayaran. Jika belum puas atau masalah belum selesai, konsumen dapat mengajukan pengaduan melalui kanal resmi Bank Indonesia. Jika belum terselesaikan, tersedia jalur LAPS-SK.'}
@@ -434,7 +485,7 @@ const MISSIONS={
   {prompt:'Kebijakan makroprudensial bertujuan…',options:[{label:'Menjaga ketahanan sistem keuangan dan memitigasi risiko sistemik',value:'A'},{label:'Menentukan harga satu produk',value:'B'},{label:'Mengatur pilihan belanja keluarga',value:'C'}],answer:'A',points:6,explanation:'Kebijakan makroprudensial memperhatikan stabilitas sistem keuangan secara keseluruhan.'}
  ]}
 };
-let db=null,user=null,data={teams:[],accounts:[],attendance:{active:false,teams:[]}},activeSession=null,activeToken=null,activeStationId=null,stationToken=null,stationKey=null,attendanceToken=null,pollTimer=null,refreshing=false,stationReturning=false,startingGame=false,switchingStation=false;
+let db=null,user=null,data={teams:[],accounts:[],attendance:{active:false,teams:[]}},activeSession=null,activeToken=null,activeStationId=null,stationToken=null,stationKey=null,attendanceToken=null,pollTimer=null,refreshing=false,stationReturning=false,startingGame=false,switchingStation=false,managerSelectionKey='';
 const $=id=>document.getElementById(id);
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function toast(s){const el=$('toast');el.textContent=s;el.classList.remove('hidden');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.add('hidden'),2800);}
@@ -523,6 +574,104 @@ async function drawQr(targetId,value){
 async function authorize(){const {data,error}=await db.rpc('is_genbi_facilitator');if(error)throw error;if(data!==true)throw new Error('Akun ini belum masuk daftar fasilitator yang diizinkan.');}
 function showLogin(){$('loginView').classList.remove('hidden');$('dashboard').classList.add('hidden');$('logout').classList.add('hidden');}
 function showDashboard(){$('loginView').classList.add('hidden');$('dashboard').classList.remove('hidden');$('logout').classList.remove('hidden');}
+
+const MISSION_LABELS={aris:'Pos 1 · QRIS',peka:'Pos 2 · PEKA',ekonomi:'Pos 3 · Ekonomi Cerdas',bi:'Pos 4 · Ke-bank Sentralan',final:'Final Challenge'};
+function populateManagerSelectors(){
+ const scoreTeam=$('scoreTeam'),resultsTeam=$('resultsTeam');
+ if(!scoreTeam||!resultsTeam)return;
+ const scorePrevious=scoreTeam.value,resultsPrevious=resultsTeam.value;
+ const options=data.teams.map(t=>'<option value="'+t.id+'">'+esc(t.team_name)+'</option>').join('');
+ const resultOptions='<option value="">Semua kelompok</option>'+options;
+ const scoreOptions=options||'<option value="">Belum ada kelompok</option>';
+ if(scoreTeam.dataset.signature!==scoreOptions){
+  scoreTeam.innerHTML=scoreOptions;scoreTeam.dataset.signature=scoreOptions;
+  if(data.teams.some(t=>t.id===scorePrevious))scoreTeam.value=scorePrevious;
+ }
+ if(resultsTeam.dataset.signature!==resultOptions){
+  resultsTeam.innerHTML=resultOptions;resultsTeam.dataset.signature=resultOptions;
+  if(resultsPrevious===''||data.teams.some(t=>t.id===resultsPrevious))resultsTeam.value=resultsPrevious;
+ }
+ if(!scoreTeam.value&&data.teams[0])scoreTeam.value=data.teams[0].id;
+ const key=scoreTeam.value+'|'+$('scoreMission').value;
+ if(key!==managerSelectionKey){managerSelectionKey=key;loadSelectedManualScore().catch(e=>toast(e.message||'Nilai kelompok gagal dimuat.'));}
+}
+async function loadSelectedManualScore(){
+ const teamId=$('scoreTeam').value,missionKey=$('scoreMission').value;
+ if(!teamId)return;
+ const {data:row,error}=await db.from('facilitator_assessments').select('score,completed').eq('team_id',teamId).eq('mission_key',missionKey).maybeSingle();
+ if(error)throw error;
+ $('scoreValue').value=Number(row?.score||0);
+ $('scoreCompleted').checked=row?!!row.completed:true;
+ $('currentScoreLabel').textContent='Nilai saat ini: '+Number(row?.score||0)+' poin · '+(row?.completed?'Pos selesai':'Belum ditandai selesai');
+}
+function answerLabel(answer,options,missionKey){
+ if(!answer)return 'Belum dijawab';
+ if(missionKey==='aris'){
+  try{const receipt=JSON.parse(answer);if(receipt&&Array.isArray(receipt.items))return receipt.items.map(x=>String(x.name||'Menu')+' × '+Number(x.quantity||0)).join(', ')+' · Total ฿'+Number(receipt.total_baht||0);}catch(_){}
+ }
+ return String(answer).split('|').map(value=>(options||[]).find(o=>o.value===value)?.label||value).join(', ');
+}
+function renderGameResults(sessions){
+ const list=Array.isArray(sessions)?sessions:[];
+ if(!list.length){$('gameResultsList').innerHTML='<div class="fac-history-empty">Belum ada riwayat jawaban untuk filter ini.</div>';return;}
+ $('gameResultsList').innerHTML=list.map(session=>{
+  const rounds=Array.isArray(session.rounds)?session.rounds:[];
+  const body=rounds.map(r=>{
+   const answered=!!r.answer_value;
+   const status=!answered?'Belum dijawab':r.is_correct?'Benar':'Belum tepat';
+   return '<div class="fac-round-result"><b>Ronde '+Number(r.round_no)+' · '+status+'</b><p>'+esc(r.prompt||'Tantangan')+'</p><p><strong>Jawaban kelompok:</strong> '+esc(answerLabel(r.answer_value,r.options,session.mission_key))+'</p><p class="fac-correct-answer"><strong>Kunci:</strong> '+esc(answerLabel(r.correct_answer,r.options,session.mission_key))+'</p></div>';
+  }).join('');
+  const created=session.created_at?new Date(session.created_at).toLocaleString('id-ID'):'';
+  return '<details class="fac-history-item"><summary><b>'+esc(session.team_name||'Kelompok')+' · '+esc(MISSION_LABELS[session.mission_key]||session.mission_key)+'</b><span class="fac-history-meta"><span>'+esc(created)+'</span><span class="tag '+(session.status==='active'?'yes':'')+'">'+(session.status==='active'?'AKTIF':'SELESAI')+'</span><span>'+rounds.filter(r=>r.answer_value).length+'/'+rounds.length+' dijawab</span></span></summary><div class="fac-history-body">'+body+'</div></details>';
+ }).join('');
+}
+async function loadGameResults(){
+ const mission=$('resultsMission').value||null,team=$('resultsTeam').value||null;
+ $('loadGameResults').disabled=true;$('loadGameResults').textContent='Memuat…';
+ try{const {data:rows,error}=await db.rpc('facilitator_game_results',{p_mission_key:mission,p_team_id:team});if(error)throw error;renderGameResults(rows);}
+ catch(e){$('gameResultsList').innerHTML='<div class="fac-history-empty">Hasil gagal dimuat: '+esc(e.message||'Kesalahan koneksi')+'</div>';}
+ finally{$('loadGameResults').disabled=false;$('loadGameResults').textContent='↻ Muat hasil';}
+}
+async function saveManualScore(mode){
+ const teamId=$('scoreTeam').value,missionKey=$('scoreMission').value,points=Number($('scoreValue').value);
+ if(!teamId){toast('Pilih kelompok terlebih dahulu.');return;}
+ if(!Number.isInteger(points)||points<0||points>100){toast('Nilai harus berupa bilangan bulat 0–100.');return;}
+ if(mode==='add'&&points<1){toast('Masukkan jumlah poin yang ingin ditambahkan.');return;}
+ const team=data.teams.find(t=>t.id===teamId),btn=$(mode==='add'?'addTeamScore':'saveTeamScore');
+ btn.disabled=true;
+ try{
+  const {data:result,error}=await db.rpc('facilitator_set_team_score',{p_team_id:teamId,p_mission_key:missionKey,p_points:points,p_mode:mode,p_completed:$('scoreCompleted').checked,p_notes:'Penilaian manual oleh fasilitator.'});
+  if(error)throw error;
+  $('scoreValue').value=Number(result.score||0);
+  $('currentScoreLabel').textContent='Nilai saat ini: '+Number(result.score||0)+' poin · '+(result.completed?'Pos selesai':'Belum ditandai selesai');
+  toast((mode==='add'?'Poin berhasil ditambahkan. ':'Nilai berhasil disimpan. ')+(team?.team_name||'Kelompok')+' · '+result.score+' poin.');
+  await loadAll();if(stationKey)await refreshStationLeaderboard();
+ }catch(e){toast(e.message||'Nilai gagal disimpan.');}
+ finally{btn.disabled=false;}
+}
+async function resetPointsForTeam(teamId){
+ const team=data.teams.find(t=>t.id===teamId);
+ if(!team){toast('Pilih kelompok yang valid.');return;}
+ if(!confirm('Reset SELURUH nilai '+team.team_name+' di semua pos menjadi 0? Riwayat jawaban, akun perangkat, pendaftaran, dan kehadiran tetap disimpan. Sesi game aktif kelompok ini akan ditutup agar bisa bermain ulang.'))return;
+ const btn=$('resetTeamPoints');btn.disabled=true;
+ try{
+  const {data:result,error}=await db.rpc('facilitator_reset_points',{p_team_id:teamId});if(error)throw error;
+  toast('Poin '+team.team_name+' berhasil direset. Riwayat jawaban tetap tersimpan.');
+  managerSelectionKey='';await loadAll();if(stationKey)await refreshStationLeaderboard();if(activeStationId)await refreshGameStatus();
+ }catch(e){toast(e.message||'Reset poin kelompok gagal.');}
+ finally{btn.disabled=false;}
+}
+async function resetAllTeamPoints(){
+ if(!confirm('Reset SELURUH nilai semua kelompok di semua pos menjadi 0? Semua sesi game yang sedang berlangsung akan ditutup. Riwayat jawaban, akun perangkat, pendaftaran, dan kehadiran TIDAK dihapus. Lanjutkan?'))return;
+ const btn=$('resetAllPoints');btn.disabled=true;
+ try{
+  const {data:result,error}=await db.rpc('facilitator_reset_points',{p_team_id:null});if(error)throw error;
+  toast('Semua poin berhasil direset untuk '+Number(result.team_count||0)+' kelompok. Riwayat jawaban tetap tersimpan.');
+  managerSelectionKey='';await loadAll();if(stationKey)await refreshStationLeaderboard();if(activeStationId)await refreshGameStatus();
+ }catch(e){toast(e.message||'Reset semua poin gagal.');}
+ finally{btn.disabled=false;}
+}
+
 async function loadAll(){
  if(refreshing)return;refreshing=true;setStatus('Sinkronisasi…');
  try{
@@ -548,6 +697,7 @@ function drawAll(){
   return '<article class="team-item"><b>TIM '+String(t.team_number).padStart(2,'0')+' · '+esc(t.team_name)+'</b><span>10 orang · '+(a?.claimed?'akun terhubung':'belum login')+'</span><div class="team-actions"><span class="tag '+(a?.claimed?'yes':'')+'">'+(a?.claimed?'AKTIF':'MENUNGGU')+'</span>'+(a?.claimed?'<button class="btn ghost reset-account" data-team="'+t.id+'">Reset perangkat</button>':'')+'</div></article>';
  }).join('');
  drawAttendance();
+ populateManagerSelectors();
 }
 function drawAttendance(){
  const a=data.attendance;
@@ -695,16 +845,16 @@ async function refreshGameStatus(){
   const answerRow=(s.answers||[]).find(a=>Number(a.round_no)===Number(s.current_round));
   let receipt=null;try{receipt=answerRow?.answer?JSON.parse(answerRow.answer):null;}catch(_){}
   $('hostAnswer').textContent=currentAnswered&&receipt
-   ?'PEMBAYARAN BERHASIL · '+Number(receipt.meal_portions||0)+' porsi utama · Total ฿'+Number(receipt.total_baht||0)+' · Konversi Rp'+Number(receipt.idr_spent||0).toLocaleString('id-ID')+' · '+Number(answerRow.points||0)+' poin'
+   ?'PEMBAYARAN BERHASIL · Total ฿'+Number(receipt.total_baht||0)+' · Konversi Rp'+Number(receipt.idr_spent||0).toLocaleString('id-ID')
    :'Menunggu kelompok menyusun keranjang di HP dan menekan Bayar. Nilai konversi Rupiah akan tercatat setelah transaksi berhasil.';
   $('hostOptions').innerHTML='';
   $('hostMedia').innerHTML=currentAnswered&&receipt
    ?'<div class="aris-host-panel"><span class="aris-host-kicker">KASIR · STRUK TRANSAKSI</span><h3>Pembayaran diterima</h3><div class="aris-host-stat"><span>Total transaksi</span><strong>฿'+Number(receipt.total_baht||0).toLocaleString('id-ID')+'</strong></div><div class="aris-host-stat"><span>Nilai Rupiah terkonversi</span><strong>Rp'+Number(receipt.idr_spent||0).toLocaleString('id-ID')+'</strong></div><div class="aris-host-stat"><span>Porsi utama</span><strong>'+Number(receipt.meal_portions||0)+' / 10 orang</strong></div><p>Kelompok '+esc(s.team_name||'')+' berhasil menyelesaikan simulasi belanja.</p></div>'
-   :'<div class="aris-host-panel"><span class="aris-host-kicker">KASIR · SIMULASI BELANJA</span><h3>Warung Indonesia di Thailand</h3><div class="aris-host-stat"><span>Modal kelompok</span><strong>Rp100.000</strong></div><div class="aris-host-stat"><span>Harga pada katalog</span><strong>Baht Thailand · ฿</strong></div><div class="aris-host-stat"><span>Target pesanan</span><strong>10 porsi utama</strong></div><p>Peserta memilih menu dan menyusun keranjang dari HP. Nilai konversi Rupiah hanya ditampilkan setelah transaksi berhasil.</p></div>';
+   :'<div class="aris-host-panel"><span class="aris-host-kicker">KASIR · SIMULASI BELANJA</span><h3>Warung Indonesia di Thailand</h3><div class="aris-host-stat"><span>Modal kelompok</span><strong>Rp100.000</strong></div><div class="aris-host-stat"><span>Harga pada katalog</span><strong>Baht Thailand · ฿</strong></div><div class="aris-host-stat"><span>Item menu</span><strong>33 pilihan</strong></div><p>Peserta memilih menu dan menyusun keranjang dari HP. Tidak ada syarat jumlah porsi minimum. Nilai konversi Rupiah ditampilkan setelah transaksi berhasil.</p></div>';
   const arisHostPanel=$('hostMedia').querySelector('.aris-host-panel');
   if(arisHostPanel)arisHostPanel.insertAdjacentHTML('beforeend',buildArisHostMenu(!currentAnswered));
   if(currentAnswered)closeArisPaymentModal();
-  $('roundLine').textContent=currentAnswered?'TRANSAKSI BERHASIL · 10 ORANG TERLAYANI':'SIMULASI BELANJA · MENUNGGU PEMBAYARAN';
+  $('roundLine').textContent=currentAnswered?'TRANSAKSI BERHASIL':'SIMULASI BELANJA · MENUNGGU PEMBAYARAN';
  }else{
   $('hostQuestion').textContent=q?.prompt||'Semua ronde telah diproses.';
   $('hostAnswer').textContent=currentAnswered&&q?'Jawaban diterima. Kunci: '+q.correct_answer+' · '+q.explanation:'Kelompok sedang berdiskusi dan mengirim jawaban melalui HP perwakilan.';
@@ -717,7 +867,7 @@ async function refreshGameStatus(){
    $('hostMedia').innerHTML=media.map((m,i)=>'<figure class="host-media-item"><img src="'+esc(m.url)+'" style="left:-'+(i*100)+'%" alt="'+esc(m.alt||m.label||('Materi '+(i+1)))+'"><figcaption>'+esc(m.label||('Materi '+(i+1)))+'</figcaption></figure>').join('');
   }
  }
- $('answerList').innerHTML=(s.answers||[]).map(a=>'<span class="answer-chip '+(a.correct?'good':'')+'">R'+a.round_no+' · '+(a.correct?'Benar':'Belum tepat')+' · '+a.points+' poin</span>').join('');
+ $('answerList').innerHTML=(s.answers||[]).map(a=>'<span class="answer-chip '+(a.correct?'good':'')+'">R'+a.round_no+' · '+(a.correct?'Benar':'Belum tepat')+' · '+esc(String(a.answer||'Jawaban kosong').slice(0,90))+'</span>').join('');
  const active=s.status==='active';
  $('nextRound').disabled=!active||!currentAnswered;$('closeGame').disabled=!active;$('nextGroup').classList.add('hidden');
  $('nextRound').textContent=Number(s.current_round)<total?'Buka ronde berikutnya':'Selesaikan & kembali ke QR';
@@ -784,7 +934,7 @@ async function restoreStation(){
  }catch(e){console.warn('Sesi pos fasilitator:',e.message);}
 }
 async function enter(session){
- user=session.user;await authorize();showDashboard();await loadAll();await restoreStation();
+ user=session.user;await authorize();showDashboard();await loadAll();await restoreStation();await loadGameResults();
  if(pollTimer)clearInterval(pollTimer);
  pollTimer=setInterval(async()=>{await refreshGameStatus();if(stationKey)await refreshStationLeaderboard();await loadAll();},2000);
 }
@@ -853,6 +1003,15 @@ $('startGame').addEventListener('click',()=>{requestStageFullscreen();startGame(
  $('nextRound').addEventListener('click',advanceGame);
  $('closeGame').addEventListener('click',closeGameEarly);
  $('refreshGame').addEventListener('click',refreshGameStatus);
+ $('scoreTeam').addEventListener('change',()=>{managerSelectionKey='';populateManagerSelectors();});
+ $('scoreMission').addEventListener('change',()=>{managerSelectionKey='';populateManagerSelectors();});
+ $('saveTeamScore').addEventListener('click',()=>saveManualScore('set'));
+ $('addTeamScore').addEventListener('click',()=>saveManualScore('add'));
+ $('resetTeamPoints').addEventListener('click',()=>resetPointsForTeam($('scoreTeam').value));
+ $('resetAllPoints').addEventListener('click',resetAllTeamPoints);
+ $('loadGameResults').addEventListener('click',loadGameResults);
+ $('resultsMission').addEventListener('change',loadGameResults);
+ $('resultsTeam').addEventListener('change',loadGameResults);
  $('nextGroup').addEventListener('click',returnToStationQr);
  $('teamGrid').addEventListener('click',e=>{const b=e.target.closest('.reset-account');if(b)resetAccount(b.dataset.team);});
  const {data:{session}}=await db.auth.getSession();if(session){try{await enter(session);}catch(e){await db.auth.signOut();showLogin();notice(e.message||'Sesi tidak dapat digunakan.',true);}}
