@@ -280,6 +280,24 @@ body.aris-menu-open{overflow:hidden}
 .cbpr-detail-foot{display:grid;grid-template-columns:.7fr 1.3fr;gap:9px;margin-top:10px}.cbpr-watermark-panel,.cbpr-security-panel{min-height:52px;padding:8px 10px;border:1px solid #ead9cb;border-radius:9px;background:#fffaf4}.cbpr-watermark-panel small,.cbpr-security-panel small{display:block;margin-bottom:5px;font-size:7px;font-weight:900;letter-spacing:.08em;color:#8d6256}.cbpr-watermark-panel b{font-size:10px;color:#9a443e}.cbpr-watermark-panel.revealed,.cbpr-security-panel.revealed{border-color:#88bd9d;background:#eff9f2}.cbpr-security-panel>div{display:flex;gap:4px;flex-wrap:wrap}.cbpr-security-chip{padding:3px 5px;border-radius:5px;background:#dff0e4;color:#256b47;font-size:6px;font-weight:900}.cbpr-security-empty{font-size:8px;color:#9b8a7f}.cbpr-puzzle-foot{display:flex;justify-content:space-between;gap:8px;margin-top:10px;color:#8e756b;font-size:7px;font-weight:900;letter-spacing:.08em}.cbpr-puzzle-foot b{color:#a34740}
 @media(max-width:850px){.cbpr-banknote-pair{grid-template-columns:1fr}.cbpr-banknote{min-height:180px}.cbpr-steps span{font-size:7px}.cbpr-note-front-main{min-height:110px}}@media(max-width:520px){.cbpr-puzzle{padding:9px}.cbpr-detail-foot{grid-template-columns:1fr}.cbpr-note-top b{font-size:12px}}
 .host-media-grid.cbpr-host-grid{display:block;grid-template-columns:none;min-width:0;width:100%}
+
+.cbpr-host-puzzle{width:100%;padding:clamp(12px,2vw,22px);border:1px solid #ffffff25;border-radius:18px;background:linear-gradient(145deg,#173d63,#102c49);color:#f7fbff}
+.cbpr-host-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}
+.cbpr-host-kicker{font-size:9px;font-weight:950;letter-spacing:.16em;color:#f5d276}
+.cbpr-host-head h3{font-size:clamp(20px,2.2vw,30px);margin:3px 0;color:#fff}
+.cbpr-host-head p{font-size:11px;color:#c7d8e5;margin:0}
+.cbpr-host-count{min-width:78px;padding:8px 11px;border:1px solid #ffffff30;border-radius:12px;background:#ffffff12;text-align:center;font-size:22px;color:#fff}
+.cbpr-host-count small{display:block;font-size:8px;font-weight:800;color:#bfd0dc}
+.cbpr-host-images{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cbpr-host-images figure{margin:0;padding:10px;border:1px solid #ffffff25;border-radius:12px;background:#fff}
+.cbpr-host-images figcaption{min-height:26px;margin-bottom:7px;font-size:8px;line-height:1.4;font-weight:950;letter-spacing:.07em;color:#31536e}
+.cbpr-host-images img{display:block;width:100%;height:auto;border-radius:6px}
+.cbpr-host-status{display:grid;gap:4px;margin-top:12px;padding:12px 14px;border:1px solid #ffffff25;border-radius:11px;background:#ffffff0e}
+.cbpr-host-status b{font-size:11px;letter-spacing:.05em}.cbpr-host-status span{font-size:10px;color:#c7d8e5;line-height:1.5}
+.cbpr-host-status.done{border-color:#64c89c70;background:#17644250}.cbpr-host-status.done b{color:#b8f3d0}
+.cbpr-host-foot{margin-top:10px;font-size:8px;font-weight:900;letter-spacing:.07em;color:#9fb6c7}
+@media(max-width:620px){.cbpr-host-images{grid-template-columns:1fr}.cbpr-host-images figcaption{min-height:0}}
+
 </style>
 </head>
 <body>
@@ -471,13 +489,8 @@ const MISSIONS={
   {prompt:'Jika menerima pesan yang mengatasnamakan BI atau penyelenggara pembayaran lalu meminta OTP, PIN, atau password, apa tindakan paling aman?',options:[{label:'Mengirim kode agar akun segera pulih',value:'A'},{label:'Mengeklik tautan dan mengisi data agar tidak diblokir',value:'B'},{label:'Jangan bagikan kode/data, jangan klik tautan, dan verifikasi melalui kanal resmi yang dicari sendiri',value:'C'}],answer:'C',points:25,explanation:'Jawaban benar: C. Jangan pernah membagikan OTP, PIN, atau password. Hentikan interaksi dan verifikasi melalui kanal resmi BI atau penyelenggara pembayaran yang dicari secara mandiri.'},
   {prompt:'Jika mengalami kendala transaksi dan pengaduan kepada penyelenggara belum menyelesaikan masalah, apa langkah berikutnya?',options:[{label:'Membalas chat yang mencurigakan dan mengirimkan data agar dibantu',value:'A'},{label:'Mengajukan pengaduan melalui kanal resmi Bank Indonesia; BI memfasilitasi penyelesaian dan bila belum selesai dapat dilanjutkan melalui LAPS-SK',value:'B'},{label:'Menyebarkan nomor rekening dan bukti transaksi ke media sosial',value:'C'}],answer:'B',points:25,explanation:'Jawaban benar: B. Jalur pengaduan dimulai dari penyelenggara jasa pembayaran. Jika belum puas atau masalah belum selesai, konsumen dapat mengajukan pengaduan melalui kanal resmi Bank Indonesia. Jika belum terselesaikan, tersedia jalur LAPS-SK.'}
  ]},
- ekonomi:{title:'CBPR · Cinta, Bangga, Paham Rupiah · Rakit Rupiah',questions:[
-  {prompt:'TAHAP 1 · Tokoh siapa yang menjadi gambar utama pada sisi depan uang Rp100.000 Tahun Emisi 2016?',options:[{label:'Dr. (H.C.) Ir. Soekarno dan Dr. (H.C.) Drs. Mohammad Hatta',value:'soekarno_hatta'},{label:'Ir. H. Djuanda Kartawidjaja',value:'djuanda'},{label:'Frans Kaisiepo',value:'frans_kaisiepo'},{label:'Dr. K.H. Idham Chalid',value:'idham_chalid'}],answer:'soekarno_hatta',points:20,explanation:'Benar! Bagian depan uang Rp100.000 TE 2016 menampilkan Soekarno dan Mohammad Hatta, dua tokoh proklamator Indonesia.'},
-  {prompt:'TAHAP 2 · Detail budaya apa yang terdapat pada sisi belakang uang Rp100.000?',options:[{label:'Tari Topeng Betawi',value:'topeng_betawi'},{label:'Tari Legong',value:'legong'},{label:'Tari Pakarena',value:'pakarena'},{label:'Tari Gambyong',value:'gambyong'}],answer:'topeng_betawi',points:15,explanation:'Tepat! Tari Topeng Betawi ditampilkan pada sisi belakang uang Rp100.000 TE 2016. Detail ini mengangkat kekayaan seni budaya Indonesia.'},
-  {prompt:'TAHAP 3 · Pemandangan alam Indonesia mana yang menjadi bagian dari desain belakang uang Rp100.000?',options:[{label:'Raja Ampat, Papua Barat Daya',value:'raja_ampat'},{label:'Pulau Komodo, Nusa Tenggara Timur',value:'pulau_komodo'},{label:'Taman Nasional Wakatobi, Sulawesi Tenggara',value:'wakatobi'},{label:'Banda Neira, Maluku',value:'banda_neira'}],answer:'raja_ampat',points:15,explanation:'Benar! Pemandangan alam Raja Ampat menjadi salah satu detail desain belakang uang Rp100.000 TE 2016.'},
-  {prompt:'TAHAP 4 · Flora nasional apa yang melengkapi sisi belakang uang Rp100.000?',options:[{label:'Anggrek Bulan',value:'anggrek_bulan'},{label:'Anggrek Larat',value:'anggrek_larat'},{label:'Cempaka Hutan Kasar',value:'cempaka'},{label:'Bunga Sedap Malam',value:'sedap_malam'}],answer:'anggrek_bulan',points:15,explanation:'Betul! Bunga Anggrek Bulan melengkapi desain belakang uang Rp100.000 TE 2016.'},
-  {prompt:'TAHAP 5 · Saat uang diterawang ke arah cahaya, gambar pahlawan siapa yang menjadi tanda air (watermark) pada uang Rp100.000?',options:[{label:'W.R. Soepratman',value:'wr_soepratman'},{label:'Soekarno',value:'soekarno'},{label:'Mohammad Hatta',value:'mohammad_hatta'},{label:'Ki Hajar Dewantara',value:'ki_hajar'}],answer:'wr_soepratman',points:15,explanation:'Tepat! Tanda air pada uang Rp100.000 TE 2016 berupa gambar W.R. Soepratman. Ini salah satu unsur pengaman yang diperiksa dengan diterawang.'},
-  {prompt:'TAHAP 6 · Pilih semua unsur pengaman yang benar-benar digunakan pada uang Rp100.000 TE 2016 untuk melengkapi detail terakhirnya.',answer_mode:'multi',options:[{label:'Benang pengaman yang tertanam seperti dianyam',value:'security_thread'},{label:'Colour shifting pada gambar perisai berlogo BI',value:'colour_shift'},{label:'Gambar tersembunyi berupa tulisan BI',value:'latent_bi'},{label:'Blind code berupa pasangan garis bertekstur kasar',value:'blind_code'},{label:'Rectoverso berupa gambar saling isi logo BI',value:'rectoverso'},{label:'Kode QR pembayaran yang bisa dipindai ponsel',value:'payment_qr'},{label:'Chip elektronik yang harus disentuh',value:'nfc_chip'}],answer:'security_thread|colour_shift|latent_bi|blind_code|rectoverso',points:20,explanation:'Lengkap! Uang Rp100.000 memiliki benang pengaman, fitur colour shifting, gambar tersembunyi BI, blind code yang terasa kasar, dan rectoverso BI. Ingat 3D: Dilihat, Diraba, Diterawang.'}
+ ekonomi:{title:'CBPR · Cinta, Bangga, Paham Rupiah · Puzzle Susun Uang',questions:[
+  {prompt:'PUZZLE SUSUN RUPIAH · Susun 8 keping sisi depan dan 8 keping sisi belakang uang Rp100.000 TE 2016 ke posisi yang tepat. Pilih satu keping, lalu ketuk slot tujuan. Keping juga bisa diseret ke slot. Selesaikan kedua sisi sampai gambar uang utuh.',options:[{label:'Puzzle tersusun lengkap',value:'puzzle_selesai'}],answer:'puzzle_selesai',points:100,explanation:'Kedua sisi uang Rp100.000 berhasil disusun. Ingat unsur desainnya: Soekarno–Mohammad Hatta pada bagian depan serta Tari Topeng Betawi, Raja Ampat, dan Anggrek Bulan pada bagian belakang.'}
  ]},
  bi:{title:'KE-BANK SENTRALAN · BI Control Room',questions:[
   {prompt:'Tekanan inflasi meningkat secara luas. Area tugas BI yang paling terkait adalah…',options:[{label:'Menjaga stabilitas nilai Rupiah melalui kebijakan moneter',value:'A'},{label:'Menetapkan harga eceran setiap toko',value:'B'},{label:'Mengatur menu konsumsi keluarga',value:'C'}],answer:'A',points:25,explanation:'BI menjaga stabilitas nilai Rupiah; bukan menetapkan harga satu per satu di toko.'},
@@ -820,22 +833,16 @@ function movePekaSlide(step){
  syncPekaSlide();
 }
 function buildCbprPuzzle(s){
- const correct=new Set((s.answers||[]).filter(a=>a.correct).map(a=>Number(a.round_no)));
- const isDone=n=>correct.has(n);
- const security=isDone(6)?['BENANG PENGAMAN','COLOUR SHIFTING','GAMBAR TERSEMBUNYI BI','BLIND CODE','RECTOVERSO BI'].map(x=>'<span class="cbpr-security-chip">✓ '+x+'</span>').join(''):'<span class="cbpr-security-empty">Detail pengaman akan terbuka pada tahap terakhir</span>';
- const count=correct.size,active=Number(s.current_round||1);
- const stepNames=[['1','Tokoh'],['2','Budaya'],['3','Alam'],['4','Flora'],['5','Tanda air'],['6','Pengaman']];
- return '<section class="cbpr-puzzle"><header class="cbpr-puzzle-head"><div><span class="cbpr-kicker">CINTA · BANGGA · PAHAM RUPIAH</span><h3>Rakit Rupiah</h3><p>Lengkapi desain uang tahap demi tahap bersama kelompok.</p></div><div class="cbpr-progress"><b>'+count+'/6</b><small>detail terpasang</small></div></header>'+
- '<div class="cbpr-steps">'+stepNames.map((x,i)=>'<span class="'+(isDone(i+1)?'done':active===i+1?'current':'')+'"><b>'+(isDone(i+1)?'✓':x[0])+'</b>'+x[1]+'</span>').join('')+'</div>'+
- '<div class="cbpr-banknote-pair">'+
-  '<article class="cbpr-banknote cbpr-front"><div class="cbpr-note-top"><span>BANK INDONESIA · SIMULASI EDUKASI</span><b>100000</b></div><div class="cbpr-note-front-main"><div class="cbpr-denomination"><strong>100000</strong><small>SERATUS RIBU RUPIAH</small><span>TAHUN EMISI 2016</span></div><div class="cbpr-portrait '+(isDone(1)?'revealed':'')+'">'+(isDone(1)?'<span class="cbpr-portrait-mark">TOKOH PROKLAMATOR</span><b>SOEKARNO</b><i>&</i><b>MOHAMMAD HATTA</b>':'<span class="cbpr-missing-icon">＋</span><b>01 · TOKOH NASIONAL</b><small>Pilih pahlawan yang tepat</small>')+'</div><div class="cbpr-note-seal">NKRI<br/><b>SIMULASI</b></div></div><div class="cbpr-note-bottom"><span>NEGARA KESATUAN REPUBLIK INDONESIA</span><strong>BUKAN ALAT PEMBAYARAN</strong></div><span class="cbpr-note-watermark">'+(isDone(5)?'W.R. SOEPRATMAN':'TANDA AIR · ?')+'</span></article>'+
-  '<article class="cbpr-banknote cbpr-back"><div class="cbpr-note-top"><span>BANK INDONESIA · SIMULASI EDUKASI</span><b>100000</b></div><div class="cbpr-back-grid">'+
-   '<div class="cbpr-back-slot '+(isDone(2)?'revealed':'')+'"><small>02 · TARI NUSANTARA</small><b>'+(isDone(2)?'TARI TOPENG BETAWI':'＋ BELUM TERPASANG')+'</b></div>'+
-   '<div class="cbpr-back-slot cbpr-landscape '+(isDone(3)?'revealed':'')+'"><small>03 · PESONA ALAM</small><b>'+(isDone(3)?'RAJA AMPAT':'＋ BELUM TERPASANG')+'</b></div>'+
-   '<div class="cbpr-back-slot cbpr-flower '+(isDone(4)?'revealed':'')+'"><small>04 · FLORA INDONESIA</small><b>'+(isDone(4)?'ANGGREK BULAN':'＋ BELUM TERPASANG')+'</b></div>'+
-  '</div><div class="cbpr-note-bottom"><span>RUPIAH · KEBANGGAAN INDONESIA</span><strong>SIMULASI EDUKASI</strong></div></article>'+
- '</div><div class="cbpr-detail-foot"><div class="cbpr-watermark-panel '+(isDone(5)?'revealed':'')+'"><small>05 · WATERMARK / DITERAWANG</small><b>'+(isDone(5)?'W.R. SOEPRATMAN':'Belum terpasang')+'</b></div><div class="cbpr-security-panel '+(isDone(6)?'revealed':'')+'"><small>06 · UNSUR PENGAMAN</small><div>'+security+'</div></div></div>'+
- '<footer class="cbpr-puzzle-foot"><span>LEVEL 01 · PECAHAN RP100.000</span><b>SIMULASI EDUKASI · BUKAN UANG ASLI</b></footer></section>';
+ const answerRow=(s.answers||[]).find(a=>Number(a.round_no)===Number(s.current_round));
+ const done=!!(answerRow&&answerRow.correct);
+ return '<section class="cbpr-host-puzzle">'+
+  '<header class="cbpr-host-head"><div><span class="cbpr-host-kicker">CINTA · BANGGA · PAHAM RUPIAH</span><h3>Rakit Rupiah</h3><p>Target susunan yang harus dirakit kelompok dari HP perwakilan.</p></div><strong class="cbpr-host-count">'+(done?'16/16':'0/16')+'<small>keping tersusun</small></strong></header>'+
+  '<div class="cbpr-host-images">'+
+   '<figure><figcaption>SISI DEPAN · SOEKARNO & MOHAMMAD HATTA</figcaption><img src="https://upload.wikimedia.org/wikipedia/commons/1/10/2016_100000_a.jpg" alt="Uang Rp100.000 TE 2016 sisi depan"></figure>'+
+   '<figure><figcaption>SISI BELAKANG · TARI TOPENG BETAWI, RAJA AMPAT & ANGGREK BULAN</figcaption><img src="https://upload.wikimedia.org/wikipedia/commons/7/75/2016_100000_b.jpg" alt="Uang Rp100.000 TE 2016 sisi belakang"></figure>'+
+  '</div>'+
+  '<div class="cbpr-host-status '+(done?'done':'waiting')+'"><b>'+(done?'✓ PUZZLE BERHASIL DISUSUN':'MENUNGGU KELOMPOK MENYUSUN PUZZLE')+'</b><span>'+(done?'Kedua sisi telah tersusun dan jawaban kelompok tercatat.':'Peserta menyusun 16 keping pada perangkat kelompok: 8 keping sisi depan dan 8 keping sisi belakang.')+'</span></div>'+
+  '<footer class="cbpr-host-foot">16 KEPING · 2 SISI · SIMULASI EDUKASI CBPR · PENILAIAN POIN TETAP DIINPUT FASILITATOR</footer></section>';
 }
 
 let refreshStatusInFlight=false;
@@ -900,9 +907,10 @@ async function refreshGameStatus(){
   $('hostAnswer').textContent=currentAnswered&&answerRow
    ?(answerRow.correct?'✓ Detail berhasil dipasang. ':'✕ Detail belum tepat. ')+(q?.explanation||'')
    :'Pilih detail yang benar dari HP kelompok. Setiap jawaban benar akan melengkapi satu bagian desain uang.';
-  $('hostOptions').innerHTML=(q?.options||[]).map((o,i)=>'<div class="game-option"><strong>'+String.fromCharCode(65+i)+'.</strong>'+esc(o.label)+'</div>').join('');
+  $('hostOptions').innerHTML='';
   $('hostMedia').classList.remove('peka-media-grid');
   $('hostMedia').innerHTML=buildCbprPuzzle(s);
+  $('roundLine').textContent=currentAnswered?'PUZZLE SELESAI · 16 KEPING':'PUZZLE SUSUN · 16 KEPING';
  }else{
   $('hostQuestion').textContent=q?.prompt||'Semua ronde telah diproses.';
   $('hostAnswer').textContent=currentAnswered&&q?'Jawaban diterima. Kunci: '+q.correct_answer+' · '+q.explanation:'Kelompok sedang berdiskusi dan mengirim jawaban melalui HP perwakilan.';
