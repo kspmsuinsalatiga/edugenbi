@@ -685,12 +685,16 @@ async function loadQuestion(){
  $('gameView').classList.remove('aris-mode');
  $('standardGameCard').classList.remove('hidden');
  $('arisCartView').classList.add('hidden');
- if(data.mission_key==='ekonomi'){
+ gameContext.isCbprJigsaw=data.mission_key==='ekonomi'&&Number(data.round_total)===1&&(data.options||[]).some(o=>o.value==='puzzle_selesai');
+ if(gameContext.isCbprJigsaw){
   $('gameMeta').textContent='Rakit puzzle uang Rp100.000 TE 2016. Susun sisi depan dan belakang dari 16 keping gambar di bawah ini.';
   $('roundLabel').textContent='PUZZLE VISUAL · 16 KEPING · PENILAIAN FASILITATOR';
   $('questionText').textContent='Susun kepingan gambar hingga sisi depan dan belakang uang Rupiah kembali utuh.';
   cbprRenderPuzzle(data);
   return;
+ }
+ if(data.mission_key==='ekonomi'){
+  $('gameMeta').textContent='Sesi Pos 3 ini masih memakai format sebelumnya. Selesaikan ronde yang sedang berjalan bersama fasilitator; puzzle susun baru akan digunakan saat sesi Pos 3 dimulai kembali.';
  }
  $('gameMeta').textContent='Tantangan dan materi ditampilkan di layar fasilitator. Diskusikan bersama, lalu kirim jawaban kelompok dari HP ini. Nilai akan diinput fasilitator.';
  $('roundLabel').textContent='RONDE '+data.round_no+' / '+data.round_total+' · PENILAIAN FASILITATOR';
@@ -882,7 +886,7 @@ async function submitAnswer(answer,button){
  try{
   const {data,error}=await db.rpc('participant_submit_game_answer',{p_session_id:gameContext.sessionId,p_access_token:gameContext.token,p_answer:answer});
   if(error)throw error;
-  if(gameContext.missionKey==='ekonomi'){
+  if(gameContext.isCbprJigsaw){
    if(data.correct&&cbprPuzzleState){cbprPuzzleState.locked=true;cbprSavePuzzle();}
    $('answerResult').innerHTML='<div class="result '+(data.correct?'':'bad')+'">'+(data.correct?'🎉 Puzzle berhasil disusun!':'Hasil puzzle sudah tercatat.')+'<br>Nilai akhir tetap ditentukan dan diinput oleh fasilitator.</div>';
    $('options').querySelectorAll('button').forEach(x=>x.disabled=true);
