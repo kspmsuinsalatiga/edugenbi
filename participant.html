@@ -541,8 +541,9 @@ function cbprInitialSide(saved,side){
  const valid=raw&&Array.isArray(raw.placements)&&raw.placements.length===CBPR_PIECES_PER_SIDE&&Array.isArray(raw.order)&&raw.order.length===CBPR_PIECES_PER_SIDE;
  if(valid){
   const placements=raw.placements.map(x=>x===null?null:Number(x)),order=raw.order.map(Number);
-  const all=[...placements.filter(x=>x!==null),...order];
-  if(all.length===CBPR_PIECES_PER_SIDE&&new Set(all).size===CBPR_PIECES_PER_SIDE&&all.every(x=>Number.isInteger(x)&&x>=0&&x<CBPR_PIECES_PER_SIDE))return {placements,order};
+  const placed=placements.filter(x=>x!==null);
+  const validIndex=x=>Number.isInteger(x)&&x>=0&&x<CBPR_PIECES_PER_SIDE;
+  if(new Set(placed).size===placed.length&&placed.every(validIndex)&&new Set(order).size===CBPR_PIECES_PER_SIDE&&order.every(validIndex))return {placements,order};
  }
  return {placements:Array(CBPR_PIECES_PER_SIDE).fill(null),order:cbprShuffle(Array.from({length:CBPR_PIECES_PER_SIDE},(_,i)=>i))};
 }
