@@ -205,6 +205,47 @@ body{background:#f2f6f8;color:#1d3550}
 .aris-paid-channel{display:grid;gap:4px;background:#eef7f3;border:1px solid #d8ebe2;border-radius:11px;padding:11px;margin:12px 0}.aris-paid-channel span{font-size:7px;font-weight:950;letter-spacing:.12em;color:#658276}.aris-paid-channel b{font-size:10px;color:#1c6d4d}.aris-paid-channel small{font-size:8px;color:#668377}
 @media(max-width:440px){.aris-pay-dialog{padding:17px;border-radius:18px}.aris-pay-body h2{font-size:21px}.aris-pay-final-actions{grid-template-columns:1fr}.aris-pay-conversion{align-items:flex-start;flex-direction:column}.aris-pay-conversion>small{text-align:left;max-width:none}}
 
+
+.cbpr-game{display:grid;gap:14px}
+.cbpr-game-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 15px;border:1px solid #dce6ef;border-radius:14px;background:linear-gradient(110deg,#123b66,#1f638f);color:#fff}
+.cbpr-game-kicker{display:block;font-size:8px;font-weight:950;letter-spacing:.15em;color:#f4ce67;margin-bottom:4px}
+.cbpr-game-intro b{display:block;font-size:17px;line-height:1.2}
+.cbpr-game-intro p{font-size:9px;line-height:1.6;color:#dceaf3;margin:5px 0 0;max-width:600px}
+.cbpr-game-intro>strong{flex:0 0 65px;padding:8px 7px;border:1px solid #ffffff3b;border-radius:11px;background:#ffffff14;text-align:center;font-size:21px}
+.cbpr-game-intro>strong small{display:block;font-size:7px;font-weight:850;color:#dceaf3}
+.cbpr-reference{border:1px solid #dce6ed;border-radius:11px;background:#f7fafc;overflow:hidden}
+.cbpr-reference summary{padding:10px 12px;font-size:9px;font-weight:950;color:#285574;cursor:pointer}
+.cbpr-reference>div{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 10px 10px}
+.cbpr-reference figure{margin:0;min-width:0}.cbpr-reference figcaption{font-size:8px;font-weight:900;color:#547187;margin-bottom:5px}.cbpr-reference img{display:block;width:100%;height:auto;border-radius:5px;border:1px solid #d9e2e8}
+.cbpr-sides{display:grid;gap:14px}
+.cbpr-side{min-width:0;border:1px solid #dce6ed;border-radius:15px;background:#fff;padding:12px;box-shadow:0 7px 20px #173d5808}
+.cbpr-side-head{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:9px}
+.cbpr-side-head small{display:block;font-size:7px;font-weight:950;letter-spacing:.13em;color:#9a6c24}
+.cbpr-side-head h3{font-size:14px;color:#214b6d;margin:2px 0 0}
+.cbpr-side-head>b{padding:6px 9px;border-radius:20px;background:#eaf3f8;color:#25638c;font-size:9px;white-space:nowrap}
+.cbpr-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;width:100%;aspect-ratio:1280/546;padding:4px;border-radius:9px;border:1px solid #c9d9e4;background:#eaf0f4;overflow:hidden}
+.cbpr-slot{min-width:0;min-height:0;padding:0;position:relative;display:grid;place-items:stretch;overflow:hidden;border:1px dashed #93aabc;border-radius:3px;background:linear-gradient(145deg,#f9fbfc,#eaf1f5);touch-action:manipulation}
+.cbpr-slot-mark{display:grid;place-items:center;width:100%;height:100%;color:#9fb1be;font-size:clamp(15px,3vw,23px);font-weight:500}
+.cbpr-slot.filled{border:1px solid #8faabd;background:#e8eef3}
+.cbpr-tile,.cbpr-piece{display:block;width:100%;height:100%;background-repeat:no-repeat;touch-action:manipulation}
+.cbpr-tile{min-width:0;min-height:0;border-radius:2px;box-shadow:inset 0 0 0 1px #123b6629;cursor:grab}
+.cbpr-tile.selected,.cbpr-piece.selected{outline:3px solid #e4ac38;outline-offset:-3px;filter:brightness(1.08)}
+.cbpr-tray-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:10px 0 6px}
+.cbpr-tray-head b{font-size:9px;color:#315c79}.cbpr-tray-head span{font-size:8px;color:#8293a0}
+.cbpr-tray{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;min-height:0}
+.cbpr-piece-wrap{display:block;aspect-ratio:1280/546;min-width:0;min-height:0;padding:0;border:1px solid #c9d8e2;border-radius:5px;overflow:hidden;background:#edf3f7;cursor:grab}
+.cbpr-piece-wrap:active{cursor:grabbing}
+.cbpr-piece{background-repeat:no-repeat}
+.cbpr-piece-wrap .cbpr-piece.selected{outline:3px solid #e4ac38;outline-offset:-3px}
+.cbpr-tray-empty{grid-column:1/-1;padding:14px;border:1px dashed #c8d7e0;border-radius:8px;text-align:center;color:#8095a3;font-size:9px}
+.cbpr-game-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.cbpr-reset,.cbpr-check{border-radius:10px;padding:11px 14px;font-size:9px;font-weight:950}
+.cbpr-reset{border:1px solid #d7e3eb;background:#f1f6f9;color:#41647d}
+.cbpr-check{border:0;background:#178358;color:#fff;box-shadow:0 5px 14px #17835822}
+.cbpr-check:disabled,.cbpr-reset:disabled{opacity:.45;cursor:not-allowed}
+.cbpr-credit{font-size:7px;line-height:1.6;color:#8797a3;margin:0}.cbpr-credit a{color:#356b91;text-decoration:underline}
+@media(max-width:640px){.cbpr-game-intro{padding:11px}.cbpr-game-intro b{font-size:14px}.cbpr-side{padding:9px}.cbpr-side-head h3{font-size:12px}.cbpr-reference>div{grid-template-columns:1fr}.cbpr-game-actions{display:grid;grid-template-columns:.7fr 1.3fr}.cbpr-reset,.cbpr-check{padding:10px 8px;font-size:8px}}
+
 </style>
 </head>
 <body>
@@ -350,6 +391,11 @@ const ARIS_QR_MERCHANTS={
 };
 
 let arisCart={},arisCategory='all',arisReceipt=null,arisSearchTerm='',arisPaymentMerchantKey=null;
+const CBPR_FRONT_IMAGE='https://upload.wikimedia.org/wikipedia/commons/1/10/2016_100000_a.jpg';
+const CBPR_BACK_IMAGE='https://upload.wikimedia.org/wikipedia/commons/7/75/2016_100000_b.jpg';
+const CBPR_PIECES_PER_SIDE=8;
+let cbprPuzzleState=null;
+
 
 let db=null,account=null,userId=null,scoreChannel=null,scanner=null,gameContext=null,attendanceChecked=false,pendingUrl=null,currentTab='home';
 const $=id=>document.getElementById(id);
@@ -484,6 +530,140 @@ async function handleScannedUrl(value){
  cleanUrl();$('scoreView').classList.add('hidden');$('gameView').classList.remove('hidden');
  await loadQuestion();
 }
+
+function cbprShuffle(values){
+ const out=values.slice();
+ for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}
+ return out;
+}
+function cbprInitialSide(saved,side){
+ const raw=saved?.[side];
+ const valid=raw&&Array.isArray(raw.placements)&&raw.placements.length===CBPR_PIECES_PER_SIDE&&Array.isArray(raw.order)&&raw.order.length===CBPR_PIECES_PER_SIDE;
+ if(valid){
+  const placements=raw.placements.map(x=>x===null?null:Number(x)),order=raw.order.map(Number);
+  const all=[...placements.filter(x=>x!==null),...order];
+  if(all.length===CBPR_PIECES_PER_SIDE&&new Set(all).size===CBPR_PIECES_PER_SIDE&&all.every(x=>Number.isInteger(x)&&x>=0&&x<CBPR_PIECES_PER_SIDE))return {placements,order};
+ }
+ return {placements:Array(CBPR_PIECES_PER_SIDE).fill(null),order:cbprShuffle(Array.from({length:CBPR_PIECES_PER_SIDE},(_,i)=>i))};
+}
+function cbprSavePuzzle(){
+ if(!cbprPuzzleState?.sessionId)return;
+ try{localStorage.setItem('genbi-cbpr-puzzle-v1',JSON.stringify({sessionId:cbprPuzzleState.sessionId,front:cbprPuzzleState.front,back:cbprPuzzleState.back}));}catch(_){}
+}
+function cbprTileStyle(side,piece){
+ const image=side==='front'?CBPR_FRONT_IMAGE:CBPR_BACK_IMAGE,x=(piece%4)*(100/3),y=Math.floor(piece/4)*100;
+ return "background-image:url('"+image+"');background-size:400% 200%;background-position:"+x+"% "+y+"%;";
+}
+function cbprPieceMarkup(side,piece,selected,insideBoard){
+ return '<span class="'+(insideBoard?'cbpr-tile':'cbpr-piece')+(selected?' selected':'')+'" data-cbpr-piece="'+side+':'+piece+'" style="'+cbprTileStyle(side,piece)+'" draggable="true" role="img" aria-label="Potongan '+(piece+1)+' sisi '+(side==='front'?'depan':'belakang')+'"></span>';
+}
+function cbprRenderSide(side,title){
+ const sideState=cbprPuzzleState[side],placed=new Set(sideState.placements.filter(x=>x!==null));
+ const correct=sideState.placements.filter((piece,slot)=>piece===slot).length;
+ const board=sideState.placements.map((piece,slot)=>
+  '<button class="cbpr-slot '+(piece===null?'empty':'filled')+'" type="button" data-cbpr-slot="'+side+':'+slot+'" aria-label="Slot '+(slot+1)+' sisi '+title+'">'+
+  (piece===null?'<span class="cbpr-slot-mark">+</span>':cbprPieceMarkup(side,piece,cbprPuzzleState.selected?.side===side&&cbprPuzzleState.selected?.piece===piece,true))+'</button>'
+ ).join('');
+ const tray=sideState.order.filter(piece=>!placed.has(piece)).map(piece=>
+  '<button class="cbpr-piece-wrap" type="button" data-cbpr-tray="'+side+'" aria-label="Pilih keping '+(piece+1)+'">'+
+   cbprPieceMarkup(side,piece,cbprPuzzleState.selected?.side===side&&cbprPuzzleState.selected?.piece===piece,false)+'</button>'
+ ).join('');
+ return '<section class="cbpr-side" data-cbpr-side="'+side+'">'+
+  '<header class="cbpr-side-head"><div><small>'+(side==='front'?'01 · BAGIAN DEPAN':'02 · BAGIAN BELAKANG')+'</small><h3>'+title+'</h3></div><b>'+correct+'/8 tepat</b></header>'+
+  '<div class="cbpr-board" data-cbpr-board="'+side+'">'+board+'</div>'+
+  '<div class="cbpr-tray-head"><b>Potongan '+title.toLowerCase()+'</b><span>'+sideState.order.filter(piece=>!placed.has(piece)).length+' keping tersisa</span></div>'+
+  '<div class="cbpr-tray" data-cbpr-tray="'+side+'">'+(tray||'<div class="cbpr-tray-empty">Semua keping sudah ditempatkan.</div>')+'</div>'+
+  '</section>';
+}
+function cbprRenderPuzzle(data){
+ const sessionId=gameContext.sessionId;
+ if(!cbprPuzzleState||cbprPuzzleState.sessionId!==sessionId){
+  let saved=null;try{saved=JSON.parse(localStorage.getItem('genbi-cbpr-puzzle-v1')||'null');}catch(_){}
+  if(saved?.sessionId!==sessionId)saved=null;
+  cbprPuzzleState={sessionId,front:cbprInitialSide(saved,'front'),back:cbprInitialSide(saved,'back'),selected:null,dragged:null,locked:false};
+ }
+ if(data.already_answered){
+  cbprPuzzleState.front.placements=Array.from({length:CBPR_PIECES_PER_SIDE},(_,i)=>i);
+  cbprPuzzleState.back.placements=Array.from({length:CBPR_PIECES_PER_SIDE},(_,i)=>i);
+  cbprPuzzleState.locked=true;cbprPuzzleState.selected=null;cbprSavePuzzle();
+ }
+ cbprPuzzleState.data=data;
+ const frontPlaced=cbprPuzzleState.front.placements.filter(x=>x!==null).length,backPlaced=cbprPuzzleState.back.placements.filter(x=>x!==null).length;
+ const allPlaced=frontPlaced===CBPR_PIECES_PER_SIDE&&backPlaced===CBPR_PIECES_PER_SIDE;
+ $('options').innerHTML='<section class="cbpr-game">'+
+  '<div class="cbpr-game-intro"><div><span class="cbpr-game-kicker">CBPR · RAKIT RUPIAH</span><b>Susun kedua sisi uang sampai utuh.</b><p>Pilih satu keping dari kumpulan potongan, lalu ketuk slot yang menurutmu tepat. Di laptop, keping juga bisa diseret.</p></div><strong>'+(frontPlaced+backPlaced)+'/16<small>keping di papan</small></strong></div>'+
+  '<details class="cbpr-reference"><summary>Lihat contoh gambar uang utuh</summary><div><figure><figcaption>Sisi depan</figcaption><img src="'+CBPR_FRONT_IMAGE+'" alt="Referensi sisi depan uang Rp100.000 TE 2016"></figure><figure><figcaption>Sisi belakang</figcaption><img src="'+CBPR_BACK_IMAGE+'" alt="Referensi sisi belakang uang Rp100.000 TE 2016"></figure></div></details>'+
+  '<div class="cbpr-sides">'+cbprRenderSide('front','Sisi Depan')+cbprRenderSide('back','Sisi Belakang')+'</div>'+
+  '<div class="cbpr-game-actions"><button type="button" class="cbpr-reset" data-cbpr-reset '+(cbprPuzzleState.locked?'disabled':'')+'>Acak ulang</button><button type="button" class="cbpr-check" data-cbpr-check '+(!allPlaced||cbprPuzzleState.locked?'disabled':'')+'>Periksa susunan & selesaikan →</button></div>'+
+  '<p class="cbpr-credit">Gambar uang TE 2016: Runge66/Wikimedia Commons, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:2016_100000_a.jpg" target="_blank" rel="noopener">sisi depan</a> · <a href="https://commons.wikimedia.org/wiki/File:2016_100000_b.jpg" target="_blank" rel="noopener">sisi belakang</a>.</p>'+
+  '</section>';
+ $('answerResult').innerHTML=data.already_answered?'<div class="result">✅ Puzzle kelompok sudah selesai dan tercatat. Nilai akhir tetap ditetapkan oleh fasilitator.</div>':'<div class="note">Target: 8 keping sisi depan + 8 keping sisi belakang. Susun gambar di kedua papan, lalu periksa hasilnya.</div>';
+ const next=$('reloadQuestion');next.dataset.sessionClosed='false';next.textContent='Jawaban Selanjutnya →';next.disabled=false;next.classList.toggle('hidden',!data.already_answered);
+}
+function cbprSelectPiece(side,piece){
+ if(!cbprPuzzleState||cbprPuzzleState.locked)return;
+ const current=cbprPuzzleState.selected;
+ cbprPuzzleState.selected=current?.side===side&&current?.piece===piece?null:{side,piece};
+ cbprSavePuzzle();cbprRenderPuzzle(cbprPuzzleState.data);
+}
+function cbprPlacePiece(side,slot){
+ if(!cbprPuzzleState||cbprPuzzleState.locked||!cbprPuzzleState.selected)return;
+ const chosen=cbprPuzzleState.selected;
+ if(chosen.side!==side){toast('Keping sisi depan dan belakang harus disusun pada papan masing-masing.');return;}
+ const sideState=cbprPuzzleState[side],previous=sideState.placements.indexOf(chosen.piece);
+ if(previous>=0)sideState.placements[previous]=null;
+ sideState.placements[slot]=chosen.piece;
+ cbprPuzzleState.selected=null;cbprSavePuzzle();cbprRenderPuzzle(cbprPuzzleState.data);
+}
+function cbprResetPuzzle(){
+ if(!cbprPuzzleState||cbprPuzzleState.locked)return;
+ for(const side of ['front','back']){
+  cbprPuzzleState[side].placements=Array(CBPR_PIECES_PER_SIDE).fill(null);
+  cbprPuzzleState[side].order=cbprShuffle(Array.from({length:CBPR_PIECES_PER_SIDE},(_,i)=>i));
+ }
+ cbprPuzzleState.selected=null;cbprPuzzleState.dragged=null;cbprSavePuzzle();cbprRenderPuzzle(cbprPuzzleState.data);
+ $('answerResult').innerHTML='<div class="note">Susunan diacak ulang. Mulai lagi dari papan kosong.</div>';
+}
+async function cbprCheckPuzzle(button){
+ if(!cbprPuzzleState||cbprPuzzleState.locked)return;
+ const front=cbprPuzzleState.front.placements,back=cbprPuzzleState.back.placements;
+ const errors=front.filter((piece,slot)=>piece!==slot).length+back.filter((piece,slot)=>piece!==slot).length;
+ if(errors){$('answerResult').innerHTML='<div class="result bad">Masih ada '+errors+' keping yang belum berada di posisi tepat. Atur ulang sampai kedua gambar tersusun utuh.</div>';return;}
+ button.disabled=true;button.textContent='Menyimpan hasil puzzle…';await submitAnswer('puzzle_selesai',button);
+}
+function bindCbprPuzzleEvents(){
+ const root=$('options');
+ root.addEventListener('click',e=>{
+  const reset=e.target.closest('[data-cbpr-reset]');if(reset){cbprResetPuzzle();return;}
+  const check=e.target.closest('[data-cbpr-check]');if(check){cbprCheckPuzzle(check);return;}
+  if(!cbprPuzzleState||cbprPuzzleState.locked)return;
+  const slot=e.target.closest('[data-cbpr-slot]'),tile=e.target.closest('[data-cbpr-piece]');
+  if(slot){
+   const [side,slotNo]=slot.dataset.cbprSlot.split(':');
+   if(cbprPuzzleState.selected){cbprPlacePiece(side,Number(slotNo));return;}
+   if(tile){const [pieceSide,pieceNo]=tile.dataset.cbprPiece.split(':');cbprSelectPiece(pieceSide,Number(pieceNo));}
+   return;
+  }
+  if(tile){const [side,piece]=tile.dataset.cbprPiece.split(':');cbprSelectPiece(side,Number(piece));}
+ });
+ root.addEventListener('dragstart',e=>{
+  const tile=e.target.closest('[data-cbpr-piece]');
+  if(!tile||!cbprPuzzleState||cbprPuzzleState.locked)return;
+  cbprPuzzleState.dragged=tile.dataset.cbprPiece;
+  if(e.dataTransfer){e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',tile.dataset.cbprPiece);}
+ });
+ root.addEventListener('dragover',e=>{if(e.target.closest('[data-cbpr-slot]'))e.preventDefault();});
+ root.addEventListener('drop',e=>{
+  const slot=e.target.closest('[data-cbpr-slot]');if(!slot||!cbprPuzzleState||cbprPuzzleState.locked)return;
+  e.preventDefault();
+  const value=cbprPuzzleState.dragged||(e.dataTransfer?.getData('text/plain')||'');
+  if(!value)return;
+  const [side,piece]=value.split(':');cbprPuzzleState.selected={side,piece:Number(piece)};
+  const [targetSide,targetSlot]=slot.dataset.cbprSlot.split(':');
+  cbprPlacePiece(targetSide,Number(targetSlot));cbprPuzzleState.dragged=null;
+ });
+}
+
 async function loadQuestion(){
  if(!gameContext)return;
  const {data,error}=await db.rpc('participant_get_game_question',{p_session_id:gameContext.sessionId,p_access_token:gameContext.token});
@@ -504,7 +684,14 @@ async function loadQuestion(){
  $('gameView').classList.remove('aris-mode');
  $('standardGameCard').classList.remove('hidden');
  $('arisCartView').classList.add('hidden');
- $('gameMeta').textContent=data.mission_key==='ekonomi'?'Puzzle uang Rp100.000 ditampilkan di layar fasilitator. Pilih detail yang tepat dari HP kelompok; setiap tahap akan melengkapi desain uang.':'Tantangan dan materi ditampilkan di layar fasilitator. Diskusikan bersama, lalu kirim jawaban kelompok dari HP ini. Nilai akan diinput fasilitator.';
+ if(data.mission_key==='ekonomi'){
+  $('gameMeta').textContent='Rakit puzzle uang Rp100.000 TE 2016. Susun sisi depan dan belakang dari 16 keping gambar di bawah ini.';
+  $('roundLabel').textContent='PUZZLE VISUAL · 16 KEPING · PENILAIAN FASILITATOR';
+  $('questionText').textContent='Susun kepingan gambar hingga sisi depan dan belakang uang Rupiah kembali utuh.';
+  cbprRenderPuzzle(data);
+  return;
+ }
+ $('gameMeta').textContent='Tantangan dan materi ditampilkan di layar fasilitator. Diskusikan bersama, lalu kirim jawaban kelompok dari HP ini. Nilai akan diinput fasilitator.';
  $('roundLabel').textContent='RONDE '+data.round_no+' / '+data.round_total+' · PENILAIAN FASILITATOR';
  $('questionText').textContent=data.answer_mode==='multi'?'Pilih semua jawaban yang sesuai':'Pilih satu jawaban terbaik';
  const result=data.answer_result;
@@ -694,7 +881,14 @@ async function submitAnswer(answer,button){
  try{
   const {data,error}=await db.rpc('participant_submit_game_answer',{p_session_id:gameContext.sessionId,p_access_token:gameContext.token,p_answer:answer});
   if(error)throw error;
-  $('answerResult').innerHTML='<div class="result '+(data.correct?'':'bad')+'">'+(data.correct?'✅ Jawaban benar!':'Jawaban sudah tersimpan.')+'<br>Nilai pos akan ditentukan oleh fasilitator.<br>'+esc(data.explanation||'')+'</div>';
+  if(gameContext.missionKey==='ekonomi'){
+   if(data.correct&&cbprPuzzleState){cbprPuzzleState.locked=true;cbprSavePuzzle();}
+   $('answerResult').innerHTML='<div class="result '+(data.correct?'':'bad')+'">'+(data.correct?'🎉 Puzzle berhasil disusun!':'Hasil puzzle sudah tercatat.')+'<br>Nilai akhir tetap ditentukan dan diinput oleh fasilitator.</div>';
+   $('options').querySelectorAll('button').forEach(x=>x.disabled=true);
+  }else{
+   $('answerResult').innerHTML='<div class="result '+(data.correct?'':'bad')+'">'+(data.correct?'✅ Jawaban benar!':'Jawaban sudah tersimpan.')+'<br>Nilai pos akan ditentukan oleh fasilitator.<br>'+esc(data.explanation||'')+'</div>';
+   $('options').querySelectorAll('button,input').forEach(x=>x.disabled=true);
+  }
   $('options').querySelectorAll('button,input').forEach(x=>x.disabled=true);
   $('reloadQuestion').classList.remove('hidden');$('reloadQuestion').dataset.sessionClosed='false';
   $('reloadQuestion').disabled=false;$('reloadQuestion').textContent='Jawaban Selanjutnya →';
@@ -781,6 +975,7 @@ $('arisPayBack').addEventListener('click',()=>{$('arisPayPinStep').classList.add
 $('arisPayConfirm').addEventListener('click',confirmArisPayment);
 $('arisPayModal').addEventListener('click',e=>{if(e.target===$('arisPayModal'))closeArisPaymentFlow();});
 
+bindCbprPuzzleEvents();
 $('scanBtn').addEventListener('click',()=>startScanner('game'));
 $('scanMain').addEventListener('click',()=>startScanner('game'));
 $('closeScanner').addEventListener('click',stopScanner);
