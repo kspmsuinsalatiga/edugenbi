@@ -303,7 +303,7 @@ const SUPABASE_KEY='sb_publishable_gyzrYgc7Fdl1X69w2ssIXA_Jt9ytexr';
 const MISSIONS=[
  {key:'aris',name:'POS QRIS',sub:'Kantin Indonesia di Thailand',icon:'📲',color:'#2868d5',soft:'#eaf2ff'},
  {key:'peka',name:'PEKA',sub:'Perlindungan konsumen',icon:'🛡️',color:'#d95149',soft:'#fff0ed'},
- {key:'ekonomi',name:'EKONOMI CERDAS',sub:'Strategi ekonomi tim',icon:'🎯',color:'#d49a1f',soft:'#fff7e6'}, {key:'final',name:'FINAL CHALLENGE',sub:'15 soal lintas pos',icon:'🏆',color:'#7954d8',soft:'#f1edff'}
+ {key:'ekonomi',name:'CBPR',sub:'Cinta, Bangga, Paham Rupiah',icon:'🇮🇩',color:'#c84f49',soft:'#fff0ed'}, {key:'final',name:'FINAL CHALLENGE',sub:'15 soal lintas pos',icon:'🏆',color:'#7954d8',soft:'#f1edff'}
 ];
 
 const ARIS_MENU=[
@@ -502,7 +502,7 @@ async function loadQuestion(){
  $('gameView').classList.remove('aris-mode');
  $('standardGameCard').classList.remove('hidden');
  $('arisCartView').classList.add('hidden');
- $('gameMeta').textContent='Tantangan dan materi ditampilkan di layar fasilitator. Diskusikan bersama, lalu kirim jawaban kelompok dari HP ini. Nilai akan diinput fasilitator.';
+ $('gameMeta').textContent=data.mission_key==='ekonomi'?'Puzzle uang Rp100.000 ditampilkan di layar fasilitator. Pilih detail yang tepat dari HP kelompok; setiap tahap akan melengkapi desain uang.':'Tantangan dan materi ditampilkan di layar fasilitator. Diskusikan bersama, lalu kirim jawaban kelompok dari HP ini. Nilai akan diinput fasilitator.';
  $('roundLabel').textContent='RONDE '+data.round_no+' / '+data.round_total+' · PENILAIAN FASILITATOR';
  $('questionText').textContent=data.answer_mode==='multi'?'Pilih semua jawaban yang sesuai':'Pilih satu jawaban terbaik';
  const result=data.answer_result;
