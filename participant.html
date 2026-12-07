@@ -246,6 +246,55 @@ body{background:#f2f6f8;color:#1d3550}
 .cbpr-credit{font-size:7px;line-height:1.6;color:#8797a3;margin:0}.cbpr-credit a{color:#356b91;text-decoration:underline}
 @media(max-width:640px){.cbpr-game-intro{padding:11px}.cbpr-game-intro b{font-size:14px}.cbpr-side{padding:9px}.cbpr-side-head h3{font-size:12px}.cbpr-reference>div{grid-template-columns:1fr}.cbpr-game-actions{display:grid;grid-template-columns:.7fr 1.3fr}.cbpr-reset,.cbpr-check{padding:10px 8px;font-size:8px}}
 
+
+/* Pos 4 CBPR · 16 keping per lembar uang */
+.cbpr-board{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));width:100%;max-width:100%;aspect-ratio:1280/546}
+.cbpr-side{width:100%;min-width:0}
+.cbpr-board .cbpr-slot{min-width:0;min-height:0}
+.cbpr-tray{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cbpr-piece-wrap{aspect-ratio:1280/546;min-width:0}
+.cbpr-game-intro>strong{min-width:70px}
+
+/* Pos 3 Ekonomi Cerdas · drag-and-match */
+.econ-match-game{display:grid;gap:12px}
+.econ-match-intro{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;border-radius:14px;background:linear-gradient(110deg,#123b66,#1b628c);color:#fff}
+.econ-match-intro span{font-size:8px;font-weight:950;letter-spacing:.14em;color:#f4d06f}
+.econ-match-intro h3{margin:4px 0;font-size:19px;color:#fff}
+.econ-match-intro p{margin:0;font-size:9px;line-height:1.5;color:#d6e5ef}
+.econ-match-intro>strong{flex:0 0 55px;text-align:center;font-size:20px;padding:8px;border:1px solid #ffffff40;border-radius:11px;background:#ffffff12}
+.econ-match-intro>strong small{display:block;font-size:7px;font-weight:850;color:#e0edf5}
+.econ-match-instruction{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:8px 10px;border:1px solid #dfe8ee;border-radius:10px;background:#f4f8fb;color:#547187;font-size:8px;font-weight:800}
+.econ-match-instruction span{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#1d6392;color:#fff;font-size:8px}
+.econ-match-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:12px;align-items:start}
+.econ-match-questions,.econ-match-answers{min-width:0;padding:11px;border:1px solid #dce6ed;border-radius:14px;background:#fbfdfe}
+.econ-match-section-title{margin-bottom:8px;font-size:9px;font-weight:950;letter-spacing:.12em;color:#315d7b}
+.econ-match-questions{display:grid;gap:7px}
+.econ-match-question{min-width:0;padding:9px;border:1px solid #e0e8ee;border-radius:10px;background:#fff}
+.econ-match-question-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px}
+.econ-match-question-top>span{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:#e9f1f7;color:#195b91;font-size:9px;font-weight:950}
+.econ-match-question-top small{font-size:7px;font-weight:950;letter-spacing:.08em;color:#8a9ba6}
+.econ-match-question p{margin:0 0 7px;font-size:9px;line-height:1.5;color:#314f67}
+.econ-match-drop{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:7px 9px;border:1px dashed #91aabd;border-radius:8px;background:#f3f8fb;text-align:left;color:#708798;touch-action:manipulation}
+.econ-match-drop>span{font-size:8px;line-height:1.4}
+.econ-match-drop>b{flex:0 0 22px;display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#21699a;color:#fff;font-size:9px}
+.econ-match-drop.filled{border-style:solid;border-color:#74a88a;background:#edf7f0;color:#275d42}
+.econ-match-drop.filled>b{background:#28774d}
+.econ-match-answer-list{display:grid;gap:7px}
+.econ-match-answer{display:grid;grid-template-columns:28px minmax(0,1fr);gap:7px;align-items:start;width:100%;padding:9px;border:1px solid #dce6ed;border-radius:10px;background:#fff;text-align:left;color:#36566d;cursor:grab;touch-action:manipulation}
+.econ-match-answer>b{display:grid;place-items:center;width:25px;height:25px;border-radius:7px;background:#eaf2f8;color:#1a5e8f;font-size:9px}
+.econ-match-answer>span{font-size:8px;line-height:1.45}
+.econ-match-answer>small{grid-column:2;font-size:7px;color:#268052;font-weight:850}
+.econ-match-answer.used{border-color:#93bea0;background:#f4faf5}
+.econ-match-answer.used>b{background:#317f55;color:#fff}
+.econ-match-answer.selected{border:2px solid #e0ac3a;background:#fff8e8;box-shadow:0 0 0 2px #e0ac3a25}
+.econ-match-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.econ-match-reset,.econ-match-submit{border-radius:10px;padding:11px 14px;font-size:9px;font-weight:950}
+.econ-match-reset{border:1px solid #d7e3eb;background:#f2f6f9;color:#41647d}
+.econ-match-submit{border:0;background:#178358;color:#fff;box-shadow:0 5px 14px #17835822}
+.econ-match-reset:disabled,.econ-match-submit:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:760px){.econ-match-layout{grid-template-columns:1fr}}
+@media(max-width:540px){.econ-match-intro{padding:11px}.econ-match-intro h3{font-size:16px}.econ-match-actions{display:grid;grid-template-columns:.8fr 1.2fr}.econ-match-reset,.econ-match-submit{padding:10px 8px;font-size:8px}.econ-match-answer>span,.econ-match-question p{font-size:8px}}
+
 </style>
 </head>
 <body>
@@ -344,8 +393,8 @@ const SUPABASE_KEY='sb_publishable_gyzrYgc7Fdl1X69w2ssIXA_Jt9ytexr';
 const MISSIONS=[
  {key:'aris',name:'POS QRIS',sub:'Kantin Indonesia di Thailand',icon:'📲',color:'#2868d5',soft:'#eaf2ff'},
  {key:'peka',name:'PEKA',sub:'Perlindungan konsumen',icon:'🛡️',color:'#d95149',soft:'#fff0ed'},
+ {key:'bi',name:'EKONOMI CERDAS',sub:'Tarik pasangan konsep ekonomi',icon:'🧩',color:'#327b91',soft:'#eaf5f7'},
  {key:'ekonomi',name:'CBPR',sub:'Cinta, Bangga, Paham Rupiah',icon:'🇮🇩',color:'#c84f49',soft:'#fff0ed'},
- {key:'bi',name:'KE-BANK SENTRALAN',sub:'BI Control Room',icon:'🏦',color:'#327b91',soft:'#eaf5f7'},
  {key:'final',name:'FINAL CHALLENGE',sub:'15 soal lintas pos',icon:'🏆',color:'#7954d8',soft:'#f1edff'}
 ];
 
@@ -393,8 +442,9 @@ const ARIS_QR_MERCHANTS={
 let arisCart={},arisCategory='all',arisReceipt=null,arisSearchTerm='',arisPaymentMerchantKey=null;
 const CBPR_FRONT_IMAGE='https://upload.wikimedia.org/wikipedia/commons/1/10/2016_100000_a.jpg';
 const CBPR_BACK_IMAGE='https://upload.wikimedia.org/wikipedia/commons/7/75/2016_100000_b.jpg';
-const CBPR_PIECES_PER_SIDE=8;
+const CBPR_PIECES_PER_SIDE=16;
 let cbprPuzzleState=null;
+let econMatchState=null;
 
 
 let db=null,account=null,userId=null,scoreChannel=null,scanner=null,gameContext=null,attendanceChecked=false,pendingUrl=null,currentTab='home';
@@ -552,8 +602,8 @@ function cbprSavePuzzle(){
  try{localStorage.setItem('genbi-cbpr-puzzle-v1',JSON.stringify({sessionId:cbprPuzzleState.sessionId,front:cbprPuzzleState.front,back:cbprPuzzleState.back}));}catch(_){}
 }
 function cbprTileStyle(side,piece){
- const image=side==='front'?CBPR_FRONT_IMAGE:CBPR_BACK_IMAGE,x=(piece%4)*(100/3),y=Math.floor(piece/4)*100;
- return "background-image:url('"+image+"');background-size:400% 200%;background-position:"+x+"% "+y+"%;";
+ const image=side==='front'?CBPR_FRONT_IMAGE:CBPR_BACK_IMAGE,x=(piece%4)*(100/3),y=Math.floor(piece/4)*(100/3);
+ return "background-image:url('"+image+"');background-size:400% 400%;background-position:"+x+"% "+y+"%;";
 }
 function cbprPieceMarkup(side,piece,selected,insideBoard){
  return '<span class="'+(insideBoard?'cbpr-tile':'cbpr-piece')+(selected?' selected':'')+'" data-cbpr-piece="'+side+':'+piece+'" style="'+cbprTileStyle(side,piece)+'" draggable="true" role="img" aria-label="Potongan '+(piece+1)+' sisi '+(side==='front'?'depan':'belakang')+'"></span>';
@@ -598,7 +648,7 @@ function cbprRenderPuzzle(data){
   '<div class="cbpr-game-actions"><button type="button" class="cbpr-reset" data-cbpr-reset '+(cbprPuzzleState.locked?'disabled':'')+'>Acak ulang</button><button type="button" class="cbpr-check" data-cbpr-check '+(!allPlaced||cbprPuzzleState.locked?'disabled':'')+'>Periksa susunan & selesaikan →</button></div>'+
   '<p class="cbpr-credit">Gambar uang TE 2016: Runge66/Wikimedia Commons, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:2016_100000_a.jpg" target="_blank" rel="noopener">sisi depan</a> · <a href="https://commons.wikimedia.org/wiki/File:2016_100000_b.jpg" target="_blank" rel="noopener">sisi belakang</a>.</p>'+
   '</section>';
- $('answerResult').innerHTML=data.already_answered?'<div class="result">✅ Puzzle kelompok sudah selesai dan tercatat. Nilai akhir tetap ditetapkan oleh fasilitator.</div>':'<div class="note">Target: 8 keping sisi depan + 8 keping sisi belakang. Susun gambar di kedua papan, lalu periksa hasilnya.</div>';
+ $('answerResult').innerHTML=data.already_answered?'<div class="result">✅ Puzzle kelompok sudah selesai dan tercatat. Nilai akhir tetap ditetapkan oleh fasilitator.</div>':'<div class="note">Target: 16 keping sisi depan + 16 keping sisi belakang. Setiap papan tetap selebar gambar uang agar potongan mudah dilihat.</div>';
  const next=$('reloadQuestion');next.dataset.sessionClosed='false';next.textContent='Jawaban Selanjutnya →';next.disabled=false;next.classList.toggle('hidden',!data.already_answered);
 }
 function cbprSelectPiece(side,piece){
@@ -665,6 +715,117 @@ function bindCbprPuzzleEvents(){
  });
 }
 
+
+function econMatchShuffle(items){
+ const out=items.slice();
+ for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}
+ return out;
+}
+function econMatchSave(){
+ if(!econMatchState?.sessionId)return;
+ try{localStorage.setItem('genbi-economi-match-v1',JSON.stringify({sessionId:econMatchState.sessionId,pairs:econMatchState.pairs,answerOrder:econMatchState.answerOrder}));}catch(_){}
+}
+function econMatchInit(data){
+ const sessionId=gameContext.sessionId;
+ if(!econMatchState||econMatchState.sessionId!==sessionId){
+  let saved=null;try{saved=JSON.parse(localStorage.getItem('genbi-economi-match-v1')||'null');}catch(_){}
+  if(saved?.sessionId!==sessionId)saved=null;
+  econMatchState={sessionId,pairs:saved?.pairs&&typeof saved.pairs==='object'?saved.pairs:{},
+   answerOrder:Array.isArray(saved?.answerOrder)&&saved.answerOrder.length===data.options.length?saved.answerOrder:econMatchShuffle(data.options.map(o=>o.value)),
+   selected:null,dragged:null,locked:!!data.already_answered,data};
+ }
+ econMatchState.data=data;
+ if(data.already_answered&&data.answer_result?.answer){
+  try{econMatchState.pairs=JSON.parse(data.answer_result.answer);}catch(_){}
+  econMatchState.locked=true;
+ }
+ econMatchSave();
+}
+function econMatchRender(data){
+ econMatchInit(data);
+ const questions=data.media||[],options=data.options||[],pairs=econMatchState.pairs||{};
+ const used=Object.keys(pairs).length,answered=!!data.already_answered||econMatchState.locked;
+ const optionByValue=new Map(options.map(o=>[o.value,o]));
+ const questionCards=questions.map(q=>{
+  const value=pairs[q.id],option=optionByValue.get(value);
+  return '<article class="econ-match-question '+(value?'paired':'')+'" data-econ-question="'+esc(q.id)+'">'+
+   '<div class="econ-match-question-top"><span>'+esc(q.number||'')+'</span><small>'+(value?'PASANGAN DIPILIH':'TARUH JAWABAN DI SINI')+'</small></div>'+
+   '<p>'+esc(q.prompt)+'</p>'+
+   '<button type="button" class="econ-match-drop '+(value?'filled':'')+'" data-econ-target="'+esc(q.id)+'" '+(answered?'disabled':'')+'>'+
+    (value?'<b>'+esc(value)+'</b><span>'+esc(option?.label||'Jawaban dipilih')+'</span>':'<span>Tarik kartu jawaban ke sini</span>')+
+   '</button></article>';
+ }).join('');
+ const answerCards=econMatchState.answerOrder.map(value=>{
+  const o=optionByValue.get(value);if(!o)return '';
+  const usedIn=Object.keys(pairs).find(qid=>pairs[qid]===value);
+  const number=questions.find(q=>q.id===usedIn)?.number||usedIn||'';
+  return '<button type="button" class="econ-match-answer '+(usedIn?'used ':'')+(econMatchState.selected===value?'selected':'')+'" data-econ-answer="'+esc(value)+'" draggable="'+(!answered)+'" '+(answered?'disabled':'')+'>'+
+   '<b>'+esc(value)+'</b><span>'+esc(o.label)+'</span>'+
+   (usedIn?'<small>Dipakai pada nomor '+esc(number)+'</small>':'')+
+  '</button>';
+ }).join('');
+ $('options').innerHTML='<section class="econ-match-game">'+
+  '<header class="econ-match-intro"><div><span>POS 3 · EKONOMI CERDAS</span><h3>Tarik Pasangan</h3><p>Cocokkan setiap pertanyaan di kiri dengan kartu jawaban di kanan. Ada 12 kartu untuk 10 pertanyaan, jadi dua kartu adalah pengecoh.</p></div><strong>'+used+'/10<small>pasangan dibuat</small></strong></header>'+
+  '<div class="econ-match-instruction"><span>1</span> Pilih/seret kartu jawaban <span>2</span> Letakkan pada pertanyaan <span>3</span> Sisakan 2 pengecoh</div>'+
+  '<div class="econ-match-layout"><section class="econ-match-questions"><div class="econ-match-section-title">10 PERTANYAAN</div>'+questionCards+'</section>'+
+  '<section class="econ-match-answers"><div class="econ-match-section-title">12 KARTU JAWABAN</div><div class="econ-match-answer-list">'+answerCards+'</div></section></div>'+
+  '<div class="econ-match-actions"><button type="button" class="econ-match-reset" data-econ-reset '+(answered?'disabled':'')+'>Ulangi pasangan</button><button type="button" class="econ-match-submit" data-econ-submit '+(used!==questions.length||answered?'disabled':'')+'>Kirim 10 pasangan →</button></div></section>';
+ $('answerResult').innerHTML=answered
+  ?'<div class="result">✅ Jawaban kelompok sudah dikirim. Fasilitator akan memeriksa dan memberi nilai berdasarkan pasangan yang benar.</div>'
+  :'<div class="note">Lengkapi seluruh 10 pasangan. Dua kartu jawaban tidak akan terpakai karena merupakan pengecoh.</div>';
+ const next=$('reloadQuestion');next.dataset.sessionClosed='false';next.textContent='Kembali ke papan skor';next.disabled=false;next.classList.toggle('hidden',!answered);
+}
+function econMatchAssign(questionId,value){
+ if(!econMatchState||econMatchState.locked)return;
+ if(!(econMatchState.data.media||[]).some(q=>q.id===questionId))return;
+ Object.keys(econMatchState.pairs).forEach(key=>{if(econMatchState.pairs[key]===value)delete econMatchState.pairs[key];});
+ econMatchState.pairs[questionId]=value;econMatchState.selected=null;
+ econMatchSave();econMatchRender(econMatchState.data);
+}
+function econMatchReset(){
+ if(!econMatchState||econMatchState.locked)return;
+ econMatchState.pairs={};econMatchState.selected=null;
+ econMatchState.answerOrder=econMatchShuffle((econMatchState.data.options||[]).map(o=>o.value));
+ econMatchSave();econMatchRender(econMatchState.data);
+}
+async function econMatchSubmit(button){
+ if(!econMatchState||econMatchState.locked)return;
+ const questions=econMatchState.data.media||[];
+ if(Object.keys(econMatchState.pairs).length!==questions.length){toast('Lengkapi pasangan untuk seluruh pertanyaan terlebih dahulu.');return;}
+ button.disabled=true;button.textContent='Mengirim pasangan…';
+ await submitAnswer(JSON.stringify(econMatchState.pairs),button);
+}
+function bindEconomiMatchEvents(){
+ const root=$('options');
+ root.addEventListener('click',e=>{
+  const reset=e.target.closest('[data-econ-reset]');if(reset){econMatchReset();return;}
+  const submit=e.target.closest('[data-econ-submit]');if(submit){econMatchSubmit(submit);return;}
+  if(!econMatchState||econMatchState.locked)return;
+  const answer=e.target.closest('[data-econ-answer]'),target=e.target.closest('[data-econ-target]');
+  if(answer){
+   const value=answer.dataset.econAnswer;
+   econMatchState.selected=econMatchState.selected===value?null:value;
+   econMatchRender(econMatchState.data);return;
+  }
+  if(target&&econMatchState.selected){econMatchAssign(target.dataset.econTarget,econMatchState.selected);}
+ });
+ root.addEventListener('dragstart',e=>{
+  const answer=e.target.closest('[data-econ-answer]');
+  if(!answer||!econMatchState||econMatchState.locked)return;
+  econMatchState.dragged=answer.dataset.econAnswer;
+  if(e.dataTransfer){e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',answer.dataset.econAnswer);}
+ });
+ root.addEventListener('dragover',e=>{if(e.target.closest('[data-econ-target]'))e.preventDefault();});
+ root.addEventListener('drop',e=>{
+  const target=e.target.closest('[data-econ-target]');
+  if(!target||!econMatchState||econMatchState.locked)return;
+  e.preventDefault();
+  const value=econMatchState.dragged||(e.dataTransfer?.getData('text/plain')||'');
+  if(!value)return;
+  econMatchAssign(target.dataset.econTarget,value);econMatchState.dragged=null;
+ });
+}
+
 async function loadQuestion(){
  if(!gameContext)return;
  const {data,error}=await db.rpc('participant_get_game_question',{p_session_id:gameContext.sessionId,p_access_token:gameContext.token});
@@ -685,16 +846,21 @@ async function loadQuestion(){
  $('gameView').classList.remove('aris-mode');
  $('standardGameCard').classList.remove('hidden');
  $('arisCartView').classList.add('hidden');
+ gameContext.isEconomiMatching=data.mission_key==='bi'&&data.answer_mode==='matching';
+ if(gameContext.isEconomiMatching){
+  $('gameMeta').textContent='Pasangkan 10 pertanyaan dengan 10 kartu jawaban yang benar. Dua kartu adalah pengecoh.';
+  $('roundLabel').textContent='10 PERTANYAAN · 12 KARTU · 2 PENGECOH · PENILAIAN FASILITATOR';
+  $('questionText').textContent='Tarik kartu jawaban ke pertanyaan yang paling tepat.';
+  econMatchRender(data);
+  return;
+ }
  gameContext.isCbprJigsaw=data.mission_key==='ekonomi'&&Number(data.round_total)===1&&(data.options||[]).some(o=>o.value==='puzzle_selesai');
  if(gameContext.isCbprJigsaw){
-  $('gameMeta').textContent='Rakit puzzle uang Rp100.000 TE 2016. Susun sisi depan dan belakang dari 16 keping gambar di bawah ini.';
-  $('roundLabel').textContent='PUZZLE VISUAL · 16 KEPING · PENILAIAN FASILITATOR';
+  $('gameMeta').textContent='Rakit puzzle uang Rp100.000 TE 2016: 16 keping sisi depan dan 16 keping sisi belakang.';
+  $('roundLabel').textContent='PUZZLE VISUAL · 32 KEPING · 16 PER SISI · PENILAIAN FASILITATOR';
   $('questionText').textContent='Susun kepingan gambar hingga sisi depan dan belakang uang Rupiah kembali utuh.';
   cbprRenderPuzzle(data);
   return;
- }
- if(data.mission_key==='ekonomi'){
-  $('gameMeta').textContent='Sesi Pos 3 ini masih memakai format sebelumnya. Selesaikan ronde yang sedang berjalan bersama fasilitator; puzzle susun baru akan digunakan saat sesi Pos 3 dimulai kembali.';
  }
  $('gameMeta').textContent='Tantangan dan materi ditampilkan di layar fasilitator. Diskusikan bersama, lalu kirim jawaban kelompok dari HP ini. Nilai akan diinput fasilitator.';
  $('roundLabel').textContent='RONDE '+data.round_no+' / '+data.round_total+' · PENILAIAN FASILITATOR';
@@ -886,7 +1052,11 @@ async function submitAnswer(answer,button){
  try{
   const {data,error}=await db.rpc('participant_submit_game_answer',{p_session_id:gameContext.sessionId,p_access_token:gameContext.token,p_answer:answer});
   if(error)throw error;
-  if(gameContext.isCbprJigsaw){
+  if(gameContext.isEconomiMatching){
+   if(econMatchState){econMatchState.locked=true;econMatchSave();}
+   $('answerResult').innerHTML='<div class="result">✅ 10 pasangan jawaban sudah dikirim ke fasilitator. Nilai akan ditentukan berdasarkan jumlah pasangan yang benar.</div>';
+   $('options').querySelectorAll('button').forEach(x=>x.disabled=true);
+  }else if(gameContext.isCbprJigsaw){
    if(data.correct&&cbprPuzzleState){cbprPuzzleState.locked=true;cbprSavePuzzle();}
    $('answerResult').innerHTML='<div class="result '+(data.correct?'':'bad')+'">'+(data.correct?'🎉 Puzzle berhasil disusun!':'Hasil puzzle sudah tercatat.')+'<br>Nilai akhir tetap ditentukan dan diinput oleh fasilitator.</div>';
    $('options').querySelectorAll('button').forEach(x=>x.disabled=true);
@@ -981,6 +1151,7 @@ $('arisPayConfirm').addEventListener('click',confirmArisPayment);
 $('arisPayModal').addEventListener('click',e=>{if(e.target===$('arisPayModal'))closeArisPaymentFlow();});
 
 bindCbprPuzzleEvents();
+bindEconomiMatchEvents();
 $('scanBtn').addEventListener('click',()=>startScanner('game'));
 $('scanMain').addEventListener('click',()=>startScanner('game'));
 $('closeScanner').addEventListener('click',stopScanner);
