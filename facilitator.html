@@ -945,7 +945,7 @@ function buildCbprPuzzle(s){
  const answerRow=(s.answers||[]).find(a=>Number(a.round_no)===Number(s.current_round));
  const done=!!(answerRow&&answerRow.correct);
  return '<section class="cbpr-host-puzzle">'+
-  '<header class="cbpr-host-head"><div><span class="cbpr-host-kicker">CINTA · BANGGA · PAHAM RUPIAH</span><h3>Rakit Rupiah</h3><p>Target susunan yang harus dirakit kelompok dari HP perwakilan.</p></div><strong class="cbpr-host-count">'+(done?'16/16':'0/16')+'<small>keping tersusun</small></strong></header>'+
+  '<header class="cbpr-host-head"><div><span class="cbpr-host-kicker">CINTA · BANGGA · PAHAM RUPIAH</span><h3>Rakit Rupiah</h3><p>Target susunan yang harus dirakit kelompok dari HP perwakilan.</p></div><strong class="cbpr-host-count">'+(done?'32/32':'0/32')+'<small>keping tersusun</small></strong></header>'+
   '<div class="cbpr-host-images">'+
    '<figure><figcaption>SISI DEPAN · SOEKARNO & MOHAMMAD HATTA</figcaption><img src="https://upload.wikimedia.org/wikipedia/commons/1/10/2016_100000_a.jpg" alt="Uang Rp100.000 TE 2016 sisi depan"></figure>'+
    '<figure><figcaption>SISI BELAKANG · TARI TOPENG BETAWI, RAJA AMPAT & ANGGREK BULAN</figcaption><img src="https://upload.wikimedia.org/wikipedia/commons/7/75/2016_100000_b.jpg" alt="Uang Rp100.000 TE 2016 sisi belakang"></figure>'+
@@ -1032,7 +1032,7 @@ async function refreshGameStatus(){
    $('roundLine').textContent=currentAnswered?'PUZZLE SELESAI · 32 KEPING':'PUZZLE SUSUN · 32 KEPING';
   }else{
    $('hostMedia').classList.remove('cbpr-host-grid','peka-media-grid');
-   $('hostQuestion').textContent=q?.prompt||'Sesi Pos 3 versi sebelumnya.';
+   $('hostQuestion').textContent=q?.prompt||'Sesi CBPR versi sebelumnya.';
    $('hostAnswer').textContent=currentAnswered&&q?'Jawaban ronde lama sudah tercatat. Fasilitator dapat membuka ronde berikutnya.':'Sesi ini dibuat sebelum pembaruan puzzle susun. Selesaikan sesi lama ini terlebih dahulu.';
    $('hostOptions').innerHTML=(q?.options||[]).map((o,i)=>'<div class="game-option"><strong>'+String.fromCharCode(65+i)+'.</strong>'+esc(o.label)+'</div>').join('');
    $('hostMedia').innerHTML='';
