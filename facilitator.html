@@ -695,7 +695,9 @@ function renderGameResults(sessions){
   const body=rounds.map(r=>{
    const answered=!!r.answer_value;
    const status=!answered?'Belum dijawab':r.is_correct?'Benar':'Belum tepat';
-   return '<div class="fac-round-result"><b>Ronde '+Number(r.round_no)+' · '+status+'</b><p>'+esc(r.prompt||'Tantangan')+'</p><p><strong>Jawaban kelompok:</strong> '+esc(answerLabel(r.answer_value,r.options,session.mission_key))+'</p><p class="fac-correct-answer"><strong>Kunci:</strong> '+esc(answerLabel(r.correct_answer,r.options,session.mission_key))+'</p></div>';
+   const submittedAnswer=r.answer_mode==='matching'?formatMatchingPairs(r.answer_value,r.correct_answer,r.media,r.options):'<p><strong>Jawaban kelompok:</strong> '+esc(answerLabel(r.answer_value,r.options,session.mission_key))+'</p>';
+   const scoreText=r.answer_value?'Nilai: '+Number(r.points_awarded||0)+' / '+Number(r.max_points||0)+' poin · '+(r.graded_at?'Sudah dinilai':'Belum dinilai'):'Belum ada jawaban';
+   return '<div class="fac-round-result"><b>Ronde '+Number(r.round_no)+' · '+status+'</b><p>'+esc(r.prompt||'Tantangan')+'</p>'+submittedAnswer+(r.answer_mode==='matching'?'':'<p class="fac-correct-answer"><strong>Kunci:</strong> '+esc(answerLabel(r.correct_answer,r.options,session.mission_key))+'</p>')+'<p class="fac-correct-answer"><strong>'+esc(scoreText)+'</strong></p></div>';
   }).join('');
   const created=session.created_at?new Date(session.created_at).toLocaleString('id-ID'):'';
   return '<details class="fac-history-item"><summary><b>'+esc(session.team_name||'Kelompok')+' · '+esc(MISSION_LABELS[session.mission_key]||session.mission_key)+'</b><span class="fac-history-meta"><span>'+esc(created)+'</span><span class="tag '+(session.status==='active'?'yes':'')+'">'+(session.status==='active'?'AKTIF':'SELESAI')+'</span><span>'+rounds.filter(r=>r.answer_value).length+'/'+rounds.length+' dijawab</span></span></summary><div class="fac-history-body">'+body+'</div></details>';
