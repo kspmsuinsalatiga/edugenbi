@@ -265,7 +265,7 @@ body{background:#f2f6f8;color:#1d3550}
 .econ-match-intro>strong small{display:block;font-size:7px;font-weight:850;color:#e0edf5}
 .econ-match-instruction{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:8px 10px;border:1px solid #dfe8ee;border-radius:10px;background:#f4f8fb;color:#547187;font-size:8px;font-weight:800}
 .econ-match-instruction span{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#1d6392;color:#fff;font-size:8px}
-.econ-match-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:12px;align-items:start}
+.econ-match-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:12px;align-items:start}
 .econ-match-questions,.econ-match-answers{min-width:0;padding:11px;border:1px solid #dce6ed;border-radius:14px;background:#fbfdfe}
 .econ-match-section-title{margin-bottom:8px;font-size:9px;font-weight:950;letter-spacing:.12em;color:#315d7b}
 .econ-match-questions{display:grid;gap:7px}
@@ -292,8 +292,21 @@ body{background:#f2f6f8;color:#1d3550}
 .econ-match-reset{border:1px solid #d7e3eb;background:#f2f6f9;color:#41647d}
 .econ-match-submit{border:0;background:#178358;color:#fff;box-shadow:0 5px 14px #17835822}
 .econ-match-reset:disabled,.econ-match-submit:disabled{opacity:.45;cursor:not-allowed}
-@media(max-width:760px){.econ-match-layout{grid-template-columns:1fr}}
+@media(max-width:760px){.econ-match-layout{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:6px}.econ-match-questions,.econ-match-answers{padding:6px;border-radius:10px}.econ-match-question{padding:6px}.econ-match-question-top{gap:4px}.econ-match-question-top>span{width:20px;height:20px;flex:0 0 20px}.econ-match-question-top small{font-size:6px}.econ-match-question p{font-size:7.5px}.econ-match-drop{min-height:31px;padding:5px;gap:4px}.econ-match-drop>span{font-size:7px}.econ-match-answer{grid-template-columns:20px minmax(0,1fr);gap:4px;padding:6px}.econ-match-answer>b{width:19px;height:19px;font-size:7px}.econ-match-answer>span{font-size:7px}.econ-match-answer>small{font-size:6px}.econ-match-section-title{font-size:7px;letter-spacing:.06em}}
 @media(max-width:540px){.econ-match-intro{padding:11px}.econ-match-intro h3{font-size:16px}.econ-match-actions{display:grid;grid-template-columns:.8fr 1.2fr}.econ-match-reset,.econ-match-submit{padding:10px 8px;font-size:8px}.econ-match-answer>span,.econ-match-question p{font-size:8px}}
+
+
+/* Pos 4 CBPR · one-statement-at-a-time YES / NO stage */
+.cbpr-yesno-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}
+.cbpr-yesno-choice{min-height:92px;padding:16px 12px;border:2px solid #dce7ef;border-radius:15px;background:#fff;display:grid;place-content:center;gap:7px;text-align:center;color:#274b68;box-shadow:0 6px 16px #17456b0b;touch-action:manipulation}
+.cbpr-yesno-choice b{font-size:22px;letter-spacing:.08em}
+.cbpr-yesno-choice span{font-size:9px;line-height:1.45;color:#6c8192}
+.cbpr-yesno-choice.yes{border-color:#b9d9c5;background:#f3faf5}
+.cbpr-yesno-choice.no{border-color:#efc8c4;background:#fff7f6}
+.cbpr-yesno-choice.yes b{color:#21764c}
+.cbpr-yesno-choice.no b{color:#bb4b43}
+.cbpr-yesno-choice:disabled{opacity:.65}
+@media(max-width:540px){.cbpr-yesno-options{gap:8px}.cbpr-yesno-choice{min-height:82px;padding:12px 7px}.cbpr-yesno-choice b{font-size:19px}.cbpr-yesno-choice span{font-size:8px}}
 
 </style>
 </head>
@@ -857,19 +870,26 @@ async function loadQuestion(){
   econMatchRender(data);
   return;
  }
- gameContext.isCbprJigsaw=data.mission_key==='ekonomi'&&Number(data.round_total)===1&&(data.options||[]).some(o=>o.value==='puzzle_selesai');
+ gameContext.isCbprJigsaw=data.mission_key==='ekonomi'&&(data.options||[]).some(o=>o.value==='puzzle_selesai');
  if(gameContext.isCbprJigsaw){
-  $('gameMeta').textContent='Rakit puzzle uang Rp100.000 TE 2016: 16 keping sisi depan dan 16 keping sisi belakang.';
-  $('roundLabel').textContent='PUZZLE VISUAL · 32 KEPING · 16 PER SISI · PENILAIAN FASILITATOR';
+  $('gameMeta').textContent='Tahap 1 dari 2 · Rakit puzzle uang Rp100.000 TE 2016: 16 keping sisi depan dan 16 keping sisi belakang.';
+  $('roundLabel').textContent='TAHAP 1 · PUZZLE VISUAL · 32 KEPING';
   $('questionText').textContent='Susun kepingan gambar hingga sisi depan dan belakang uang Rupiah kembali utuh.';
   cbprRenderPuzzle(data);
   return;
  }
- $('gameMeta').textContent='Tantangan dan materi ditampilkan di layar fasilitator. Diskusikan bersama, lalu kirim jawaban kelompok dari HP ini. Nilai akan diinput fasilitator.';
- $('roundLabel').textContent='RONDE '+data.round_no+' / '+data.round_total+' · PENILAIAN FASILITATOR';
- $('questionText').textContent=data.answer_mode==='multi'?'Pilih semua jawaban yang sesuai':'Pilih satu jawaban terbaik';
+ gameContext.isCbprYesNo=data.mission_key==='ekonomi'&&Number(data.round_no)>1&&(data.options||[]).some(o=>o.value==='yes')&&(data.options||[]).some(o=>o.value==='no');
+ $('gameMeta').textContent=gameContext.isCbprYesNo
+  ?'Tahap 2 dari 2 · Jawab 20 pernyataan CBP Rupiah. Setiap jawaban benar bernilai 5 poin.'
+  :'Tantangan dan materi ditampilkan di layar fasilitator. Diskusikan bersama, lalu kirim jawaban kelompok dari HP ini. Nilai akan diinput fasilitator.';
+ $('roundLabel').textContent=gameContext.isCbprYesNo
+  ?'CBP RUPIAH · PERNYATAAN '+(Number(data.round_no)-1)+' / 20 · 5 POIN'
+  :'RONDE '+data.round_no+' / '+data.round_total+' · PENILAIAN FASILITATOR';
+ $('questionText').textContent=gameContext.isCbprYesNo?(data.prompt||'Baca pernyataan berikut. Pilih YES atau NO.'):(data.answer_mode==='multi'?'Pilih semua jawaban yang sesuai':'Pilih satu jawaban terbaik');
  const result=data.answer_result;
- if(data.answer_mode==='multi'){
+ if(gameContext.isCbprYesNo){
+  $('options').innerHTML='<section class="cbpr-yesno-options">'+data.options.map(o=>'<button type="button" class="cbpr-yesno-choice '+(o.value==='yes'?'yes':'no')+'" data-answer="'+esc(o.value)+'" '+(data.already_answered?'disabled':'')+'><b>'+esc(o.label)+'</b><span>'+(o.value==='yes'?'Pernyataan sesuai materi CBP Rupiah':'Pernyataan tidak sesuai materi CBP Rupiah')+'</span></button>').join('')+'</section>';
+ }else if(data.answer_mode==='multi'){
   $('options').innerHTML='<div class="multi-options">'+data.options.map(o=>'<label class="multi-option"><input type="checkbox" value="'+esc(o.value)+'" '+(data.already_answered?'disabled':'')+'><span>'+esc(o.label)+'</span></label>').join('')+'</div>'+
    (data.already_answered?'':'<button class="btn multi-submit" id="submitMulti" type="button">Kirim jawaban kelompok →</button>');
   const multiSubmit=$('submitMulti');
