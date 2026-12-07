@@ -889,6 +889,7 @@ async function loadQuestion(){
  const result=data.answer_result;
  if(gameContext.isCbprYesNo){
   $('options').innerHTML='<section class="cbpr-yesno-options">'+data.options.map(o=>'<button type="button" class="cbpr-yesno-choice '+(o.value==='yes'?'yes':'no')+'" data-answer="'+esc(o.value)+'" '+(data.already_answered?'disabled':'')+'><b>'+esc(o.label)+'</b><span>'+(o.value==='yes'?'Pernyataan sesuai materi CBP Rupiah':'Pernyataan tidak sesuai materi CBP Rupiah')+'</span></button>').join('')+'</section>';
+  $('options').querySelectorAll('[data-answer]').forEach(btn=>btn.addEventListener('click',()=>submitAnswer(btn.dataset.answer,btn)));
  }else if(data.answer_mode==='multi'){
   $('options').innerHTML='<div class="multi-options">'+data.options.map(o=>'<label class="multi-option"><input type="checkbox" value="'+esc(o.value)+'" '+(data.already_answered?'disabled':'')+'><span>'+esc(o.label)+'</span></label>').join('')+'</div>'+
    (data.already_answered?'':'<button class="btn multi-submit" id="submitMulti" type="button">Kirim jawaban kelompok →</button>');
