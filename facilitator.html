@@ -647,6 +647,8 @@ function showLogin(){$('loginView').classList.remove('hidden');$('dashboard').cl
 function showDashboard(){$('loginView').classList.add('hidden');$('dashboard').classList.remove('hidden');$('logout').classList.remove('hidden');}
 
 const MISSION_LABELS={aris:'Pos 1 · QRIS',peka:'Pos 2 · PEKA',bi:'Pos 3 · Ekonomi Cerdas — Tarik Pasangan',ekonomi:'Pos 4 · CBPR — Puzzle Susun Rupiah',final:'Final Challenge'};
+function stationDisplayLabel(key){return MISSION_LABELS[key]||String(key||'').toUpperCase();}
+
 function populateManagerSelectors(){
  const scoreTeam=$('scoreTeam'),resultsTeam=$('resultsTeam'),resetTeam=$('resetTeamSelect');
  if(!scoreTeam||!resultsTeam||!resetTeam)return;
@@ -769,7 +771,7 @@ function drawAll(){
  $('claimedCount').textContent=data.accounts.filter(x=>x.claimed).length+'/'+data.teams.length;
  const checked=(data.attendance.teams||[]).filter(x=>x.checked_in).length;
  $('attendedCount').textContent=checked+'/'+data.teams.length;
- $('activeStationSummary').textContent=stationKey?stationKey.toUpperCase():'—';
+ $('activeStationSummary').textContent=stationKey?stationDisplayLabel(stationKey):'—';
  $('teamGrid').innerHTML=data.teams.map(t=>{
   const a=data.accounts.find(x=>x.team_id===t.id);
   return '<article class="team-item"><b>TIM '+String(t.team_number).padStart(2,'0')+' · '+esc(t.team_name)+'</b><span>10 orang · '+(a?.claimed?'akun terhubung':'belum login')+'</span><div class="team-actions"><span class="tag '+(a?.claimed?'yes':'')+'">'+(a?.claimed?'AKTIF':'MENUNGGU')+'</span>'+(a?.claimed?'<button class="btn ghost reset-account" data-team="'+t.id+'">Reset perangkat</button>':'')+'</div></article>';
@@ -819,7 +821,7 @@ async function startGame(){
   activeStationId=stationId;stationToken=token;stationKey=key;activeSession=null;activeToken=token;
   sessionStorage.setItem('genbi-active-station',JSON.stringify({stationId,token,key}));
   enterStageMode();
-  $('activeGameLabel').textContent='POS AKTIF · '+key.toUpperCase();
+  $('activeGameLabel').textContent='POS AKTIF · '+stationDisplayLabel(key).toUpperCase();
   $('activeGameTitle').textContent=mission.title;
   $('activeGameMeta').textContent='Tampilkan QR masuk pos. Kelompok akan dikenali otomatis saat memindai.';
   $('gameStatus').textContent='Menunggu scan';
@@ -974,7 +976,7 @@ async function refreshGameStatus(){
  }
  if(!station.active_game_session_id){
   closeArisPaymentModal();activeArisMerchantKey=null;activeSession=null;activeToken=stationToken;
-  $('activeGameLabel').textContent='POS AKTIF · '+stationKey.toUpperCase();
+  $('activeGameLabel').textContent='POS AKTIF · '+stationDisplayLabel(stationKey).toUpperCase();
   $('activeGameTitle').textContent=MISSIONS[stationKey]?.title||stationKey;
   $('roundLine').textContent='MENUNGGU KELOMPOK';
   $('hostQuestion').textContent='Kelompok berikutnya silakan scan QR pos.';
@@ -1072,6 +1074,11 @@ async function advanceGame(){
  if(!activeSession)return;
  const {data:s,error:statusError}=await db.rpc('facilitator_get_game_status',{p_session_id:activeSession});
  if(statusError){toast(statusError.message);return;}
+ const current=(s.answers||[]).find(a=>Number(a.round_no)===Number(s.current_round));
+ if(current&&!current.graded_at){
+  const proceed=confirm('Jawaban ronde '+s.current_round+' sudah masuk, tetapi belum dinilai. Nilai dapat diberikan dari kartu penilaian di layar ini. Lanjut tanpa menilai ronde ini?');
+  if(!proceed)return;
+ }
  const next=Number(s.current_round)<Number(s.round_total)?Number(s.current_round)+1:0;
  const {error}=await db.rpc('facilitator_set_game_round',{p_session_id:activeSession,p_round_no:next});
  if(error){toast(error.message);return;}
@@ -1079,7 +1086,12 @@ async function advanceGame(){
  await loadAll();
 }
 async function closeGameEarly(){
- if(!activeSession||!confirm('Tutup permainan sebelum semua ronde selesai? Skor yang sudah diperoleh tetap tercatat, tetapi pos tidak ditandai selesai.'))return;
+ if(!activeSession)return;
+ const {data:s,error:statusError}=await db.rpc('facilitator_get_game_status',{p_session_id:activeSession});
+ if(statusError){toast(statusError.message);return;}
+ const ungraded=(s.answers||[]).filter(a=>!a.graded_at);
+ const note=ungraded.length?' Ada '+ungraded.length+' ronde yang sudah dijawab tetapi belum dinilai.':'';
+ if(!confirm('Tutup permainan sebelum semua ronde selesai?'+note+' Nilai yang sudah diberikan tetap tercatat; jawaban belum dinilai tetap tersimpan untuk riwayat, tetapi tidak mendapat poin.'))return;
  const {error}=await db.rpc('facilitator_set_game_round',{p_session_id:activeSession,p_round_no:0});
  if(error){toast(error.message);return;}
  await refreshGameStatus();await loadAll();
@@ -1110,7 +1122,7 @@ async function restoreStation(){
   activeStationId=s.stationId;stationToken=s.token;activeToken=s.token;stationKey=s.key;
   $('gameMission').value=s.key;
   enterStageMode();showStageLobby();
-  $('activeGameLabel').textContent='POS AKTIF · '+s.key.toUpperCase();
+  $('activeGameLabel').textContent='POS AKTIF · '+stationDisplayLabel(s.key).toUpperCase();
   $('activeGameTitle').textContent=MISSIONS[s.key]?.title||s.key;
   $('activeGameMeta').textContent='Memulihkan QR dan status kelompok…';
   const url=makeParticipantUrl({station:s.stationId,token:s.token});
