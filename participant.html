@@ -620,7 +620,7 @@ function cbprRenderSide(side,title){
    cbprPieceMarkup(side,piece,cbprPuzzleState.selected?.side===side&&cbprPuzzleState.selected?.piece===piece,false)+'</button>'
  ).join('');
  return '<section class="cbpr-side" data-cbpr-side="'+side+'">'+
-  '<header class="cbpr-side-head"><div><small>'+(side==='front'?'01 · BAGIAN DEPAN':'02 · BAGIAN BELAKANG')+'</small><h3>'+title+'</h3></div><b>'+correct+'/8 tepat</b></header>'+
+  '<header class="cbpr-side-head"><div><small>'+(side==='front'?'01 · BAGIAN DEPAN':'02 · BAGIAN BELAKANG')+'</small><h3>'+title+'</h3></div><b>'+correct+'/16 tepat</b></header>'+
   '<div class="cbpr-board" data-cbpr-board="'+side+'">'+board+'</div>'+
   '<div class="cbpr-tray-head"><b>Potongan '+title.toLowerCase()+'</b><span>'+sideState.order.filter(piece=>!placed.has(piece)).length+' keping tersisa</span></div>'+
   '<div class="cbpr-tray" data-cbpr-tray="'+side+'">'+(tray||'<div class="cbpr-tray-empty">Semua keping sudah ditempatkan.</div>')+'</div>'+
@@ -642,7 +642,7 @@ function cbprRenderPuzzle(data){
  const frontPlaced=cbprPuzzleState.front.placements.filter(x=>x!==null).length,backPlaced=cbprPuzzleState.back.placements.filter(x=>x!==null).length;
  const allPlaced=frontPlaced===CBPR_PIECES_PER_SIDE&&backPlaced===CBPR_PIECES_PER_SIDE;
  $('options').innerHTML='<section class="cbpr-game">'+
-  '<div class="cbpr-game-intro"><div><span class="cbpr-game-kicker">CBPR · RAKIT RUPIAH</span><b>Susun kedua sisi uang sampai utuh.</b><p>Pilih satu keping dari kumpulan potongan, lalu ketuk slot yang menurutmu tepat. Di laptop, keping juga bisa diseret.</p></div><strong>'+(frontPlaced+backPlaced)+'/16<small>keping di papan</small></strong></div>'+
+  '<div class="cbpr-game-intro"><div><span class="cbpr-game-kicker">CBPR · RAKIT RUPIAH</span><b>Susun 16 keping pada tiap sisi uang sampai utuh.</b><p>Pilih satu keping dari kumpulan potongan, lalu ketuk slot yang menurutmu tepat. Di laptop, keping juga bisa diseret.</p></div><strong>'+(frontPlaced+backPlaced)+'/16<small>keping di papan</small></strong></div>'+
   '<details class="cbpr-reference"><summary>Lihat contoh gambar uang utuh</summary><div><figure><figcaption>Sisi depan</figcaption><img src="'+CBPR_FRONT_IMAGE+'" alt="Referensi sisi depan uang Rp100.000 TE 2016"></figure><figure><figcaption>Sisi belakang</figcaption><img src="'+CBPR_BACK_IMAGE+'" alt="Referensi sisi belakang uang Rp100.000 TE 2016"></figure></div></details>'+
   '<div class="cbpr-sides">'+cbprRenderSide('front','Sisi Depan')+cbprRenderSide('back','Sisi Belakang')+'</div>'+
   '<div class="cbpr-game-actions"><button type="button" class="cbpr-reset" data-cbpr-reset '+(cbprPuzzleState.locked?'disabled':'')+'>Acak ulang</button><button type="button" class="cbpr-check" data-cbpr-check '+(!allPlaced||cbprPuzzleState.locked?'disabled':'')+'>Periksa susunan & selesaikan →</button></div>'+
@@ -807,7 +807,10 @@ function bindEconomiMatchEvents(){
    econMatchState.selected=econMatchState.selected===value?null:value;
    econMatchRender(econMatchState.data);return;
   }
-  if(target&&econMatchState.selected){econMatchAssign(target.dataset.econTarget,econMatchState.selected);}
+  if(target&&econMatchState.selected){econMatchAssign(target.dataset.econTarget,econMatchState.selected);return;}
+  if(target&&!econMatchState.selected&&econMatchState.pairs[target.dataset.econTarget]){
+   delete econMatchState.pairs[target.dataset.econTarget];econMatchSave();econMatchRender(econMatchState.data);
+  }
  });
  root.addEventListener('dragstart',e=>{
   const answer=e.target.closest('[data-econ-answer]');
