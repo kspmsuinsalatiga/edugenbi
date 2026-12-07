@@ -331,6 +331,11 @@ body.aris-menu-open{overflow:hidden}
 .econ-pair-review .match-good{color:#17754d;font-weight:900}.econ-pair-review .match-bad{color:#b34f45;font-weight:900}
 @media(max-width:650px){.econ-host-columns{grid-template-columns:1fr;max-height:45vh}.round-review-actions{display:grid;grid-template-columns:1fr 1fr}.round-review-actions label{grid-column:1/-1}.round-review-actions input{width:100%}}
 
+
+.cbpr-host-yesno{margin-top:12px;padding:22px;border:1px solid #dce7ef;border-radius:16px;background:linear-gradient(135deg,#f4f9fc,#fff);text-align:center}
+.cbpr-host-yesno small{display:block;color:#1d638f;font-size:9px;font-weight:950;letter-spacing:.16em}
+.cbpr-host-yesno strong{display:block;color:#173f5d;font-size:clamp(28px,4vw,46px);letter-spacing:.08em;margin:7px 0}
+.cbpr-host-yesno p{margin:0;color:#71879a;font-size:10px}
 </style>
 </head>
 <body>
@@ -523,9 +528,30 @@ const MISSIONS={
   {prompt:'Jika menerima pesan yang mengatasnamakan BI atau penyelenggara pembayaran lalu meminta OTP, PIN, atau password, apa tindakan paling aman?',options:[{label:'Mengirim kode agar akun segera pulih',value:'A'},{label:'Mengeklik tautan dan mengisi data agar tidak diblokir',value:'B'},{label:'Jangan bagikan kode/data, jangan klik tautan, dan verifikasi melalui kanal resmi yang dicari sendiri',value:'C'}],answer:'C',points:25,explanation:'Jawaban benar: C. Jangan pernah membagikan OTP, PIN, atau password. Hentikan interaksi dan verifikasi melalui kanal resmi BI atau penyelenggara pembayaran yang dicari secara mandiri.'},
   {prompt:'Jika mengalami kendala transaksi dan pengaduan kepada penyelenggara belum menyelesaikan masalah, apa langkah berikutnya?',options:[{label:'Membalas chat yang mencurigakan dan mengirimkan data agar dibantu',value:'A'},{label:'Mengajukan pengaduan melalui kanal resmi Bank Indonesia; BI memfasilitasi penyelesaian dan bila belum selesai dapat dilanjutkan melalui LAPS-SK',value:'B'},{label:'Menyebarkan nomor rekening dan bukti transaksi ke media sosial',value:'C'}],answer:'B',points:25,explanation:'Jawaban benar: B. Jalur pengaduan dimulai dari penyelenggara jasa pembayaran. Jika belum puas atau masalah belum selesai, konsumen dapat mengajukan pengaduan melalui kanal resmi Bank Indonesia. Jika belum terselesaikan, tersedia jalur LAPS-SK.'}
  ]},
- ekonomi:{title:'CBPR · Cinta, Bangga, Paham Rupiah · Puzzle Susun Uang',questions:[
-  {prompt:'PUZZLE SUSUN RUPIAH · Susun 8 keping sisi depan dan 8 keping sisi belakang uang Rp100.000 TE 2016 ke posisi yang tepat. Pilih satu keping, lalu ketuk slot tujuan. Keping juga bisa diseret ke slot. Selesaikan kedua sisi sampai gambar uang utuh.',options:[{label:'Puzzle tersusun lengkap',value:'puzzle_selesai'},{label:'Puzzle belum selesai',value:'belum_selesai'}],answer:'puzzle_selesai',points:100,explanation:'Kedua sisi uang Rp100.000 berhasil disusun. Ingat unsur desainnya: Soekarno–Mohammad Hatta pada bagian depan serta Tari Topeng Betawi, Raja Ampat, dan Anggrek Bulan pada bagian belakang.'}
+ ekonomi:{title:'CBPR · Cinta, Bangga, Paham Rupiah · Puzzle & Yes/No',questions:[
+  {prompt:'PUZZLE SUSUN RUPIAH · Susun 16 keping sisi depan dan 16 keping sisi belakang uang Rp100.000 TE 2016 ke posisi yang tepat. Pilih satu keping, lalu ketuk slot tujuan. Keping juga bisa diseret. Selesaikan kedua sisi sampai gambar uang utuh.',options:[{label:'Puzzle tersusun lengkap',value:'puzzle_selesai'},{label:'Puzzle belum selesai',value:'belum_selesai'}],answer:'puzzle_selesai',points:0,explanation:'Kedua sisi uang Rp100.000 berhasil disusun. Unsur desainnya meliputi Soekarno–Mohammad Hatta pada bagian depan serta Tari Topeng Betawi, Raja Ampat, dan Anggrek Bulan pada bagian belakang.'},
+  {prompt:"Cinta, Bangga, Paham (CBP) Rupiah adalah kampanye dari Bank Indonesia.",options:[{label:'YES',value:'yes'},{label:'NO',value:'no'}],answer:'yes',points:5,explanation:"CBP Rupiah adalah kampanye dari Bank Indonesia."},
+  {prompt:"Bangga Rupiah berarti membolehkan mata uang asing menjadi alat pembayaran utama di dalam negeri.",options:[{label:'YES',value:'yes'},{label:'NO',value:'no'}],answer:'no',points:5,explanation:"Bangga Rupiah memandang Rupiah sebagai satu-satunya alat pembayaran yang sah di NKRI."},
+  {prompt:"Kampanye CBP Rupiah memiliki tiga pilar utama, yaitu Cinta, Bangga, dan Paham.",options:[{label:'YES',value:'yes'},{label:'NO',value:'no'}],answer:'yes',points:5,explanation:"Tiga pilar CBP Rupiah adalah Cinta Rupiah, Bangga Rupiah, dan Paham Rupiah."},
+  {prompt:"Paham Rupiah berarti tidak perlu memahami fungsi Rupiah, yang penting uangnya dibelanjakan.",options:[{label:'YES',value:'yes'},{label:'NO',value:'no'}],answer:'no',points:5,explanation:"Paham Rupiah berarti memahami fungsi Rupiah dalam perekonomian dan menggunakannya secara bijak."},
+  {prompt:"Cinta Rupiah berarti mengenali ciri keaslian uang dan merawatnya agar tetap rapi serta awet.",options:[{label:'YES',value:'yes'},{label:'NO',value:'no'}],answer:'yes',points:5,explanation:"Cinta Rupiah mencakup mengenali ciri keaslian uang dan merawat uang."},
+  {prompt:"Kampanye CBP Rupiah diluncurkan oleh Otoritas Jasa Keuangan (OJK).",options:[{label:'YES',value:'yes'},{label:'NO',value:'no'}],answer:'no',points:5,explanation:"Kampanye CBP Rupiah berasal dari Bank Indonesia, bukan OJK."},
+  {prompt:"Berbelanja sesuai kebutuhan dan mengutamakan produk dalam negeri adalah contoh Paham Rupiah.",options:[{label:'YES',value:'yes'},{label:'NO',value:'no'}],answer:'yes',points:5,explanation:"Penggunaan Rupiah secara bijak mencakup berbelanja sesuai kebutuhan dan mengutamakan produk dalam negeri."},
+  {prompt:"3D untuk mengecek keaslian uang adalah Dilihat, Dihitung, dan Dicium.",options:[{label:'YES',value:'yes'},{label:'NO',value:'no'}],answer:'no',points:5,explanation:"3D yang benar adalah Dilihat, Diraba, dan Diterawang."},
+  {prompt:"Tujuan CBP Rupiah adalah menanamkan kebiasaan baik dan pemahaman menyeluruh tentang uang Rupiah di masyarakat.",options:[{label:'YES',value:'yes'},{label:'NO',value:'no'}],answer:'yes',points:5,explanation:"Itulah tujuan kampanye CBP Rupiah."},
+  {prompt:"Rupiah hanyalah alat tukar biasa dan tidak memiliki makna sebagai simbol kedaulatan negara.",options:[{label:'YES',value:'yes'},{label:'NO',value:'no'}],answer:'no',points:5,explanation:"Rupiah dipandang sebagai simbol kedaulatan negara dan pemersatu bangsa."},
+  {prompt:"5J terdiri dari: Jangan Dilipat, Jangan Dicoret, Jangan Diremas, Jangan Dibasahi, dan Jangan Distapler.",options:[{label:'YES',value:'yes'},{label:'NO',value:'no'}],answer:'yes',points:5,explanation:"Itulah lima larangan dalam 5J."},
+  {prompt:"Kampanye CBP Rupiah memiliki empat pilar utama.",options:[{label:'YES',value:'yes'},{label:'NO',value:'no'}],answer:'no',points:5,explanation:"Pilar CBP Rupiah ada tiga: Cinta, Bangga, dan Paham."},
+  {prompt:"Bangga Rupiah berarti memandang Rupiah sebagai satu-satunya alat pembayaran yang sah di NKRI.",options:[{label:'YES',value:'yes'},{label:'NO',value:'no'}],answer:'yes',points:5,explanation:"Rupiah adalah satu-satunya alat pembayaran yang sah di NKRI."},
+  {prompt:"“Jangan Dihitung” termasuk salah satu dari 5J dalam merawat Rupiah.",options:[{label:'YES',value:'yes'},{label:'NO',value:'no'}],answer:'no',points:5,explanation:"Menghitung uang tidak dilarang. Lima larangan 5J adalah dilipat, dicoret, diremas, dibasahi, dan distapler."},
+  {prompt:"Rupiah dipandang sebagai simbol kedaulatan negara dan pemersatu bangsa.",options:[{label:'YES',value:'yes'},{label:'NO',value:'no'}],answer:'yes',points:5,explanation:"Ini adalah inti dari pilar Bangga Rupiah."},
+  {prompt:"Paham Rupiah berarti berbelanja sebanyak-banyaknya dan mengutamakan produk luar negeri.",options:[{label:'YES',value:'yes'},{label:'NO',value:'no'}],answer:'no',points:5,explanation:"Paham Rupiah berarti berbelanja sesuai kebutuhan, mengutamakan produk dalam negeri, berhemat, dan berinvestasi."},
+  {prompt:"3D untuk mengecek keaslian uang adalah Dilihat, Diraba, dan Diterawang.",options:[{label:'YES',value:'yes'},{label:'NO',value:'no'}],answer:'yes',points:5,explanation:"3D adalah cara mengecek keaslian uang Rupiah."},
+  {prompt:"Cinta Rupiah berarti menyimpan uang sebanyak-banyaknya tanpa perlu merawat fisiknya.",options:[{label:'YES',value:'yes'},{label:'NO',value:'no'}],answer:'no',points:5,explanation:"Cinta Rupiah justru menekankan perawatan agar uang tetap rapi dan awet, melalui 5J dan pengecekan 3D."},
+  {prompt:"Paham Rupiah berarti memahami fungsi Rupiah dalam perekonomian dan menggunakannya secara bijak.",options:[{label:'YES',value:'yes'},{label:'NO',value:'no'}],answer:'yes',points:5,explanation:"Itulah inti pilar Paham Rupiah."},
+  {prompt:"Tujuan CBP Rupiah hanyalah mempromosikan desain uang baru, tanpa membahas kebiasaan merawat uang.",options:[{label:'YES',value:'yes'},{label:'NO',value:'no'}],answer:'no',points:5,explanation:"CBP Rupiah bertujuan menanamkan kebiasaan baik, termasuk merawat uang, dan pemahaman menyeluruh tentang Rupiah."}
  ]},
+
  bi:{title:'EKONOMI CERDAS · Tarik Pasangan Ekonomi',questions:[{
   prompt:'EKONOMI CERDAS · Tarik 10 kartu jawaban ke pertanyaan yang tepat. Tersedia 12 kartu jawaban: 10 pasangan benar dan 2 pengecoh. Setiap kartu hanya boleh dipakai satu kali.',
   answer_mode:'matching',
@@ -912,6 +938,7 @@ function renderRoundReview(s){
   const submitted=isMatching
    ?formatMatchingPairs(a.answer,a.correct_answer,a.media,a.options)
    :'<p class="round-review-answer"><b>Jawaban kelompok:</b> '+esc(answerLabel(a.answer,a.options,s.mission_key))+'</p>';
+  if(max===0)return '<article class="round-review-card"><header><div><b>Ronde '+Number(a.round_no)+' · Tugas pembuka selesai</b><span class="tag yes">TERCATAT</span></div><small>Tidak berbobot poin</small></header><p class="round-review-prompt">'+esc(a.prompt||'Puzzle CBPR')+'</p>'+submitted+'</article>';
   return '<article class="round-review-card"><header><div><b>Ronde '+Number(a.round_no)+' · '+(graded?'Sudah dinilai':'Jawaban baru masuk')+'</b><span class="tag '+(graded?'yes':'')+'">'+(graded?'DINILAI':'MENUNGGU PENILAIAN')+'</span></div><small>Maks. '+max+' poin</small></header>'+
    '<p class="round-review-prompt">'+esc(a.prompt||'Tantangan')+'</p>'+
    (isMatching?'<div class="econ-pairs-review">'+submitted+'</div>':submitted)+
@@ -1022,24 +1049,24 @@ async function refreshGameStatus(){
   $('hostMedia').innerHTML=buildEconomiHostMatch(q,answerRow);
   $('roundLine').textContent=answerRow?'PASANGAN TERKIRIM · SIAP DINILAI':'10 PERTANYAAN · 12 KARTU JAWABAN';
  }else if(stationKey==='ekonomi'){
-  const isJigsawSession=Number(s.round_total)===1&&(q?.options||[]).some(o=>o.value==='puzzle_selesai');
-  if(isJigsawSession){
+  const isJigsawRound=(q?.options||[]).some(o=>o.value==='puzzle_selesai');
+  const answerRow=(s.answers||[]).find(a=>Number(a.round_no)===Number(s.current_round));
+  if(isJigsawRound){
    $('hostMedia').classList.add('cbpr-host-grid');
-   const answerRow=(s.answers||[]).find(a=>Number(a.round_no)===Number(s.current_round));
    $('hostQuestion').textContent=q?.prompt||'Puzzle selesai. Periksa kedua sisi Rupiah.';
-   $('hostAnswer').textContent=currentAnswered&&answerRow
-    ?'✓ Puzzle susun telah diselesaikan. Nilai akhir tetap diinput fasilitator.'
-    :'Kelompok menyusun 16 keping gambar dari HP: 8 keping sisi depan dan 8 keping sisi belakang.';
+   $('hostAnswer').textContent=currentAnswered&&answerRow?'✓ Puzzle susun telah diselesaikan. Lanjutkan ke 20 pernyataan YES / NO.':'Kelompok menyusun 16 keping sisi depan dan 16 keping sisi belakang dari HP perwakilan.';
    $('hostOptions').innerHTML='';
    $('hostMedia').classList.remove('peka-media-grid');
    $('hostMedia').innerHTML=buildCbprPuzzle(s);
-   $('roundLine').textContent=currentAnswered?'PUZZLE SELESAI · 32 KEPING':'PUZZLE SUSUN · 32 KEPING';
+   $('roundLine').textContent=currentAnswered?'TAHAP 1 SELESAI · PUZZLE 32 KEPING':'TAHAP 1 · PUZZLE 32 KEPING';
   }else{
    $('hostMedia').classList.remove('cbpr-host-grid','peka-media-grid');
-   $('hostQuestion').textContent=q?.prompt||'Sesi CBPR versi sebelumnya.';
-   $('hostAnswer').textContent=currentAnswered&&q?'Jawaban ronde lama sudah tercatat. Fasilitator dapat membuka ronde berikutnya.':'Sesi ini dibuat sebelum pembaruan puzzle susun. Selesaikan sesi lama ini terlebih dahulu.';
-   $('hostOptions').innerHTML=(q?.options||[]).map((o,i)=>'<div class="game-option"><strong>'+String.fromCharCode(65+i)+'.</strong>'+esc(o.label)+'</div>').join('');
-   $('hostMedia').innerHTML='';
+   const statementNo=Number(s.current_round)-1;
+   $('hostQuestion').textContent=q?.prompt||'Pernyataan CBP Rupiah.';
+   $('hostAnswer').textContent=currentAnswered&&answerRow?'Jawaban kelompok: '+answerLabel(answerRow.answer,q?.options,s.mission_key)+' · Kunci: '+answerLabel(q?.correct_answer,q?.options,s.mission_key):'Menunggu kelompok memilih YES atau NO dari HP perwakilan.';
+   $('hostOptions').innerHTML=(q?.options||[]).map(o=>'<div class="game-option"><strong>'+esc(o.label)+'</strong><span> · '+esc(o.value==='yes'?'Sesuai materi':'Tidak sesuai materi')+'</span></div>').join('');
+   $('hostMedia').innerHTML='<section class="cbpr-host-yesno"><small>CBP RUPIAH · PERNYATAAN '+statementNo+' / 20</small><strong>YES&nbsp; / &nbsp;NO</strong><p>Jawab pernyataan yang tampil di HP peserta. Setiap jawaban benar bernilai 5 poin.</p></section>';
+   $('roundLine').textContent='PERNYATAAN '+statementNo+' / 20 · '+(currentAnswered?'JAWABAN MASUK':'MENUNGGU YES / NO');
   }
  }else{
   $('hostQuestion').textContent=q?.prompt||'Semua ronde telah diproses.';
@@ -1075,7 +1102,7 @@ async function advanceGame(){
  const {data:s,error:statusError}=await db.rpc('facilitator_get_game_status',{p_session_id:activeSession});
  if(statusError){toast(statusError.message);return;}
  const current=(s.answers||[]).find(a=>Number(a.round_no)===Number(s.current_round));
- if(current&&!current.graded_at){
+ if(current&&!current.graded_at&&Number(current.max_points||0)>0){
   const proceed=confirm('Jawaban ronde '+s.current_round+' sudah masuk, tetapi belum dinilai. Nilai dapat diberikan dari kartu penilaian di layar ini. Lanjut tanpa menilai ronde ini?');
   if(!proceed)return;
  }
@@ -1089,7 +1116,7 @@ async function closeGameEarly(){
  if(!activeSession)return;
  const {data:s,error:statusError}=await db.rpc('facilitator_get_game_status',{p_session_id:activeSession});
  if(statusError){toast(statusError.message);return;}
- const ungraded=(s.answers||[]).filter(a=>!a.graded_at);
+ const ungraded=(s.answers||[]).filter(a=>!a.graded_at&&Number(a.max_points||0)>0);
  const note=ungraded.length?' Ada '+ungraded.length+' ronde yang sudah dijawab tetapi belum dinilai.':'';
  if(!confirm('Tutup permainan sebelum semua ronde selesai?'+note+' Nilai yang sudah diberikan tetap tercatat; jawaban belum dinilai tetap tersimpan untuk riwayat, tetapi tidak mendapat poin.'))return;
  const {error}=await db.rpc('facilitator_set_game_round',{p_session_id:activeSession,p_round_no:0});
