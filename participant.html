@@ -460,7 +460,7 @@ let cbprPuzzleState=null;
 let econMatchState=null;
 
 
-let db=null,account=null,userId=null,scoreChannel=null,scanner=null,gameContext=null,attendanceChecked=false,pendingUrl=null,currentTab='home';
+let db=null,account=null,userId=null,scoreChannel=null,scanner=null,gameContext=null,attendanceChecked=false,pendingUrl=null,currentTab='home',cbprRoundPollTimer=null,cbprRoundPollBusy=false;
 const $=id=>document.getElementById(id);
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(msg){const n=$('toast');n.textContent=msg;n.classList.remove('hidden');clearTimeout(toast.timer);toast.timer=setTimeout(()=>n.classList.add('hidden'),2800);}
@@ -566,7 +566,7 @@ async function handleScannedUrl(value){
   if(changedSession)persistArisCart();
   toast(joined.status==='already_joined'?'Kembali ke sesi kelompok.':'Pos berhasil dimasuki: '+joined.team_name+'.');
   cleanUrl();$('scoreView').classList.add('hidden');$('gameView').classList.remove('hidden');
-  await loadQuestion();return;
+  await loadQuestion();if(joined.mission_key==='ekonomi')startCbprRoundPolling();return;
  }
  if(scan.type==='payment'){
   const merchant=ARIS_QR_MERCHANTS[scan.merchantKey];
@@ -633,7 +633,7 @@ function cbprRenderSide(side,title){
    cbprPieceMarkup(side,piece,cbprPuzzleState.selected?.side===side&&cbprPuzzleState.selected?.piece===piece,false)+'</button>'
  ).join('');
  return '<section class="cbpr-side" data-cbpr-side="'+side+'">'+
-  '<header class="cbpr-side-head"><div><small>'+(side==='front'?'01 · BAGIAN DEPAN':'02 · BAGIAN BELAKANG')+'</small><h3>'+title+'</h3></div><b>'+correct+'/16 tepat</b></header>'+
+  '<header class="cbpr-side-head"><div><small>'+(side==='front'?'01 · BAGIAN DEPAN':'02 · BAGIAN BELAKANG')+'</small><h3>'+title+'</h3></div></header>'+
   '<div class="cbpr-board" data-cbpr-board="'+side+'">'+board+'</div>'+
   '<div class="cbpr-tray-head"><b>Potongan '+title.toLowerCase()+'</b><span>'+sideState.order.filter(piece=>!placed.has(piece)).length+' keping tersisa</span></div>'+
   '<div class="cbpr-tray" data-cbpr-tray="'+side+'">'+(tray||'<div class="cbpr-tray-empty">Semua keping sudah ditempatkan.</div>')+'</div>'+
@@ -661,8 +661,8 @@ function cbprRenderPuzzle(data){
   '<div class="cbpr-game-actions"><button type="button" class="cbpr-reset" data-cbpr-reset '+(cbprPuzzleState.locked?'disabled':'')+'>Acak ulang</button><button type="button" class="cbpr-check" data-cbpr-check '+(!allPlaced||cbprPuzzleState.locked?'disabled':'')+'>Periksa susunan & selesaikan →</button></div>'+
   '<p class="cbpr-credit">Gambar uang TE 2016: Runge66/Wikimedia Commons, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:2016_100000_a.jpg" target="_blank" rel="noopener">sisi depan</a> · <a href="https://commons.wikimedia.org/wiki/File:2016_100000_b.jpg" target="_blank" rel="noopener">sisi belakang</a>.</p>'+
   '</section>';
- $('answerResult').innerHTML=data.already_answered?'<div class="result">✅ Puzzle kelompok sudah selesai dan tercatat. Nilai akhir tetap ditetapkan oleh fasilitator.</div>':'<div class="note">Target: 16 keping sisi depan + 16 keping sisi belakang. Setiap papan tetap selebar gambar uang agar potongan mudah dilihat.</div>';
- const next=$('reloadQuestion');next.dataset.sessionClosed='false';next.textContent='Jawaban Selanjutnya →';next.disabled=false;next.classList.toggle('hidden',!data.already_answered);
+ $('answerResult').innerHTML=data.already_answered?'<div class="note">Puzzle sudah dikirim. Menunggu fasilitator memasukkan nilai 0–100. Babak Yes/No akan terbuka otomatis setelah nilai disimpan.</div>':'<div class="note">Target: 16 keping sisi depan + 16 keping sisi belakang. Susun kedua sisi hingga utuh, lalu kirim hasilnya ke fasilitator.</div>';
+ const next=$('reloadQuestion');next.dataset.sessionClosed='false';next.textContent='Jawaban Selanjutnya →';next.disabled=false;next.classList.toggle('hidden',!data.already_answered||data.mission_key==='ekonomi');
 }
 function cbprSelectPiece(side,piece){
  if(!cbprPuzzleState||cbprPuzzleState.locked)return;
@@ -904,12 +904,41 @@ async function loadQuestion(){
   $('options').innerHTML=data.options.map((o,i)=>'<button class="option" data-answer="'+esc(o.value)+'" '+(data.already_answered?'disabled':'')+'><span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(o.label)+'</span></button>').join('');
   $('options').querySelectorAll('[data-answer]').forEach(btn=>btn.addEventListener('click',()=>submitAnswer(btn.dataset.answer,btn)));
  }
- $('answerResult').innerHTML=data.already_answered
-  ?'<div class="result '+(result?.correct?'':'bad')+'">'+(result?.correct?'✅ Jawaban kelompok benar.':'Jawaban kelompok sudah tercatat.')+' Nilai pos akan ditentukan oleh fasilitator. Tekan “Jawaban Selanjutnya” untuk memeriksa ronde berikutnya.</div>'
-  :'<div class="note">Lihat instruksi dan materi tantangan di layar fasilitator. Satu jawaban diterima untuk setiap kelompok pada ronde ini.</div>';
+ $('answerResult').innerHTML=gameContext.isCbprYesNo
+  ?(data.already_answered?'<div class="note">Jawaban tersimpan. Menunggu fasilitator memasukkan nilai; pernyataan berikutnya akan muncul otomatis.</div>':'<div class="note">Baca pernyataan lalu pilih YES atau NO. Setelah jawaban dinilai fasilitator, pernyataan berikutnya akan terbuka otomatis.</div>')
+  :(data.already_answered?'<div class="result '+(result?.correct?'':'bad')+'">'+(result?.correct?'✅ Jawaban kelompok benar.':'Jawaban kelompok sudah tercatat.')+' Nilai pos akan ditentukan oleh fasilitator. Tekan “Jawaban Selanjutnya” untuk memeriksa ronde berikutnya.</div>':'<div class="note">Lihat instruksi dan materi tantangan di layar fasilitator. Satu jawaban diterima untuk setiap kelompok pada ronde ini.</div>');
  const next=$('reloadQuestion');
  next.dataset.sessionClosed='false';next.textContent='Jawaban Selanjutnya →';next.disabled=false;
- next.classList.toggle('hidden',!data.already_answered);
+ next.classList.toggle('hidden',!data.already_answered||data.mission_key==='ekonomi');
+}
+function stopCbprRoundPolling(){
+ if(cbprRoundPollTimer){clearInterval(cbprRoundPollTimer);cbprRoundPollTimer=null;}
+ cbprRoundPollBusy=false;
+}
+function startCbprRoundPolling(){
+ stopCbprRoundPolling();
+ cbprRoundPollTimer=setInterval(async()=>{
+  if(cbprRoundPollBusy||!gameContext||gameContext.missionKey!=='ekonomi'||$('gameView').classList.contains('hidden'))return;
+  cbprRoundPollBusy=true;
+  try{
+   const oldRound=Number(gameContext.roundNo||0);
+   const {data,error}=await db.rpc('participant_get_game_question',{p_session_id:gameContext.sessionId,p_access_token:gameContext.token});
+   if(error){
+    if(String(error.message||'').includes('Sesi permainan sudah ditutup fasilitator')){
+     stopCbprRoundPolling();gameContext=null;
+     $('gameView').classList.add('hidden');$('scoreView').classList.remove('hidden');showTab('home');
+     await loadScoreboard();toast('Pos 4 selesai. Nilai akhir kelompok sudah diperbarui.');
+    }
+    return;
+   }
+   if(Number(data.round_no)>oldRound){
+    await loadQuestion();
+    if(Number(data.round_no)===2)toast('Nilai puzzle tersimpan. Babak Yes/No dimulai otomatis.');
+    else toast('Pernyataan Yes/No berikutnya sudah dibuka.');
+   }
+  }catch(e){console.warn('Sinkronisasi ronde Pos 4:',e.message||e);}
+  finally{cbprRoundPollBusy=false;}
+ },1600);
 }
 async function checkNextQuestion(){
  const btn=$('reloadQuestion');
@@ -1081,10 +1110,13 @@ async function submitAnswer(answer,button){
    $('answerResult').innerHTML='<div class="result">✅ 10 pasangan jawaban sudah dikirim ke fasilitator. Nilai akan ditentukan berdasarkan jumlah pasangan yang benar.</div>';
    $('options').querySelectorAll('button').forEach(x=>x.disabled=true);
   }else if(gameContext.isCbprJigsaw){
-   if(data.correct&&cbprPuzzleState){cbprPuzzleState.locked=true;cbprSavePuzzle();}
-   $('answerResult').innerHTML='<div class="result '+(data.correct?'':'bad')+'">'+(data.correct?'🎉 Puzzle berhasil disusun!':'Hasil puzzle sudah tercatat.')+'<br>Nilai akhir tetap ditentukan dan diinput oleh fasilitator.</div>';
-   $('options').querySelectorAll('button').forEach(x=>x.disabled=true);
-  }else{
+    if(cbprPuzzleState){cbprPuzzleState.locked=true;cbprSavePuzzle();}
+    $('answerResult').innerHTML='<div class="note">Puzzle berhasil dikirim ke fasilitator. Setelah nilai puzzle dimasukkan, layar ini akan otomatis beralih ke babak Yes/No.</div>';
+    $('options').querySelectorAll('button').forEach(x=>x.disabled=true);
+   }else if(gameContext.isCbprYesNo){
+    $('answerResult').innerHTML='<div class="note">Jawaban tersimpan. Menunggu fasilitator memasukkan nilai; pernyataan berikutnya akan terbuka otomatis.</div>';
+    $('options').querySelectorAll('button,input').forEach(x=>x.disabled=true);
+   }else{
    $('answerResult').innerHTML='<div class="result '+(data.correct?'':'bad')+'">'+(data.correct?'✅ Jawaban benar!':'Jawaban sudah tersimpan.')+'<br>Nilai pos akan ditentukan oleh fasilitator.<br>'+esc(data.explanation||'')+'</div>';
    $('options').querySelectorAll('button,input').forEach(x=>x.disabled=true);
   }
@@ -1181,7 +1213,7 @@ $('scanMain').addEventListener('click',()=>startScanner('game'));
 $('closeScanner').addEventListener('click',stopScanner);
 $('tabHome').addEventListener('click',()=>showTab('home'));
 $('tabLeaderboard').addEventListener('click',()=>showTab('leaderboard'));
-$('backScore').addEventListener('click',()=>{$('gameView').classList.add('hidden');$('scoreView').classList.remove('hidden');showTab('home');gameContext=null;loadScoreboard();});
+$('backScore').addEventListener('click',()=>{stopCbprRoundPolling();$('gameView').classList.add('hidden');$('scoreView').classList.remove('hidden');showTab('home');gameContext=null;loadScoreboard();});
 $('reloadQuestion').addEventListener('click',()=>checkNextQuestion());
 $('refreshScore').addEventListener('click',()=>loadScoreboard().then(()=>toast('Skor diperbarui.')).catch(e=>toast(e.message)));
 document.addEventListener('DOMContentLoaded',init,{once:true});
