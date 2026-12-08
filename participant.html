@@ -623,7 +623,6 @@ function cbprPieceMarkup(side,piece,selected,insideBoard){
 }
 function cbprRenderSide(side,title){
  const sideState=cbprPuzzleState[side],placed=new Set(sideState.placements.filter(x=>x!==null));
- const correct=sideState.placements.filter((piece,slot)=>piece===slot).length;
  const board=sideState.placements.map((piece,slot)=>
   '<button class="cbpr-slot '+(piece===null?'empty':'filled')+'" type="button" data-cbpr-slot="'+side+':'+slot+'" aria-label="Slot '+(slot+1)+' sisi '+title+'">'+
   (piece===null?'<span class="cbpr-slot-mark">+</span>':cbprPieceMarkup(side,piece,cbprPuzzleState.selected?.side===side&&cbprPuzzleState.selected?.piece===piece,true))+'</button>'
@@ -691,8 +690,8 @@ function cbprResetPuzzle(){
 async function cbprCheckPuzzle(button){
  if(!cbprPuzzleState||cbprPuzzleState.locked)return;
  const front=cbprPuzzleState.front.placements,back=cbprPuzzleState.back.placements;
- const errors=front.filter((piece,slot)=>piece!==slot).length+back.filter((piece,slot)=>piece!==slot).length;
- if(errors){$('answerResult').innerHTML='<div class="result bad">Masih ada '+errors+' keping yang belum berada di posisi tepat. Atur ulang sampai kedua gambar tersusun utuh.</div>';return;}
+ const complete=front.every((piece,slot)=>piece===slot)&&back.every((piece,slot)=>piece===slot);
+ if(!complete){$('answerResult').innerHTML='<div class="note">Susunan belum sesuai. Periksa kembali posisi keping pada kedua sisi uang, lalu coba lagi.</div>';return;}
  button.disabled=true;button.textContent='Menyimpan hasil puzzle…';await submitAnswer('puzzle_selesai',button);
 }
 function bindCbprPuzzleEvents(){
