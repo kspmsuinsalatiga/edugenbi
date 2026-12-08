@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10243c">
-<title>GENBI MISSION — Game Master</title>
-<meta name="description" content="Game master GENBI MISSION untuk mengelola kehadiran kelompok, QR game, ronde, dan poin resmi.">
+<title>GENBI MISSION — Portal Fasilitator</title>
+<meta name="description" content="Portal fasilitator GENBI MISSION untuk mengelola kelompok, QR kehadiran, empat pos, penilaian, dan papan peringkat.">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./qrcode.js?v=20261124"></script>
 <style>
@@ -337,28 +337,31 @@ body.aris-menu-open{overflow:hidden}
 .cbpr-host-yesno strong{display:block;color:#173f5d;font-size:clamp(28px,4vw,46px);letter-spacing:.08em;margin:7px 0}
 .cbpr-host-yesno p{margin:0;color:#71879a;font-size:10px}
 </style>
+  <link rel="stylesheet" href="./genbi-ui.css?v=20261208">
 </head>
 <body>
-<header class="top"><div class="brand"><div class="mark">G</div><div><b>GENBI MISSION</b><small>GENERASI BARU INDONESIA · GAME MASTER</small></div></div><nav class="nav"><a href="./">Menu utama</a><a href="./participant.html">Halaman kelompok</a><button id="logout" class="hidden">Keluar</button></nav></header>
-<section class="login-wrap" id="loginView"><div class="login"><div class="eyebrow">AUTHORIZED FACILITATOR ONLY</div><h1>Game Master Console</h1><p>Masuk menggunakan akun fasilitator. Dari sini fasilitator mengatur check-in kelompok, menayangkan QR game, membuka ronde, memeriksa jawaban, dan memastikan poin masuk ke scoreboard tim.</p><form id="loginForm"><div class="field"><label for="email">EMAIL FASILITATOR</label><input id="email" type="email" value="genbiedu@gmail.com" readonly required></div><div class="field"><label for="password">PASSWORD</label><input id="password" type="password" placeholder="Password akun fasilitator" required></div><button class="btn" id="loginBtn" style="width:100%;padding:13px">Masuk ke Game Master →</button></form><div id="loginNotice" class="notice">Akses hanya diberikan kepada akun fasilitator yang diizinkan.</div></div></section>
+<header class="top"><div class="brand"><div class="mark">G</div><div><b>GENBI MISSION</b><small>GENERASI BARU INDONESIA · PORTAL FASILITATOR</small></div></div><nav class="nav"><a href="./">Menu utama</a><a href="./participant.html">Portal peserta</a><button id="logout" class="hidden">Keluar</button></nav></header>
+<section class="login-wrap" id="loginView"><div class="login"><div class="eyebrow">AKSES KHUSUS FASILITATOR</div><h1>Masuk Fasilitator</h1><p>Masuk menggunakan akun fasilitator. Dari sini fasilitator mengatur check-in kelompok, menayangkan QR game, membuka ronde, memeriksa jawaban, dan memastikan poin masuk ke scoreboard tim.</p><form id="loginForm"><div class="field"><label for="email">EMAIL FASILITATOR</label><input id="email" type="email" value="genbiedu@gmail.com" readonly required></div><div class="field"><label for="password">PASSWORD</label><input id="password" type="password" placeholder="Password akun fasilitator" required></div><button class="btn" id="loginBtn" style="width:100%;padding:13px">Masuk ke ruang kendali →</button></form><div id="loginNotice" class="notice">Akses hanya diberikan kepada akun fasilitator yang diizinkan.</div></div></section>
 <main id="dashboard" class="wrap hidden">
- <div class="head"><div><div class="eyebrow">GENBI MISSION · 80 PESERTA / 8 KELOMPOK</div><h1>Game Master Control Room</h1><p>Kelola kehadiran, permainan berbasis QR, ronde, dan perolehan poin delapan kelompok.</p></div><div class="head-right"><span id="sync" class="status">Memuat…</span><button class="btn ghost" id="refresh">↻ Perbarui</button></div></div>
- <section class="stats"><article class="stat"><small>Kelompok aktif</small><strong id="teamCount">8</strong></article><article class="stat"><small>Akun kelompok terhubung</small><strong id="claimedCount">0/8</strong></article><article class="stat"><small>Kehadiran kelompok</small><strong id="attendedCount">0/8</strong></article><article class="stat"><small>Pos yang dijaga</small><strong id="activeStationSummary">—</strong></article></section>
- <section class="panel"><h2>1. Akun kelompok & perangkat</h2><p class="sub">Setiap kelompok memakai satu kode akses dan satu perangkat utama. Reset hanya jika kelompok harus pindah perangkat; tindakan ini akan melepas akun yang sedang terhubung.</p><div id="teamGrid" class="team-grid"></div></section>
- <section class="panel"><h2>2. Scan kehadiran saat kelompok datang</h2><p class="sub">Tekan mulai kehadiran, tampilkan QR di meja registrasi, lalu setiap akun kelompok memindai QR yang sama. Sistem mencatat satu check-in per kelompok (bukan absensi nama anggota satu per satu).</p><div class="attendance"><div><div class="game-controls"><button class="btn" id="startAttendance">＋ Mulai sesi kehadiran & tampilkan QR</button><button class="btn red" id="closeAttendance" disabled>Tutup check-in</button><button class="btn ghost" id="refreshAttendance">↻ Refresh daftar</button></div><div class="notice" id="attendanceNotice">Belum ada sesi kehadiran yang dibuka.</div><div id="attendanceList" class="att-list"></div></div><div class="qr-box" id="attendanceQr"><b>QR kehadiran tampil di sini</b><small>QR akan dibuat setelah tombol mulai ditekan.</small></div></div></section>
- <section class="panel"><h2>3. Kendali permainan pos</h2><p class="sub">Pilih salah satu pos yang tersedia lalu mulai. Untuk pindah pos, tekan Ganti Pos pada bagian atas layar presentasi, pilih pos lain, lalu mulai kembali. Layar menunggu menampilkan QR dan Top Rank.</p><div class="game-layout">
-  <aside class="game-form"><div class="eyebrow" style="margin-bottom:9px">KONTROL POS</div><label for="gameMission">POS YANG DIJAGA</label><select id="gameMission"><option value="aris">Pos 1 · POS QRIS — Kantin Indonesia di Thailand</option><option value="peka">Pos 2 · PEKA — Detektif Chat</option><option value="bi">Pos 3 · Ekonomi Cerdas — Tarik Pasangan</option><option value="ekonomi">Pos 4 · CBPR — Puzzle Susun Rupiah</option><option value="final">Final Challenge — Bank Sentral Quiz</option></select><button class="btn blue" id="startGame" style="width:100%;padding:12px">▶ Mulai pos & tampilkan QR</button><div class="notice warn">Layar presentasi tampil penuh. Setelah kelompok scan, game muncul otomatis. Fasilitator mengatur ronde; setelah ronde terakhir ditutup, layar otomatis kembali ke QR dan Top Rank. Kelompok yang ditandai selesai oleh fasilitator tidak dapat masuk ulang sampai statusnya direset.</div></aside>
+ <div class="head"><div><div class="eyebrow" id="dashboardMeta">MENYIAPKAN DATA KELOMPOK…</div><h1>Ruang Kendali Fasilitator</h1><p id="dashboardDescription">Kelola kehadiran, empat pos, penilaian, dan papan peringkat kelompok.</p></div><div class="head-right"><span id="sync" class="status">Memuat…</span><button class="btn ghost" id="refresh">↻ Perbarui</button></div></div>
+ <section class="stats"><article class="stat"><small>Kelompok aktif</small><strong id="teamCount">—</strong></article><article class="stat"><small>Akun kelompok terhubung</small><strong id="claimedCount">—</strong></article><article class="stat"><small>Kehadiran kelompok</small><strong id="attendedCount">—</strong></article><article class="stat"><small>Pos yang dijaga</small><strong id="activeStationSummary">—</strong></article></section>
+ <div id="teamCapacityNote" class="notice warn hidden" role="status"></div>
+ <nav class="dashboard-nav" aria-label="Navigasi cepat ruang kendali"><a href="#teamsPanel">Kelompok</a><a href="#attendancePanel">Kehadiran</a><a href="#stationPanel">Kendali pos</a><a href="#scoringPanel">Penilaian</a><a href="#leaderboardPanel">Papan peringkat</a></nav>
+ <section class="panel" id="teamsPanel"><h2>1. Akun kelompok & perangkat</h2><p class="sub">Setiap kelompok memakai satu kode akses dan satu perangkat utama. Reset hanya jika kelompok harus pindah perangkat; tindakan ini akan melepas akun yang sedang terhubung.</p><div id="teamGrid" class="team-grid"></div></section>
+ <section class="panel" id="attendancePanel"><h2>2. Kehadiran kelompok</h2><p class="sub">Tekan mulai kehadiran, tampilkan QR di meja registrasi, lalu setiap akun kelompok memindai QR yang sama. Sistem mencatat satu check-in per kelompok (bukan absensi nama anggota satu per satu).</p><div class="attendance"><div><div class="game-controls"><button class="btn" id="startAttendance">＋ Mulai sesi kehadiran & tampilkan QR</button><button class="btn red" id="closeAttendance" disabled>Tutup check-in</button><button class="btn ghost" id="refreshAttendance">↻ Perbarui daftar</button></div><div class="notice" id="attendanceNotice">Belum ada sesi kehadiran yang dibuka.</div><div id="attendanceList" class="att-list"></div></div><div class="qr-box" id="attendanceQr"><b>QR kehadiran tampil di sini</b><small>QR akan dibuat setelah tombol mulai ditekan.</small></div></div></section>
+ <section class="panel" id="stationPanel"><h2>3. Kendali permainan pos</h2><p class="sub">Pilih salah satu pos yang tersedia lalu mulai. Untuk pindah pos, tekan Ganti Pos pada bagian atas layar presentasi, pilih pos lain, lalu mulai kembali. Layar menunggu menampilkan QR dan Peringkat teratas.</p><div class="game-layout">
+  <aside class="game-form"><div class="eyebrow" style="margin-bottom:9px">KONTROL POS</div><label for="gameMission">POS YANG DIJAGA</label><select id="gameMission"><option value="aris">Pos 1 · POS QRIS — Kantin Indonesia di Thailand</option><option value="peka">Pos 2 · PEKA — Detektif Chat</option><option value="bi">Pos 3 · Ekonomi Cerdas — Pasangkan Konsep</option><option value="ekonomi">Pos 4 · Ke-Banksentralan — Puzzle CBP Rupiah</option><option value="final">Final Challenge — Bank Sentral Quiz</option></select><button class="btn blue" id="startGame" style="width:100%;padding:12px">▶ Mulai pos & tampilkan QR</button><div class="notice warn">Layar presentasi tampil penuh. Setelah kelompok scan, game muncul otomatis. Fasilitator mengatur ronde; setelah ronde terakhir ditutup, layar otomatis kembali ke QR dan Peringkat teratas. Kelompok yang ditandai selesai oleh fasilitator tidak dapat masuk ulang sampai statusnya direset.</div></aside>
   <div class="game-info"><div class="game-top"><div><div class="eyebrow" id="activeGameLabel">BELUM ADA POS AKTIF</div><h3 id="activeGameTitle">Pilih pos yang dijaga</h3><p class="sub" id="activeGameMeta">QR pos akan muncul setelah tombol mulai ditekan.</p></div><span class="status" id="gameStatus">Standby</span></div><div class="qr-inline"><div class="qr-box" id="gameQr"><b>QR pos tampil di sini</b><small>QR ini dipakai ulang untuk menerima kelompok berikutnya.</small></div><div><div class="game-kicker" id="roundLine">MENUNGGU KELOMPOK</div><div class="game-question"><b id="hostQuestion">Kelompok berikutnya silakan scan QR pos.</b><p id="hostAnswer">Setelah scan berhasil, tantangan akan tampil di layar fasilitator.</p></div><div class="host-media-grid" id="hostMedia"></div><div class="game-option-list" id="hostOptions"></div><div class="answer-list" id="answerList"></div><div class="game-controls"><button class="btn blue" id="nextRound" disabled>Buka soal berikutnya →</button><button class="btn red" id="closeGame" disabled>Tutup game</button><button class="btn hidden" id="nextGroup">Kembali ke QR untuk kelompok berikutnya</button><button class="btn ghost" id="refreshGame" disabled>↻ Perbarui status</button></div></div></div></div>
  </div></section>
  
- <section class="panel facilitator-tools-panel">
+ <section class="panel facilitator-tools-panel" id="scoringPanel">
   <h2>4. Hasil permainan & penilaian fasilitator</h2>
   <p class="sub">Lihat jawaban setiap kelompok, lalu tentukan nilai secara manual. Nilai per pos maksimal 100 poin. Kelompok tetap dapat dinilai meskipun tidak sempat memainkan game.</p>
   <div class="fac-tools-grid">
    <div class="fac-tool-card">
     <div class="eyebrow">INPUT NILAI MANUAL</div>
     <label for="scoreTeam">Kelompok</label><select id="scoreTeam"></select>
-    <label for="scoreMission">Pos yang dinilai</label><select id="scoreMission"><option value="aris">Pos 1 · QRIS</option><option value="peka">Pos 2 · PEKA</option><option value="bi">Pos 3 · Ekonomi Cerdas — Tarik Pasangan</option><option value="ekonomi">Pos 4 · CBPR — Puzzle Susun Rupiah</option><option value="final">Final Challenge</option></select>
+    <label for="scoreMission">Pos yang dinilai</label><select id="scoreMission"><option value="aris">Pos 1 · QRIS</option><option value="peka">Pos 2 · PEKA</option><option value="bi">Pos 3 · Ekonomi Cerdas — Pasangkan Konsep</option><option value="ekonomi">Pos 4 · Ke-Banksentralan — Puzzle CBP Rupiah</option><option value="final">Final Challenge</option></select>
     <label for="scoreValue">Poin (0–100)</label><input id="scoreValue" type="number" min="0" max="100" step="1" value="0">
     <label class="fac-check"><input id="scoreCompleted" type="checkbox" checked> Tandai pos selesai agar tidak dimainkan ulang</label>
     <div class="fac-tools-actions"><button class="btn blue" id="saveTeamScore" type="button">Simpan / atur nilai</button><button class="btn" id="addTeamScore" type="button">＋ Tambah poin</button></div>
@@ -378,11 +381,11 @@ body.aris-menu-open{overflow:hidden}
    </div>
   </div>
   <div class="fac-history-head"><div><div class="eyebrow">RIWAYAT JAWABAN</div><b>Hasil permainan per kelompok</b><p class="sub">Jawaban, kunci jawaban, status benar/salah, dan bukti transaksi Pos 1 tampil di sini.</p></div>
-   <div class="fac-history-filters"><select id="resultsMission"><option value="">Semua pos</option><option value="aris">Pos 1 · QRIS</option><option value="peka">Pos 2 · PEKA</option><option value="bi">Pos 3 · Ekonomi Cerdas — Tarik Pasangan</option><option value="ekonomi">Pos 4 · CBPR — Puzzle Susun Rupiah</option><option value="final">Final Challenge</option></select><select id="resultsTeam"><option value="">Semua kelompok</option></select><button class="btn ghost" id="loadGameResults" type="button">↻ Muat hasil</button></div>
+   <div class="fac-history-filters"><select id="resultsMission"><option value="">Semua pos</option><option value="aris">Pos 1 · QRIS</option><option value="peka">Pos 2 · PEKA</option><option value="bi">Pos 3 · Ekonomi Cerdas — Pasangkan Konsep</option><option value="ekonomi">Pos 4 · Ke-Banksentralan — Puzzle CBP Rupiah</option><option value="final">Final Challenge</option></select><select id="resultsTeam"><option value="">Semua kelompok</option></select><button class="btn ghost" id="loadGameResults" type="button">↻ Muat hasil</button></div>
   </div>
   <div id="gameResultsList" class="fac-history-list"><div class="fac-history-empty">Tekan “Muat hasil” untuk melihat riwayat permainan.</div></div>
  </section>
-<section class="panel"><h2>5. Leaderboard pos ini</h2><p class="sub">Peringkat hanya untuk pos yang sedang dipilih. Leaderboard keseluruhan tersedia di menu khusus peserta.</p><div class="station-top"><div><div class="eyebrow">PERINGKAT TERTINGGI</div><b id="stationTop">Belum ada kelompok yang memperoleh skor.</b></div><strong id="stationTopScore">—</strong></div><div class="table-wrap"><table><thead><tr><th>Rank pos</th><th>Kelompok</th><th>Skor</th><th>Status</th></tr></thead><tbody id="stationLeaderboard"><tr><td colspan="4">Pilih pos untuk melihat ranking.</td></tr></tbody></table></div></section>
+<section class="panel" id="leaderboardPanel"><h2>5. Papan peringkat pos ini</h2><p class="sub">Peringkat hanya untuk pos yang sedang dipilih. Leaderboard keseluruhan tersedia di menu khusus peserta.</p><div class="station-top"><div><div class="eyebrow">PERINGKAT TERTINGGI</div><b id="stationTop">Belum ada kelompok yang memperoleh skor.</b></div><strong id="stationTopScore">—</strong></div><div class="table-wrap"><table><thead><tr><th>Rank pos</th><th>Kelompok</th><th>Skor</th><th>Status</th></tr></thead><tbody id="stationLeaderboard"><tr><td colspan="4">Pilih pos untuk melihat ranking.</td></tr></tbody></table></div></section>
 </main>
 
 <div id="stationStage" class="station-stage hidden" aria-live="polite">
@@ -528,7 +531,7 @@ const MISSIONS={
   {prompt:'Jika menerima pesan yang mengatasnamakan BI atau penyelenggara pembayaran lalu meminta OTP, PIN, atau password, apa tindakan paling aman?',options:[{label:'Mengirim kode agar akun segera pulih',value:'A'},{label:'Mengeklik tautan dan mengisi data agar tidak diblokir',value:'B'},{label:'Jangan bagikan kode/data, jangan klik tautan, dan verifikasi melalui kanal resmi yang dicari sendiri',value:'C'}],answer:'C',points:25,explanation:'Jawaban benar: C. Jangan pernah membagikan OTP, PIN, atau password. Hentikan interaksi dan verifikasi melalui kanal resmi BI atau penyelenggara pembayaran yang dicari secara mandiri.'},
   {prompt:'Jika mengalami kendala transaksi dan pengaduan kepada penyelenggara belum menyelesaikan masalah, apa langkah berikutnya?',options:[{label:'Membalas chat yang mencurigakan dan mengirimkan data agar dibantu',value:'A'},{label:'Mengajukan pengaduan melalui kanal resmi Bank Indonesia; BI memfasilitasi penyelesaian dan bila belum selesai dapat dilanjutkan melalui LAPS-SK',value:'B'},{label:'Menyebarkan nomor rekening dan bukti transaksi ke media sosial',value:'C'}],answer:'B',points:25,explanation:'Jawaban benar: B. Jalur pengaduan dimulai dari penyelenggara jasa pembayaran. Jika belum puas atau masalah belum selesai, konsumen dapat mengajukan pengaduan melalui kanal resmi Bank Indonesia. Jika belum terselesaikan, tersedia jalur LAPS-SK.'}
  ]},
- ekonomi:{title:'CBPR · Cinta, Bangga, Paham Rupiah · Puzzle & Yes/No',questions:[
+ ekonomi:{title:'KE-BANKSENTRALAN · CBP RUPIAH · Puzzle & Yes/No',questions:[
   {prompt:'PUZZLE SUSUN RUPIAH · Susun 16 keping sisi depan dan 16 keping sisi belakang uang Rp100.000 TE 2016 ke posisi yang tepat. Pilih satu keping, lalu ketuk slot tujuan. Keping juga bisa diseret. Selesaikan kedua sisi sampai gambar uang utuh.',options:[{label:'Puzzle tersusun lengkap',value:'puzzle_selesai'},{label:'Puzzle belum selesai',value:'belum_selesai'}],answer:'puzzle_selesai',points:100,explanation:'Kedua sisi uang Rp100.000 berhasil disusun. Unsur desainnya meliputi Soekarno–Mohammad Hatta pada bagian depan serta Tari Topeng Betawi, Raja Ampat, dan Anggrek Bulan pada bagian belakang.'},
   {prompt:"Cinta, Bangga, Paham (CBP) Rupiah adalah kampanye dari Bank Indonesia.",options:[{label:'YES',value:'yes'},{label:'NO',value:'no'}],answer:'yes',points:5,explanation:"CBP Rupiah adalah kampanye dari Bank Indonesia."},
   {prompt:"Bangga Rupiah berarti membolehkan mata uang asing menjadi alat pembayaran utama di dalam negeri.",options:[{label:'YES',value:'yes'},{label:'NO',value:'no'}],answer:'no',points:5,explanation:"Bangga Rupiah memandang Rupiah sebagai satu-satunya alat pembayaran yang sah di NKRI."},
@@ -672,7 +675,7 @@ async function authorize(){const {data,error}=await db.rpc('is_genbi_facilitator
 function showLogin(){$('loginView').classList.remove('hidden');$('dashboard').classList.add('hidden');$('logout').classList.add('hidden');}
 function showDashboard(){$('loginView').classList.add('hidden');$('dashboard').classList.remove('hidden');$('logout').classList.remove('hidden');}
 
-const MISSION_LABELS={aris:'Pos 1 · QRIS',peka:'Pos 2 · PEKA',bi:'Pos 3 · Ekonomi Cerdas — Tarik Pasangan',ekonomi:'Pos 4 · CBPR — Puzzle Susun Rupiah',final:'Final Challenge'};
+const MISSION_LABELS={aris:'Pos 1 · QRIS',peka:'Pos 2 · PEKA',bi:'Pos 3 · Ekonomi Cerdas — Pasangkan Konsep',ekonomi:'Pos 4 · Ke-Banksentralan — Puzzle CBP Rupiah',final:'Final Challenge'};
 function stationDisplayLabel(key){return MISSION_LABELS[key]||String(key||'').toUpperCase();}
 
 function populateManagerSelectors(){
@@ -793,14 +796,24 @@ async function loadAll(){
  finally{refreshing=false;}
 }
 function drawAll(){
- $('teamCount').textContent=data.teams.length;
- $('claimedCount').textContent=data.accounts.filter(x=>x.claimed).length+'/'+data.teams.length;
+ const activeTeams=data.teams.length;
+ const activeParticipants=data.teams.reduce((sum,t)=>sum+Number(t.participant_count||0),0);
+ $('teamCount').textContent=activeTeams;
+ $('claimedCount').textContent=data.accounts.filter(x=>x.claimed).length+'/'+activeTeams;
  const checked=(data.attendance.teams||[]).filter(x=>x.checked_in).length;
- $('attendedCount').textContent=checked+'/'+data.teams.length;
+ $('attendedCount').textContent=checked+'/'+activeTeams;
  $('activeStationSummary').textContent=stationKey?stationDisplayLabel(stationKey):'—';
+ $('dashboardMeta').textContent='GENBI MISSION · '+activeParticipants+' PESERTA TERDATA / '+activeTeams+' KELOMPOK AKTIF';
+ $('dashboardDescription').textContent='Kelola kehadiran, empat pos edukasi, penilaian, dan papan peringkat untuk '+activeTeams+' kelompok aktif.';
+ const capacityNote=$('teamCapacityNote');
+ const missingGroups=Math.max(0,10-activeTeams);
+ capacityNote.classList.toggle('hidden',missingGroups===0);
+ capacityNote.textContent=missingGroups>0
+  ?'Saat ini '+activeTeams+' dari 10 kelompok yang direncanakan berstatus aktif ('+activeParticipants+' peserta terdata). '+missingGroups+' kelompok belum dapat digunakan untuk masuk ke portal peserta.'
+  :'Seluruh 10 kelompok sudah aktif ('+activeParticipants+' peserta terdata).';
  $('teamGrid').innerHTML=data.teams.map(t=>{
   const a=data.accounts.find(x=>x.team_id===t.id);
-  return '<article class="team-item"><b>TIM '+String(t.team_number).padStart(2,'0')+' · '+esc(t.team_name)+'</b><span>10 orang · '+(a?.claimed?'akun terhubung':'belum login')+'</span><div class="team-actions"><span class="tag '+(a?.claimed?'yes':'')+'">'+(a?.claimed?'AKTIF':'MENUNGGU')+'</span>'+(a?.claimed?'<button class="btn ghost reset-account" data-team="'+t.id+'">Reset perangkat</button>':'')+'</div></article>';
+  return '<article class="team-item"><b>TIM '+String(t.team_number).padStart(2,'0')+' · '+esc(t.team_name)+'</b><span>'+Number(t.participant_count||10)+' peserta · '+(a?.claimed?'akun terhubung':'belum login')+'</span><div class="team-actions"><span class="tag '+(a?.claimed?'yes':'')+'">'+(a?.claimed?'AKTIF':'MENUNGGU')+'</span>'+(a?.claimed?'<button class="btn ghost reset-account" data-team="'+t.id+'">Reset perangkat</button>':'')+'</div></article>';
  }).join('');
  drawAttendance();
  populateManagerSelectors();
@@ -1036,7 +1049,7 @@ async function refreshGameStatus(){
  if(error){toast(error.message);return;}
  const q=s.current_question,answered=Number(s.answered||0),total=Number(s.round_total||0),mission=MISSIONS[stationKey];
  const currentAnswered=(s.answers||[]).some(a=>Number(a.round_no)===Number(s.current_round));
- $('activeGameLabel').textContent='POS '+stationKey.toUpperCase()+' · KELOMPOK AKTIF';
+ $('activeGameLabel').textContent=stationDisplayLabel(stationKey).toUpperCase()+' · KELOMPOK AKTIF';
  $('activeGameTitle').textContent=(mission?.title||stationKey)+' · '+(s.team_name||station.active_team_name||'Kelompok');
  $('activeGameMeta').textContent='Kelompok sedang bermain. Jawaban dikirim dari HP perwakilan kelompok.';
  $('gameStatus').textContent=s.status==='active'?'Permainan berlangsung':'Mengakhiri permainan';
@@ -1195,7 +1208,7 @@ async function init(){
   e.preventDefault();const btn=$('loginBtn');btn.disabled=true;btn.textContent='Memeriksa akses…';
   try{const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;await enter(data);}
   catch(err){try{await db.auth.signOut();}catch(_){}showLogin();notice(err.message||'Tidak dapat masuk.',true);}
-  finally{btn.disabled=false;btn.textContent='Masuk ke Game Master →';}
+  finally{btn.disabled=false;btn.textContent='Masuk ke ruang kendali →';}
  });
  $('logout').addEventListener('click',logout);
  $('refresh').addEventListener('click',loadAll);
