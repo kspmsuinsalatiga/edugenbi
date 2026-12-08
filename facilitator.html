@@ -529,7 +529,7 @@ const MISSIONS={
   {prompt:'Jika mengalami kendala transaksi dan pengaduan kepada penyelenggara belum menyelesaikan masalah, apa langkah berikutnya?',options:[{label:'Membalas chat yang mencurigakan dan mengirimkan data agar dibantu',value:'A'},{label:'Mengajukan pengaduan melalui kanal resmi Bank Indonesia; BI memfasilitasi penyelesaian dan bila belum selesai dapat dilanjutkan melalui LAPS-SK',value:'B'},{label:'Menyebarkan nomor rekening dan bukti transaksi ke media sosial',value:'C'}],answer:'B',points:25,explanation:'Jawaban benar: B. Jalur pengaduan dimulai dari penyelenggara jasa pembayaran. Jika belum puas atau masalah belum selesai, konsumen dapat mengajukan pengaduan melalui kanal resmi Bank Indonesia. Jika belum terselesaikan, tersedia jalur LAPS-SK.'}
  ]},
  ekonomi:{title:'CBPR · Cinta, Bangga, Paham Rupiah · Puzzle & Yes/No',questions:[
-  {prompt:'PUZZLE SUSUN RUPIAH · Susun 16 keping sisi depan dan 16 keping sisi belakang uang Rp100.000 TE 2016 ke posisi yang tepat. Pilih satu keping, lalu ketuk slot tujuan. Keping juga bisa diseret. Selesaikan kedua sisi sampai gambar uang utuh.',options:[{label:'Puzzle tersusun lengkap',value:'puzzle_selesai'},{label:'Puzzle belum selesai',value:'belum_selesai'}],answer:'puzzle_selesai',points:0,explanation:'Kedua sisi uang Rp100.000 berhasil disusun. Unsur desainnya meliputi Soekarno–Mohammad Hatta pada bagian depan serta Tari Topeng Betawi, Raja Ampat, dan Anggrek Bulan pada bagian belakang.'},
+  {prompt:'PUZZLE SUSUN RUPIAH · Susun 16 keping sisi depan dan 16 keping sisi belakang uang Rp100.000 TE 2016 ke posisi yang tepat. Pilih satu keping, lalu ketuk slot tujuan. Keping juga bisa diseret. Selesaikan kedua sisi sampai gambar uang utuh.',options:[{label:'Puzzle tersusun lengkap',value:'puzzle_selesai'},{label:'Puzzle belum selesai',value:'belum_selesai'}],answer:'puzzle_selesai',points:100,explanation:'Kedua sisi uang Rp100.000 berhasil disusun. Unsur desainnya meliputi Soekarno–Mohammad Hatta pada bagian depan serta Tari Topeng Betawi, Raja Ampat, dan Anggrek Bulan pada bagian belakang.'},
   {prompt:"Cinta, Bangga, Paham (CBP) Rupiah adalah kampanye dari Bank Indonesia.",options:[{label:'YES',value:'yes'},{label:'NO',value:'no'}],answer:'yes',points:5,explanation:"CBP Rupiah adalah kampanye dari Bank Indonesia."},
   {prompt:"Bangga Rupiah berarti membolehkan mata uang asing menjadi alat pembayaran utama di dalam negeri.",options:[{label:'YES',value:'yes'},{label:'NO',value:'no'}],answer:'no',points:5,explanation:"Bangga Rupiah memandang Rupiah sebagai satu-satunya alat pembayaran yang sah di NKRI."},
   {prompt:"Kampanye CBP Rupiah memiliki tiga pilar utama, yaitu Cinta, Bangga, dan Paham.",options:[{label:'YES',value:'yes'},{label:'NO',value:'no'}],answer:'yes',points:5,explanation:"Tiga pilar CBP Rupiah adalah Cinta Rupiah, Bangga Rupiah, dan Paham Rupiah."},
@@ -932,19 +932,27 @@ function suggestedRoundPoints(answer){
 function renderRoundReview(s){
  const answers=Array.isArray(s.answers)?s.answers:[];
  if(!answers.length){$('answerList').innerHTML='';return;}
- $('answerList').innerHTML='<div class="round-review-list">'+answers.map(a=>{
+ const isCbpr=s.mission_key==='ekonomi';
+ const intro=isCbpr
+  ?'<div class="notice"><b>Perhitungan nilai Pos 4:</b> rata-rata nilai puzzle (0–100) dan total nilai 20 soal Yes/No (0–100). Hasil dibulatkan ke bilangan bulat terdekat setelah seluruh ronde dinilai.</div>'
+  :'';
+ $('answerList').innerHTML=intro+'<div class="round-review-list">'+answers.map(a=>{
   const max=Number(a.max_points||0),auto=suggestedRoundPoints(a),graded=!!a.graded_at;
   const isMatching=a.answer_mode==='matching';
+  const isPuzzle=isCbpr&&Number(a.round_no)===1;
+  const isYesNo=isCbpr&&Number(a.round_no)>1;
   const submitted=isMatching
    ?formatMatchingPairs(a.answer,a.correct_answer,a.media,a.options)
    :'<p class="round-review-answer"><b>Jawaban kelompok:</b> '+esc(answerLabel(a.answer,a.options,s.mission_key))+'</p>';
-  if(max===0)return '<article class="round-review-card"><header><div><b>Ronde '+Number(a.round_no)+' · Tugas pembuka selesai</b><span class="tag yes">TERCATAT</span></div><small>Tidak berbobot poin</small></header><p class="round-review-prompt">'+esc(a.prompt||'Puzzle CBPR')+'</p>'+submitted+'</article>';
-  return '<article class="round-review-card"><header><div><b>Ronde '+Number(a.round_no)+' · '+(graded?'Sudah dinilai':'Jawaban baru masuk')+'</b><span class="tag '+(graded?'yes':'')+'">'+(graded?'DINILAI':'MENUNGGU PENILAIAN')+'</span></div><small>Maks. '+max+' poin</small></header>'+
+  if(max===0)return '<article class="round-review-card"><header><div><b>Ronde '+Number(a.round_no)+' · Tugas pembuka selesai</b><span class="tag yes">TERCATAT</span></div><small>Tidak berbobot poin</small></header><p class="round-review-prompt">'+esc(a.prompt||'Tugas pembuka')+'</p>'+submitted+'</article>';
+  const heading=isPuzzle?'TAHAP 1 · NILAI PUZZLE':isYesNo?'Pernyataan '+(Number(a.round_no)-1)+' / 20':'Ronde '+Number(a.round_no);
+  const value=graded?Number(a.points||0):(isPuzzle?'':auto);
+  return '<article class="round-review-card"><header><div><b>'+heading+' · '+(graded?'Sudah dinilai':'Jawaban baru masuk')+'</b><span class="tag '+(graded?'yes':'')+'">'+(graded?'DINILAI':'MENUNGGU PENILAIAN')+'</span></div><small>Maks. '+max+' poin</small></header>'+
    '<p class="round-review-prompt">'+esc(a.prompt||'Tantangan')+'</p>'+
    (isMatching?'<div class="econ-pairs-review">'+submitted+'</div>':submitted)+
-   '<div class="round-review-actions"><label>Nilai ronde <input type="number" min="0" max="'+max+'" step="1" value="'+(graded?Number(a.points||0):auto)+'" data-grade-score="'+Number(a.round_no)+'"></label>'+
-   '<span class="round-review-suggestion">Saran otomatis: '+auto+'/'+max+'</span>'+
-   '<button type="button" class="btn ghost" data-grade-auto="'+Number(a.round_no)+'">Nilai otomatis</button>'+
+   '<div class="round-review-actions"><label>'+(isPuzzle?'Nilai puzzle (0–100)':isYesNo?'Nilai pernyataan (0–5)':'Nilai ronde')+' <input type="number" min="0" max="'+max+'" step="1" value="'+value+'" data-grade-score="'+Number(a.round_no)+'"></label>'+
+   (isPuzzle?'<span class="round-review-suggestion">Masukkan skor puzzle secara manual</span>':'<span class="round-review-suggestion">Saran otomatis: '+auto+'/'+max+'</span>')+
+   (isPuzzle?'':'<button type="button" class="btn ghost" data-grade-auto="'+Number(a.round_no)+'">Nilai otomatis</button>')+
    '<button type="button" class="btn blue" data-grade-save="'+Number(a.round_no)+'">'+(graded?'Perbarui nilai':'Simpan nilai ronde')+'</button></div>'+
    '</article>';
  }).join('')+'</div>';
@@ -953,13 +961,22 @@ async function gradeGameRound(roundNo,mode){
  if(!activeSession){toast('Sesi game tidak aktif.');return;}
  const answer=(window.lastFacilitatorGameStatus?.answers||[]).find(a=>Number(a.round_no)===Number(roundNo));
  const input=$('answerList').querySelector('[data-grade-score="'+roundNo+'"]');
+ const isCbprPuzzle=stationKey==='ekonomi'&&Number(roundNo)===1;
+ if(isCbprPuzzle&&(mode==='auto'||!input||String(input.value).trim()==='')){toast('Masukkan nilai puzzle antara 0 sampai 100 terlebih dahulu.');return;}
  const points=mode==='auto'?suggestedRoundPoints(answer||{}):Number(input?.value);
  const max=Number(answer?.max_points||0);
  if(!Number.isInteger(points)||points<0||points>max){toast('Nilai harus berupa bilangan bulat 0 sampai '+max+'.');return;}
  try{
   const {data,error}=await db.rpc('facilitator_grade_game_answer',{p_session_id:activeSession,p_round_no:Number(roundNo),p_points:points});
   if(error)throw error;
-  toast('Nilai ronde '+roundNo+' tersimpan: '+points+'/'+max+'. Total pos '+Number(data.score||0)+' poin.');
+  if(stationKey==='ekonomi'){
+   if(data.stage==='yes_no_started')toast('Nilai puzzle tersimpan. Babak Yes/No dibuka otomatis untuk peserta dan fasilitator.');
+   else if(data.stage==='next_yes_no')toast('Nilai pernyataan tersimpan. Soal Yes/No berikutnya dibuka otomatis.');
+   else if(data.stage==='completed')toast('Pos 4 selesai. Puzzle '+data.puzzle_score+'/100 dan Yes/No '+data.yesno_score+'/100. Nilai rata-rata: '+data.score+'/100.');
+   else toast('Nilai Pos 4 berhasil diperbarui.');
+  }else{
+   toast('Nilai ronde '+roundNo+' tersimpan: '+points+'/'+max+'. Total pos '+Number(data.score||0)+' poin.');
+  }
   await refreshGameStatus();await loadAll();await refreshStationLeaderboard();
  }catch(e){toast(e.message||'Nilai ronde gagal disimpan.');}
 }
@@ -973,16 +990,16 @@ function buildEconomiHostMatch(q,answerRow){
   '</section>';
 }
 function buildCbprPuzzle(s){
- const answerRow=(s.answers||[]).find(a=>Number(a.round_no)===Number(s.current_round));
- const done=!!(answerRow&&answerRow.correct);
+ const answerRow=(s.answers||[]).find(a=>Number(a.round_no)===1);
+ const submitted=!!answerRow;
  return '<section class="cbpr-host-puzzle">'+
-  '<header class="cbpr-host-head"><div><span class="cbpr-host-kicker">CINTA · BANGGA · PAHAM RUPIAH</span><h3>Rakit Rupiah</h3><p>Target susunan yang harus dirakit kelompok dari HP perwakilan.</p></div><strong class="cbpr-host-count">'+(done?'32/32':'0/32')+'<small>keping tersusun</small></strong></header>'+
+  '<header class="cbpr-host-head"><div><span class="cbpr-host-kicker">CINTA · BANGGA · PAHAM RUPIAH</span><h3>Rakit Rupiah</h3><p>Target susunan yang harus dirakit kelompok dari HP perwakilan.</p></div><strong class="cbpr-host-count">32<small>keping puzzle</small></strong></header>'+
   '<div class="cbpr-host-images">'+
    '<figure><figcaption>SISI DEPAN · SOEKARNO & MOHAMMAD HATTA</figcaption><img src="https://upload.wikimedia.org/wikipedia/commons/1/10/2016_100000_a.jpg" alt="Uang Rp100.000 TE 2016 sisi depan"></figure>'+
    '<figure><figcaption>SISI BELAKANG · TARI TOPENG BETAWI, RAJA AMPAT & ANGGREK BULAN</figcaption><img src="https://upload.wikimedia.org/wikipedia/commons/7/75/2016_100000_b.jpg" alt="Uang Rp100.000 TE 2016 sisi belakang"></figure>'+
   '</div>'+
-  '<div class="cbpr-host-status '+(done?'done':'waiting')+'"><b>'+(done?'✓ PUZZLE BERHASIL DISUSUN':'MENUNGGU KELOMPOK MENYUSUN PUZZLE')+'</b><span>'+(done?'Kedua sisi telah tersusun dan jawaban kelompok tercatat.':'Peserta menyusun 32 keping pada perangkat kelompok: 16 keping sisi depan dan 16 keping sisi belakang.')+'</span></div>'+
-  '<footer class="cbpr-host-foot">32 KEPING · 16 PER SISI · SIMULASI EDUKASI CBPR · PENILAIAN POIN TETAP DIINPUT FASILITATOR</footer></section>';
+  '<div class="cbpr-host-status '+(submitted?'done':'waiting')+'"><b>'+(submitted?'PUZZLE TERKIRIM · MENUNGGU NILAI':'MENUNGGU KELOMPOK MENYUSUN PUZZLE')+'</b><span>'+(submitted?'Puzzle kelompok sudah dikirim. Masukkan nilai 0–100 pada kartu penilaian untuk membuka babak Yes/No.':'Peserta menyusun 32 keping pada perangkat kelompok: 16 keping sisi depan dan 16 keping sisi belakang.')+'</span></div>'+
+  '<footer class="cbpr-host-foot">32 KEPING · 16 PER SISI · SIMULASI EDUKASI CBPR</footer></section>';
 }
 
 let refreshStatusInFlight=false;
@@ -1053,22 +1070,25 @@ async function refreshGameStatus(){
   const answerRow=(s.answers||[]).find(a=>Number(a.round_no)===Number(s.current_round));
   if(isJigsawRound){
    $('hostMedia').classList.add('cbpr-host-grid');
-   $('hostQuestion').textContent=q?.prompt||'Puzzle selesai. Periksa kedua sisi Rupiah.';
-   $('hostAnswer').textContent=currentAnswered&&answerRow?'✓ Puzzle susun telah diselesaikan. Lanjutkan ke 20 pernyataan YES / NO.':'Kelompok menyusun 16 keping sisi depan dan 16 keping sisi belakang dari HP perwakilan.';
+   $('hostQuestion').textContent=q?.prompt||'Puzzle susun Rupiah.';
+   $('hostAnswer').textContent=currentAnswered&&answerRow
+    ?(answerRow.graded_at?'Nilai puzzle tersimpan: '+Number(answerRow.points||0)+'/100. Babak Yes/No sudah dibuka otomatis.':'Puzzle terkirim. Masukkan nilai 0–100 pada kartu penilaian.')
+    :'Kelompok menyusun 16 keping sisi depan dan 16 keping sisi belakang dari HP perwakilan.';
    $('hostOptions').innerHTML='';
    $('hostMedia').classList.remove('peka-media-grid');
    $('hostMedia').innerHTML=buildCbprPuzzle(s);
-   $('roundLine').textContent=currentAnswered?'TAHAP 1 SELESAI · PUZZLE 32 KEPING':'TAHAP 1 · PUZZLE 32 KEPING';
+   $('roundLine').textContent=currentAnswered?'TAHAP 1 · PUZZLE TERKIRIM':'TAHAP 1 · SUSUN PUZZLE';
   }else{
    $('hostMedia').classList.remove('cbpr-host-grid','peka-media-grid');
    const statementNo=Number(s.current_round)-1;
    $('hostQuestion').textContent=q?.prompt||'Pernyataan CBP Rupiah.';
-   $('hostAnswer').textContent=currentAnswered&&answerRow?'Jawaban kelompok: '+answerLabel(answerRow.answer,q?.options,s.mission_key)+' · Kunci: '+answerLabel(q?.correct_answer,q?.options,s.mission_key):'Menunggu kelompok memilih YES atau NO dari HP perwakilan.';
+   $('hostAnswer').textContent=currentAnswered&&answerRow
+    ?'Jawaban kelompok: '+answerLabel(answerRow.answer,q?.options,s.mission_key)+' · Kunci: '+answerLabel(q?.correct_answer,q?.options,s.mission_key)+' · Nilai: '+Number(answerRow.points||0)+'/5'
+    :'Menunggu kelompok memilih YES atau NO dari HP perwakilan.';
    $('hostOptions').innerHTML=(q?.options||[]).map(o=>'<div class="game-option"><strong>'+esc(o.label)+'</strong><span> · '+esc(o.value==='yes'?'Sesuai materi':'Tidak sesuai materi')+'</span></div>').join('');
-   $('hostMedia').innerHTML='<section class="cbpr-host-yesno"><small>CBP RUPIAH · PERNYATAAN '+statementNo+' / 20</small><strong>YES&nbsp; / &nbsp;NO</strong><p>Jawab pernyataan yang tampil di HP peserta. Setiap jawaban benar bernilai 5 poin.</p></section>';
+   $('hostMedia').innerHTML='<section class="cbpr-host-yesno"><small>CBP RUPIAH · PERNYATAAN '+statementNo+' / 20</small><strong>YES&nbsp; / &nbsp;NO</strong><p>Nilai setiap pernyataan 0–5. Setelah nilai disimpan, soal berikutnya akan terbuka otomatis.</p></section>';
    $('roundLine').textContent='PERNYATAAN '+statementNo+' / 20 · '+(currentAnswered?'JAWABAN MASUK':'MENUNGGU YES / NO');
-  }
- }else{
+  } }else{
   $('hostQuestion').textContent=q?.prompt||'Semua ronde telah diproses.';
   $('hostAnswer').textContent=currentAnswered&&q?'Jawaban diterima. Kunci: '+q.correct_answer+' · '+q.explanation:'Kelompok sedang berdiskusi dan mengirim jawaban melalui HP perwakilan.';
   $('hostOptions').innerHTML=(q?.options||[]).map((o,i)=>'<div class="game-option"><strong>'+String.fromCharCode(65+i)+'.</strong>'+esc(o.label)+'</div>').join('');
@@ -1084,7 +1104,7 @@ async function refreshGameStatus(){
  window.lastFacilitatorGameStatus=s;
  renderRoundReview(s);
  const active=s.status==='active';
- $('nextRound').disabled=!active||!currentAnswered;$('closeGame').disabled=!active;$('nextGroup').classList.add('hidden');
+ $('nextRound').disabled=!active||!currentAnswered;$('nextRound').classList.toggle('hidden',stationKey==='ekonomi');$('closeGame').disabled=!active;$('nextGroup').classList.add('hidden');
  $('nextRound').textContent=Number(s.current_round)<total?'Buka ronde berikutnya':'Selesaikan & kembali ke QR';
  showStageGame();
  if(!active){closeArisPaymentModal();await returnToStationQr(true);return;}
@@ -1099,6 +1119,7 @@ async function refreshGameStatus(){
 }
 async function advanceGame(){
  if(!activeSession)return;
+ if(stationKey==='ekonomi'){toast('Pos 4 berpindah otomatis setelah fasilitator menyimpan nilai puzzle atau pernyataan.');return;}
  const {data:s,error:statusError}=await db.rpc('facilitator_get_game_status',{p_session_id:activeSession});
  if(statusError){toast(statusError.message);return;}
  const current=(s.answers||[]).find(a=>Number(a.round_no)===Number(s.current_round));
