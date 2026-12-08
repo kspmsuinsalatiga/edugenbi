@@ -564,7 +564,7 @@ const MISSIONS={
   points:100,
   explanation:'Cocokkan konsep investasi, deflasi, dana darurat, peran Bank Indonesia, QRIS, kebijakan moneter, CBP Rupiah, literasi keuangan, BI-Rate, dan FOMO finansial. Kartu C dan H adalah pengecoh.'
  }]},
- ekonomi:{title:'CBPR · Cinta, Bangga, Paham Rupiah · Puzzle Susun Uang',questions:[
+ ekonomi:{title:'KE-BANKSENTRALAN · CINTA, BANGGA, PAHAM RUPIAH · Puzzle Susun Uang',questions:[
   {prompt:'PUZZLE SUSUN RUPIAH · Susun 16 keping sisi depan dan 16 keping sisi belakang uang Rp100.000 TE 2016 ke posisi yang tepat. Pilih satu keping, lalu ketuk slot tujuan. Keping juga bisa diseret. Selesaikan kedua sisi sampai gambar uang utuh.',options:[{label:'Puzzle tersusun lengkap',value:'puzzle_selesai'},{label:'Puzzle belum selesai',value:'belum_selesai'}],answer:'puzzle_selesai',points:100,explanation:'Kedua sisi uang Rp100.000 berhasil disusun. Ingat unsur desainnya: Soekarno–Mohammad Hatta pada bagian depan serta Tari Topeng Betawi, Raja Ampat, dan Anggrek Bulan pada bagian belakang.'}
  ]},
  final:{title:'FINAL CHALLENGE · Bank Sentral Quiz',questions:[
@@ -1012,7 +1012,7 @@ function buildCbprPuzzle(s){
    '<figure><figcaption>SISI BELAKANG · TARI TOPENG BETAWI, RAJA AMPAT & ANGGREK BULAN</figcaption><img src="https://upload.wikimedia.org/wikipedia/commons/7/75/2016_100000_b.jpg" alt="Uang Rp100.000 TE 2016 sisi belakang"></figure>'+
   '</div>'+
   '<div class="cbpr-host-status '+(submitted?'done':'waiting')+'"><b>'+(submitted?'PUZZLE TERKIRIM · MENUNGGU NILAI':'MENUNGGU KELOMPOK MENYUSUN PUZZLE')+'</b><span>'+(submitted?'Puzzle kelompok sudah dikirim. Masukkan nilai 0–100 pada kartu penilaian untuk membuka babak Yes/No.':'Peserta menyusun 32 keping pada perangkat kelompok: 16 keping sisi depan dan 16 keping sisi belakang.')+'</span></div>'+
-  '<footer class="cbpr-host-foot">32 KEPING · 16 PER SISI · SIMULASI EDUKASI CBPR</footer></section>';
+  '<footer class="cbpr-host-foot">32 KEPING · 16 PER SISI · SIMULASI EDUKASI CBP RUPIAH</footer></section>';
 }
 
 let refreshStatusInFlight=false;
