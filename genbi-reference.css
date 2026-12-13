@@ -112,14 +112,14 @@ body:has(#dashboard) .login .btn{
   box-shadow:8px 0 24px rgba(7,29,69,.16);
  }
  body:has(#dashboard:not(.hidden)) .dashboard-nav:before{
-  content:"G  GENBI MISSION\\A     GENERASI BARU INDONESIA";
+  content:"G  GENBI MISSION\A     GENERASI BARU INDONESIA";
   display:block;white-space:pre;line-height:1.7;
   padding:9px 9px 20px;margin:0 2px 11px;
   border-bottom:1px solid rgba(255,255,255,.17);
   color:#fff;font-size:15px;font-weight:1000;letter-spacing:.02em;
  }
  body:has(#dashboard:not(.hidden)) .dashboard-nav:after{
-  content:"🇮🇩\\A BERAKSI, BERBAGI,\\A BERDAMPAK";
+  content:"🇮🇩\A BERAKSI, BERBAGI,\A BERDAMPAK";
   white-space:pre;display:block;position:absolute;left:18px;right:18px;bottom:20px;
   padding:15px 13px;border:1px solid rgba(255,255,255,.13);
   border-radius:14px;background:rgba(255,255,255,.075);
@@ -368,7 +368,7 @@ body:has(#appView) .econ-match-intro{border-radius:17px;box-shadow:0 8px 24px rg
   background:linear-gradient(120deg,#205bc4,#397fe6);color:#fff;
   box-shadow:0 5px 14px #2366d13d;
  }
- body:has(#gameView:not(.hidden)) .participant-bottom-nav{display:none}
+ body:has(#gameView:not(.hidden)) .participant-bottom-nav,body:has(#arisCartView:not(.hidden)) .participant-bottom-nav{display:none}
 }
 @media(min-width:761px){
  .participant-bottom-nav{display:none!important}
