@@ -396,6 +396,11 @@ body{background:#f2f6f8;color:#1d3550}
  <section id="arisClosedView" class="aris-closed hidden" role="status"><div class="aris-closed-icon">↻</div><span class="aris-kicker">SESI POS 1</span><h3>Sesi permainan sudah ditutup.</h3><p>Fasilitator mungkin sudah menyelesaikan ronde atau mengganti QR. Pesanan dari sesi lama tidak dapat dibayar lagi.</p><button class="btn" id="arisReturnHome" type="button">Kembali ke beranda & scan QR terbaru</button></section>
  <div class="aris-mobile-dock" id="arisMobileDock"><div><small><span id="arisDockCount">0 item</span> · Total belanja</small><strong id="arisDockTotal">฿0</strong></div><button type="button" id="arisDockAction" disabled>Scan QR & bayar</button></div>
 </section></section>
+<nav class="participant-bottom-nav" id="participantBottomNav" aria-label="Navigasi peserta">
+ <button type="button" id="participantDockHome" data-dock-action="home" class="active"><span>⌂</span><small>Beranda</small></button>
+ <button type="button" id="participantDockScan" data-dock-action="scan"><span>▦</span><small>Scan Pos</small></button>
+ <button type="button" id="participantDockBoard" data-dock-action="leaderboard"><span>🏆</span><small>Papan Skor</small></button>
+</nav>
 </main>
 <div class="gate" id="gate"><div class="gate-card"><div class="gate-logo">G</div><div class="eyebrow">LOGIN AKUN KELOMPOK</div><h2 id="gateTitle">Masuk sebagai satu tim</h2><p id="gateSub">Masukkan kode akun kelompok dari fasilitator. Satu kode hanya dapat diklaim pada satu perangkat/browser.</p><form id="teamLogin"><div class="field"><label for="teamCode">KODE KELOMPOK</label><input id="teamCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Masukkan 8 karakter" required minlength="8" maxlength="8"></div><button class="btn" id="loginBtn" style="width:100%;padding:13px">Masuk ke akun kelompok →</button></form><div class="error" id="gateError"></div><div class="note">Setelah login, gunakan perangkat yang sama untuk scan QR kehadiran dan QR setiap pos. Simpan kode kelompok dengan baik. Jika perangkat berganti, minta fasilitator reset akun kelompok.</div></div></div>
 <div class="modal hidden" id="scannerModal"><div class="modal-card"><div class="modal-head"><div><div class="eyebrow">GENBI QR SCANNER</div><h2 id="scannerTitle">Scan QR kehadiran / game</h2></div><button class="btn secondary" id="closeScanner">Tutup</button></div><div class="reader" id="qr-reader"></div><p class="small" id="scannerHint">Arahkan kamera ke QR yang ditampilkan fasilitator.</p></div></div>
@@ -476,6 +481,8 @@ function showTab(tab){
  $('leaderboardView').classList.toggle('hidden',currentTab!=='leaderboard');
  $('tabHome').classList.toggle('active',currentTab==='home');
  $('tabLeaderboard').classList.toggle('active',currentTab==='leaderboard');
+ $('participantDockHome')?.classList.toggle('active',currentTab==='home');
+ $('participantDockBoard')?.classList.toggle('active',currentTab==='leaderboard');
 }
 function getPendingUrl(){
  const params=new URLSearchParams(location.search);
@@ -1209,6 +1216,13 @@ $('arisPayModal').addEventListener('click',e=>{if(e.target===$('arisPayModal'))c
 
 bindCbprPuzzleEvents();
 bindEconomiMatchEvents();
+$('participantBottomNav').addEventListener('click',ev=>{
+ const item=ev.target.closest('[data-dock-action]');if(!item)return;
+ const action=item.dataset.dockAction;
+ if(action==='home')$('tabHome').click();
+ if(action==='scan')$('scanMain').click();
+ if(action==='leaderboard')$('tabLeaderboard').click();
+});
 $('scanBtn').addEventListener('click',()=>startScanner('game'));
 $('scanMain').addEventListener('click',()=>startScanner('game'));
 $('closeScanner').addEventListener('click',stopScanner);
