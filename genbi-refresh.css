@@ -300,7 +300,7 @@ body:has(#dashboard) .toast{border-radius:14px;box-shadow:0 14px 32px rgba(8,31,
     box-shadow:0 18px 42px rgba(8,31,73,.22);
   }
   body:has(#dashboard:not(.hidden)) .dashboard-nav:before{
-    content:"GENBI MISSION\\A RUANG KENDALI";
+    content:"GENBI MISSION\A RUANG KENDALI";
     white-space:pre;display:block;padding:9px 10px 16px;margin:0 2px 5px;
     color:#ffcf58;font-size:11px;font-weight:950;letter-spacing:.11em;line-height:1.7;
     border-bottom:1px solid rgba(255,255,255,.16);
