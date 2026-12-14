@@ -444,3 +444,27 @@ body:has(#appView) .brand small,body:has(#dashboard) .brand small{color:#d2e3f4}
  body:has(#appView) .genbi-logo{width:49px;height:52px}
  body:has(#dashboard) .genbi-logo{width:49px;height:52px}
 }
+
+
+/* Put the supplied transparent GenBI mark in the facilitator sidebar as well. */
+body:has(#dashboard) .dashboard-brand{display:none}
+@media(min-width:1050px){
+ body:has(#dashboard:not(.hidden)) .dashboard-brand{
+  display:flex!important;align-items:center;gap:10px;
+  min-height:78px;padding:4px 5px 17px;margin:0 1px 11px;
+  border-bottom:1px solid rgba(255,255,255,.16);
+ }
+ body:has(#dashboard:not(.hidden)) .dashboard-brand .genbi-logo{
+  width:64px;height:67px;object-fit:contain;filter:drop-shadow(0 2px 5px rgba(0,0,0,.22));
+ }
+ body:has(#dashboard:not(.hidden)) .dashboard-brand strong{
+  display:block;color:#fff;font-size:14px;font-weight:1000;letter-spacing:.025em;line-height:1.25;
+ }
+ body:has(#dashboard:not(.hidden)) .dashboard-brand small{
+  display:block;margin-top:4px;color:#cbdcf2;font-size:8px;line-height:1.45;letter-spacing:.07em;
+ }
+ body:has(#dashboard:not(.hidden)) .dashboard-nav:before{display:none!important;content:none!important}
+}
+@media(max-width:1049px){
+ body:has(#dashboard) .dashboard-brand{display:none!important}
+}
