@@ -337,7 +337,7 @@ body{background:#f2f6f8;color:#1d3550}
    <section class="panel"><div class="table-wrap"><table class="leader"><thead><tr><th>Rank</th><th>Kelompok</th><th>Poin total</th><th>Pos selesai</th></tr></thead><tbody id="leaderRows"><tr><td colspan="4">Menyiapkan leaderboard…</td></tr></tbody></table></div></section>
   </section>
  </section>
- <section id="gameView" class="hidden"><div class="section-head"><div><div class="eyebrow">LIVE GROUP CHALLENGE</div><h2 id="gameTitle">Permainan Kelompok</h2><p id="gameMeta">Diskusikan jawaban sebelum dikirim.</p></div><button class="btn secondary" id="backScore">← Papan skor</button></div><article class="game-card" id="standardGameCard"><div class="game-kicker" id="roundLabel">RONDE 1</div><h2 class="game-question" id="questionText">Memuat soal…</h2><div class="option-list" id="options"></div><div id="answerResult"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:13px"><button class="btn secondary hidden" id="reloadQuestion" type="button">Jawaban Selanjutnya →</button></div></article>
+ <section id="gameView" class="hidden"><div class="section-head"><div><div class="eyebrow">LIVE GROUP CHALLENGE</div><h2 id="gameTitle">Permainan Kelompok</h2><p id="gameMeta">Diskusikan jawaban sebelum dikirim.</p></div><button type="button" class="btn secondary" id="backScore">← Papan skor</button></div><article class="game-card" id="standardGameCard"><div class="game-kicker" id="roundLabel">RONDE 1</div><h2 class="game-question" id="questionText">Memuat soal…</h2><div class="option-list" id="options"></div><div id="answerResult"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:13px"><button class="btn secondary hidden" id="reloadQuestion" type="button">Jawaban Selanjutnya →</button></div></article>
 <section id="arisCartView" class="aris-cart-view hidden" aria-live="polite">
  <div class="aris-scene">
   <div class="aris-scene-copy">
@@ -403,8 +403,8 @@ body{background:#f2f6f8;color:#1d3550}
  <button type="button" id="participantDockBoard" data-dock-action="leaderboard"><span>🏆</span><small>Papan Skor</small></button>
 </nav>
 </main>
-<div class="gate" id="gate"><div class="gate-card"><div class="gate-logo">G</div><div class="eyebrow">LOGIN AKUN KELOMPOK</div><h2 id="gateTitle">Masuk sebagai satu tim</h2><p id="gateSub">Masukkan kode akun kelompok dari fasilitator. Satu kode hanya dapat diklaim pada satu perangkat/browser.</p><form id="teamLogin"><div class="field"><label for="teamCode">KODE KELOMPOK</label><input id="teamCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Masukkan 8 karakter" required minlength="8" maxlength="8"></div><button class="btn" id="loginBtn" style="width:100%;padding:13px">Masuk ke akun kelompok →</button></form><div class="error" id="gateError"></div><div class="note">Setelah login, gunakan perangkat yang sama untuk scan QR kehadiran dan QR setiap pos. Simpan kode kelompok dengan baik. Jika perangkat berganti, minta fasilitator reset akun kelompok.</div></div></div>
-<div class="modal hidden" id="scannerModal"><div class="modal-card"><div class="modal-head"><div><div class="eyebrow">GENBI QR SCANNER</div><h2 id="scannerTitle">Scan QR kehadiran / game</h2></div><button class="btn secondary" id="closeScanner">Tutup</button></div><div class="reader" id="qr-reader"></div><p class="small" id="scannerHint">Arahkan kamera ke QR yang ditampilkan fasilitator.</p></div></div>
+<div class="gate" id="gate"><div class="gate-card"><div class="gate-logo">G</div><div class="eyebrow">LOGIN AKUN KELOMPOK</div><h2 id="gateTitle">Masuk sebagai satu tim</h2><p id="gateSub">Masukkan kode akun kelompok dari fasilitator. Satu kode hanya dapat diklaim pada satu perangkat/browser.</p><form id="teamLogin"><div class="field"><label for="teamCode">KODE KELOMPOK</label><input id="teamCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Masukkan 8 karakter" required minlength="8" maxlength="8"></div><button type="submit" class="btn" id="loginBtn" style="width:100%;padding:13px">Masuk ke akun kelompok →</button></form><div class="error" id="gateError"></div><div class="note">Setelah login, gunakan perangkat yang sama untuk scan QR kehadiran dan QR setiap pos. Simpan kode kelompok dengan baik. Jika perangkat berganti, minta fasilitator reset akun kelompok.</div></div></div>
+<div class="modal hidden" id="scannerModal"><div class="modal-card"><div class="modal-head"><div><div class="eyebrow">GENBI QR SCANNER</div><h2 id="scannerTitle">Scan QR kehadiran / game</h2></div><button type="button" class="btn secondary" id="closeScanner">Tutup</button></div><div class="reader" id="qr-reader"></div><p class="small" id="scannerHint">Arahkan kamera ke QR yang ditampilkan fasilitator.</p></div></div>
 <div class="toast hidden" id="toast"></div>
 <script>
 (function(){
@@ -910,7 +910,7 @@ async function loadQuestion(){
    submitAnswer(canonical,multiSubmit);
   });
  }else{
-  $('options').innerHTML=data.options.map((o,i)=>'<button class="option" data-answer="'+esc(o.value)+'" '+(data.already_answered?'disabled':'')+'><span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(o.label)+'</span></button>').join('');
+  $('options').innerHTML=data.options.map((o,i)=>'<button type="button" class="option" data-answer="'+esc(o.value)+'" '+(data.already_answered?'disabled':'')+'><span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(o.label)+'</span></button>').join('');
   $('options').querySelectorAll('[data-answer]').forEach(btn=>btn.addEventListener('click',()=>submitAnswer(btn.dataset.answer,btn)));
  }
  $('answerResult').innerHTML=gameContext.isCbprYesNo
