@@ -414,3 +414,33 @@ body:has(#appView) .econ-match-intro{border-radius:17px;box-shadow:0 8px 24px rg
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+
+
+/* Official GenBI transparent logo asset */
+.genbi-logo{
+  display:block;flex:0 0 auto;width:68px;height:71px;
+  object-fit:contain;object-position:center;
+  filter:drop-shadow(0 2px 5px rgba(5,24,58,.13));
+}
+body:has(.hero-copy) .genbi-logo{width:78px;height:82px}
+body:has(#appView) .genbi-logo{width:58px;height:61px}
+body:has(#dashboard) .genbi-logo{width:60px;height:63px}
+body:has(.hero-copy) .logo{display:flex;align-items:center;gap:13px}
+body:has(.hero-copy) .logo>div:last-child b{color:#fff}
+body:has(.hero-copy) .logo>div:last-child small{color:#d3e5f5}
+body:has(#appView) .brand,body:has(#dashboard) .brand{display:flex;align-items:center;gap:10px}
+body:has(#appView) .brand b,body:has(#dashboard) .brand b{color:#fff}
+body:has(#appView) .brand small,body:has(#dashboard) .brand small{color:#d2e3f4}
+@media(min-width:1050px){
+ body:has(#dashboard:not(.hidden)) .top .brand{
+  display:flex!important;order:2;margin-left:18px;gap:9px;align-items:center;
+ }
+ body:has(#dashboard:not(.hidden)) .top .brand b{color:#102d5e}
+ body:has(#dashboard:not(.hidden)) .top .brand small{color:#73839a}
+ body:has(#dashboard:not(.hidden)) .top .nav{order:1;margin-left:0}
+ body:has(#dashboard:not(.hidden)) .top .brand .genbi-logo{width:54px;height:57px}
+}
+@media(max-width:760px){
+ body:has(#appView) .genbi-logo{width:49px;height:52px}
+ body:has(#dashboard) .genbi-logo{width:49px;height:52px}
+}
