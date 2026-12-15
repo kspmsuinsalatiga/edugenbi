@@ -469,7 +469,7 @@ const PEKA_MEDIA=[
 
 const ARIS_PROJECTOR_MENU=[
  {key:'main',title:'Nasi',items:[['Nasi Putih',6],['Nasi Goreng',28]]},
- {key:'side',title:'Lauk',items:[['Ayam Goreng',15],['Telur Ceplok',9],['Tempe Goreng',4],['Tahu Goreng',2],['Perkedel',4],['Bakwan Jagung',4]]},
+ {key:'side',title:'Lauk',items:[['Ayam Geprek',17],['Telur Balado',10],['Tempe & Tahu',7],['Ayam Kecap',18],['Ayam Suwir',16],['Ayam Goreng',15],['Telur Ceplok',9],['Tempe Goreng',4],['Tahu Goreng',2],['Perkedel',4],['Bakwan Jagung',4]]},
  {key:'veg',title:'Sayur dan pelengkap',items:[['Sayur Sop',9],['Sayur Bayam',6],['Oseng Tempe',6],['Soto',9],['Sambal',2],['Lalapan',2]]},
  {key:'snack',title:'Jajanan kantin',items:[['Gorengan',2],['Cilok',6],['Telur Gulung',4],['Cireng',4],['Sosis Bakar',6],['Risoles',4],['Pisang Goreng',4]]},
  {key:'drink',title:'Minuman',items:[['Air Putih Gelas',2],['Air Putih Botol',6],['Es Teh',7],['Teh Hangat',6],['Es Jeruk',9],['Pop Ice',13],['Jus',19]]},
@@ -479,7 +479,7 @@ const ARIS_QR_MERCHANT={key:'bkk',name:'GENBI Food Court Bangkok',area:'Pratunam
 let activeArisMerchantKey=null;
 let arisMenuCategory='all',arisMenuSearch='';
 function buildArisHostMenu(showPayment=false){
- return '<div class="aris-host-actions"><button type="button" class="aris-menu-open-btn" data-open-aris-menu><span class="aris-menu-open-icon">▦</span><span class="aris-menu-open-copy"><b>Lihat katalog menu</b><small>28 pilihan · nasi dan lauk dipesan terpisah · harga dalam baht</small></span><span class="aris-menu-open-arrow">↗</span></button>'+(showPayment?'<button type="button" class="aris-payment-open-btn" data-open-aris-payment><span>▦</span><b>Tampilkan QR pembayaran</b><small>Merchant Thailand · PromptPay demo</small></button>':'')+'</div>';
+ return '<div class="aris-host-actions"><button type="button" class="aris-menu-open-btn" data-open-aris-menu><span class="aris-menu-open-icon">▦</span><span class="aris-menu-open-copy"><b>Lihat katalog menu</b><small>33 pilihan · nasi dan lauk dipesan terpisah · harga dalam baht</small></span><span class="aris-menu-open-arrow">↗</span></button>'+(showPayment?'<button type="button" class="aris-payment-open-btn" data-open-aris-payment><span>▦</span><b>Tampilkan QR pembayaran</b><small>Merchant Thailand · PromptPay demo</small></button>':'')+'</div>';
 }
 function renderArisMenuModal(){
  const tabs=[['all','Semua menu'],...ARIS_PROJECTOR_MENU.map(g=>[g.key,g.title])];
@@ -1066,7 +1066,7 @@ async function refreshGameStatus(){
   $('hostOptions').innerHTML='';
   $('hostMedia').innerHTML=currentAnswered&&receipt
    ?'<div class="aris-host-panel"><span class="aris-host-kicker">KASIR · STRUK TRANSAKSI</span><h3>Pembayaran diterima</h3><div class="aris-host-stat"><span>Total transaksi</span><strong>฿'+Number(receipt.total_baht||0).toLocaleString('id-ID')+'</strong></div><div class="aris-host-stat"><span>Nilai Rupiah terkonversi</span><strong>Rp'+Number(receipt.idr_spent||0).toLocaleString('id-ID')+'</strong></div><div class="aris-host-stat"><span>Jumlah item</span><strong>'+Number((receipt.items||[]).reduce((n,item)=>n+Number(item.quantity||0),0))+' item</strong></div><p>Pesanan '+esc(s.team_name||'')+' berhasil dibayar. Fasilitator dapat menilai apakah kombinasi nasi, lauk, pelengkap, dan minuman sudah layak untuk satu kelompok.</p></div>'
-   :'<div class="aris-host-panel"><span class="aris-host-kicker">KASIR · SIMULASI BELANJA</span><h3>Warung Indonesia di Thailand</h3><div class="aris-host-stat"><span>Modal kelompok</span><strong>Rp100.000</strong></div><div class="aris-host-stat"><span>Harga pada katalog</span><strong>Baht Thailand · ฿</strong></div><div class="aris-host-stat"><span>Pilihan menu</span><strong>28 pilihan</strong></div><p>Peserta memilih menu dan menyusun keranjang dari HP. Tidak ada syarat jumlah porsi minimum. Nilai konversi Rupiah ditampilkan setelah transaksi berhasil.</p></div>';
+   :'<div class="aris-host-panel"><span class="aris-host-kicker">KASIR · SIMULASI BELANJA</span><h3>Warung Indonesia di Thailand</h3><div class="aris-host-stat"><span>Modal kelompok</span><strong>Rp100.000</strong></div><div class="aris-host-stat"><span>Harga pada katalog</span><strong>Baht Thailand · ฿</strong></div><div class="aris-host-stat"><span>Pilihan menu</span><strong>33 pilihan</strong></div><p>Peserta memilih menu dan menyusun keranjang dari HP. Tidak ada syarat jumlah porsi minimum. Nilai konversi Rupiah ditampilkan setelah transaksi berhasil.</p></div>';
   const arisHostPanel=$('hostMedia').querySelector('.aris-host-panel');
   if(arisHostPanel)arisHostPanel.insertAdjacentHTML('beforeend',buildArisHostMenu(!currentAnswered));
   if(currentAnswered)closeArisPaymentModal();
