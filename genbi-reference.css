@@ -711,3 +711,856 @@ body.kiosk-active #stageRankSlot tbody td:nth-child(2) b{
   body.kiosk-active #stageRankSlot>.panel{min-height:360px;padding:17px}
   body.kiosk-active #stageRankSlot .station-top{align-items:flex-start}
 }
+
+
+
+/* ================================================================
+   GENBI GAME PLAY SCREENS — facilitator projector + participant phone
+   Explicitly scoped to the active game so hidden dashboard styles
+   cannot make live questions disappear or become low-contrast.
+   ================================================================ */
+
+/* --- Facilitator projector: shared game canvas --- */
+body.kiosk-active .stage-game{
+  flex:1 1 auto;
+  min-height:0;
+  padding:clamp(16px,2.2vw,30px);
+  overflow:auto;
+  background:#f2f6f9!important;
+}
+body.kiosk-active .stage-game-slot{
+  display:block!important;
+  width:100%;
+  height:auto;
+  min-height:100%;
+  max-width:1580px;
+  margin:0 auto;
+}
+body.kiosk-active .stage-host-content{
+  display:grid!important;
+  grid-template-columns:minmax(320px,.88fr) minmax(0,1.12fr);
+  grid-template-areas:
+    "kicker media"
+    "question media"
+    "options media"
+    "answer media"
+    "controls media";
+  align-content:start;
+  align-items:start;
+  gap:13px 20px;
+  width:100%;
+  min-width:0;
+  min-height:100%;
+  margin:0 auto;
+}
+body.kiosk-active .stage-host-content .game-kicker{
+  grid-area:kicker;
+  display:block!important;
+  align-self:end;
+  margin:0;
+  padding:0 2px;
+  color:#256a9d!important;
+  font-size:11px!important;
+  font-weight:900;
+  letter-spacing:.12em;
+  line-height:1.4;
+}
+body.kiosk-active .stage-host-content .game-question{
+  grid-area:question;
+  display:block!important;
+  align-self:start;
+  width:100%;
+  min-width:0;
+  margin:0!important;
+  padding:clamp(20px,2.4vw,32px)!important;
+  color:#173b5f!important;
+  background:#fff!important;
+  border:1px solid #dfe8ef!important;
+  border-left:5px solid #246da5!important;
+  border-radius:16px!important;
+  box-shadow:0 8px 22px rgba(17,54,83,.055)!important;
+  text-align:left;
+}
+body.kiosk-active .stage-host-content .game-question b{
+  display:block;
+  color:#173b5f!important;
+  font-size:clamp(23px,2.3vw,35px)!important;
+  font-weight:850!important;
+  line-height:1.3!important;
+  letter-spacing:-.025em!important;
+  overflow-wrap:anywhere;
+}
+body.kiosk-active .stage-host-content .game-question p{
+  display:block;
+  margin:12px 0 0!important;
+  color:#647b8e!important;
+  font-size:clamp(13px,1.05vw,16px)!important;
+  font-weight:500;
+  line-height:1.6!important;
+}
+body.kiosk-active .stage-host-content .host-media-grid{
+  grid-area:media;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-content:start;
+  align-items:stretch;
+  gap:13px;
+  width:100%;
+  min-width:0;
+  max-height:none;
+  margin:0!important;
+  padding:0;
+}
+body.kiosk-active .stage-host-content .host-media-grid:empty{display:none!important}
+body.kiosk-active .stage-host-content .host-media-item{
+  min-width:0;
+  min-height:0;
+  max-height:calc(100vh - 190px);
+  margin:0;
+  border:1px solid #dfe7ee!important;
+  border-radius:14px;
+  background:#fff!important;
+  box-shadow:0 7px 20px rgba(17,54,83,.055);
+  overflow:hidden;
+}
+body.kiosk-active .stage-host-content .host-media-item img{
+  display:block;
+  width:100%;
+  max-height:calc(100vh - 235px);
+  object-fit:contain;
+  background:#fff;
+}
+body.kiosk-active .stage-host-content .host-media-item figcaption{
+  padding:9px 11px;
+  color:#536c81!important;
+  background:#f7f9fb!important;
+  border-top:1px solid #e7edf2;
+  font-size:11px!important;
+  line-height:1.45;
+}
+body.kiosk-active .stage-host-content .game-option-list{
+  grid-area:options;
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-content:start;
+  gap:9px;
+  width:100%;
+  min-width:0;
+  margin:0!important;
+}
+body.kiosk-active .stage-host-content .game-option{
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+  min-width:0;
+  padding:13px 15px!important;
+  color:#294963!important;
+  background:#fff!important;
+  border:1px solid #dce6ee!important;
+  border-radius:12px!important;
+  font-size:clamp(13px,1vw,15px)!important;
+  line-height:1.5;
+  box-shadow:0 3px 10px rgba(17,54,83,.035);
+}
+body.kiosk-active .stage-host-content .game-option strong{
+  flex:0 0 auto;
+  color:#216a9e!important;
+  font-size:inherit!important;
+}
+body.kiosk-active .stage-host-content .answer-list{
+  grid-area:answer;
+  display:grid;
+  gap:8px;
+  width:100%;
+  min-width:0;
+  color:#294963!important;
+}
+body.kiosk-active .stage-host-content .answer-list:empty{display:none!important}
+body.kiosk-active .stage-host-content .game-controls{
+  grid-area:controls;
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:9px;
+  width:100%;
+  margin:0!important;
+  padding-top:5px;
+}
+body.kiosk-active .stage-host-content .game-controls .btn{
+  min-height:43px;
+  padding:11px 17px!important;
+  border-radius:10px;
+  font-size:12px!important;
+  font-weight:850;
+}
+body.kiosk-active .stage-host-content .game-controls .btn.blue{
+  color:#fff!important;
+  background:#216da6!important;
+}
+body.kiosk-active .stage-host-content .game-controls .btn.red{
+  color:#fff!important;
+  background:#b94c49!important;
+}
+body.kiosk-active .stage-host-content .game-controls .btn.ghost{
+  color:#355a76!important;
+  background:#fff!important;
+  border:1px solid #d7e2eb!important;
+  box-shadow:none!important;
+}
+
+/* When a post has no supporting media, give the question full width. */
+body.kiosk-active .stage-host-content:has(.host-media-grid:empty){
+  grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"kicker" "question" "options" "answer" "controls";
+  max-width:1080px;
+}
+body.kiosk-active .stage-host-content:has(.host-media-grid:empty) .game-option-list{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+
+/* Pos 1 — QRIS receipt / merchant information */
+body.kiosk-active .stage-host-content .aris-host-panel{
+  grid-column:1/-1;
+  width:100%;
+  min-height:0;
+  padding:clamp(20px,2.4vw,32px);
+  color:#f5f9fc!important;
+  background:linear-gradient(145deg,#153f68,#1c5b85)!important;
+  border:1px solid #2a648d!important;
+  border-radius:16px;
+  box-shadow:0 8px 24px rgba(17,54,83,.12);
+}
+body.kiosk-active .stage-host-content .aris-host-panel h3{
+  color:#fff!important;
+  font-size:clamp(23px,2.3vw,32px)!important;
+  line-height:1.25;
+}
+body.kiosk-active .stage-host-content .aris-host-stat{
+  padding:12px 0;
+  border-color:#ffffff28!important;
+}
+body.kiosk-active .stage-host-content .aris-host-stat span{
+  color:#dce9f2!important;
+  font-size:clamp(12px,1vw,15px)!important;
+}
+body.kiosk-active .stage-host-content .aris-host-stat strong{
+  color:#f4d16e!important;
+  font-size:clamp(17px,1.65vw,24px)!important;
+}
+body.kiosk-active .stage-host-content .aris-host-panel p{
+  color:#d4e2ed!important;
+  font-size:13px!important;
+}
+
+/* Pos 2 — PEKA: keep the chat evidence large and legible. */
+body.kiosk-active .stage-host-content .host-media-grid.peka-media-grid{
+  display:block!important;
+  width:100%;
+  min-width:0;
+  max-height:none!important;
+  overflow:visible;
+}
+body.kiosk-active .stage-host-content .peka-gallery{
+  width:100%;
+  padding:16px;
+  gap:12px;
+  border:1px solid #dce6ed;
+  border-radius:15px;
+  background:#fff!important;
+  box-shadow:0 8px 22px rgba(17,54,83,.06);
+}
+body.kiosk-active .stage-host-content .peka-gallery-head{
+  color:#173b5f!important;
+}
+body.kiosk-active .stage-host-content .peka-gallery-kicker{
+  color:#286b9b!important;
+  font-size:10px!important;
+}
+body.kiosk-active .stage-host-content .peka-gallery-title{
+  color:#173b5f!important;
+  font-size:15px!important;
+}
+body.kiosk-active .stage-host-content .peka-gallery-count{
+  color:#285a7d!important;
+  background:#eef4f8!important;
+  border:1px solid #dce6ed!important;
+}
+body.kiosk-active .stage-host-content .peka-slide{
+  display:grid;
+  place-items:center;
+  min-height:0;
+  max-height:calc(100vh - 290px);
+  margin:0;
+  padding:10px;
+  border:1px solid #e0e8ef;
+  border-radius:12px;
+  background:#f8fafc;
+  overflow:hidden;
+}
+body.kiosk-active .stage-host-content .peka-slide img{
+  display:block;
+  width:auto;
+  max-width:100%;
+  max-height:calc(100vh - 320px);
+  height:auto;
+  object-fit:contain;
+}
+body.kiosk-active .stage-host-content .peka-gallery-arrow{
+  color:#245b80!important;
+  background:#f2f6f9!important;
+  border:1px solid #dce6ed!important;
+  border-radius:9px;
+  font-size:11px;
+}
+
+/* Pos 3 — matching: full-width activity board, not a narrow sidebar. */
+body.kiosk-active .stage-game-slot.stage-match-mode .stage-host-content{
+  grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"kicker" "question" "media" "answer" "controls";
+  gap:11px;
+  max-width:1500px;
+}
+body.kiosk-active .stage-game-slot.stage-match-mode .stage-host-content .game-question{
+  padding:16px 20px!important;
+  border-left-width:4px!important;
+}
+body.kiosk-active .stage-game-slot.stage-match-mode .stage-host-content .game-question b{
+  font-size:clamp(19px,1.65vw,25px)!important;
+}
+body.kiosk-active .stage-game-slot.stage-match-mode .host-media-grid{
+  display:block!important;
+  width:100%;
+}
+body.kiosk-active .stage-host-content .econ-host-match{
+  width:100%;
+  padding:clamp(14px,1.6vw,22px);
+  color:#233f57!important;
+  background:#fff!important;
+  border:1px solid #dce6ee!important;
+  border-radius:15px;
+  box-shadow:0 8px 22px rgba(17,54,83,.05);
+}
+body.kiosk-active .stage-host-content .econ-host-match>header{
+  align-items:center;
+  margin-bottom:14px;
+  padding-bottom:12px;
+  border-bottom:1px solid #e8eef3;
+}
+body.kiosk-active .stage-host-content .econ-host-match>header span{
+  color:#2a6f9f!important;
+  font-size:10px!important;
+  letter-spacing:.12em;
+}
+body.kiosk-active .stage-host-content .econ-host-match h3{
+  color:#173e65!important;
+  font-size:clamp(21px,1.8vw,28px)!important;
+  line-height:1.25;
+}
+body.kiosk-active .stage-host-content .econ-host-match p{
+  color:#6a7f91!important;
+  font-size:12px!important;
+  line-height:1.5;
+}
+body.kiosk-active .stage-host-content .econ-host-match>header>b{
+  color:#236b4b!important;
+  background:#edf7f0!important;
+  border:1px solid #cfe7d6!important;
+  font-size:10px!important;
+}
+body.kiosk-active .stage-host-content .econ-host-columns{
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;
+  gap:14px!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+body.kiosk-active .stage-host-content .econ-host-columns>div{
+  display:grid;
+  align-content:start;
+  gap:7px;
+  min-width:0;
+  max-height:calc(100vh - 350px);
+  overflow:auto;
+  padding:0 5px 0 0;
+}
+body.kiosk-active .stage-host-content .econ-host-columns h4{
+  position:sticky;
+  top:0;
+  z-index:2;
+  margin:0 0 3px;
+  padding:10px 8px;
+  color:#315f80!important;
+  background:#f1f6fa!important;
+  border-radius:8px;
+  font-size:10px!important;
+  letter-spacing:.12em;
+}
+body.kiosk-active .stage-host-content .econ-host-columns article{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  padding:11px 12px!important;
+  color:#304c63!important;
+  background:#fbfcfd!important;
+  border:1px solid #e1e9ef!important;
+  border-radius:10px;
+  font-size:clamp(12px,.95vw,14px)!important;
+  font-weight:500;
+  line-height:1.5!important;
+}
+body.kiosk-active .stage-host-content .econ-host-columns article b{
+  flex:0 0 auto;
+  min-width:25px;
+  color:#21699b!important;
+  font-size:13px!important;
+  font-weight:900;
+}
+body.kiosk-active .stage-host-content .econ-host-submitted{
+  margin-top:13px;
+  padding:13px;
+  color:#294a62!important;
+  background:#f5f8fb!important;
+  border:1px solid #e0e8ef!important;
+  border-radius:10px;
+}
+body.kiosk-active .stage-host-content .econ-host-submitted>b{
+  color:#286b9a!important;
+  font-size:10px!important;
+  letter-spacing:.1em;
+}
+
+/* Pos 4 — puzzle and YES/NO */
+body.kiosk-active .stage-host-content .host-media-grid.cbpr-host-grid{
+  display:block!important;
+  width:100%;
+}
+body.kiosk-active .stage-host-content .cbpr-host-puzzle{
+  width:100%;
+  padding:clamp(15px,1.8vw,23px);
+  color:#f7fbff!important;
+  background:linear-gradient(145deg,#153f68,#103456)!important;
+  border:1px solid #24557a!important;
+  border-radius:16px;
+}
+body.kiosk-active .stage-host-content .cbpr-host-head h3{font-size:clamp(22px,2vw,30px)!important}
+body.kiosk-active .stage-host-content .cbpr-host-head p{font-size:12px!important;color:#d8e5ef!important}
+body.kiosk-active .stage-host-content .cbpr-host-images{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px;
+}
+body.kiosk-active .stage-host-content .cbpr-host-images figure{
+  padding:10px;
+  border:1px solid #dbe6ee!important;
+  border-radius:11px;
+  background:#fff!important;
+}
+body.kiosk-active .stage-host-content .cbpr-host-images figcaption{
+  min-height:0;
+  color:#365873!important;
+  font-size:10px!important;
+  line-height:1.5;
+}
+body.kiosk-active .stage-host-content .cbpr-host-status{
+  padding:13px;
+  background:#ffffff12!important;
+  border-color:#ffffff30!important;
+}
+body.kiosk-active .stage-host-content .cbpr-host-status b{font-size:12px!important}
+body.kiosk-active .stage-host-content .cbpr-host-status span{font-size:12px!important;color:#d7e5ee!important}
+body.kiosk-active .stage-host-content .cbpr-host-yesno{
+  width:100%;
+  margin:0;
+  padding:clamp(24px,3vw,40px);
+  background:#fff!important;
+  border:1px solid #dce6ee!important;
+  border-radius:16px;
+  box-shadow:0 8px 22px rgba(17,54,83,.06);
+}
+body.kiosk-active .stage-host-content .cbpr-host-yesno small{
+  color:#276c9b!important;
+  font-size:11px!important;
+}
+body.kiosk-active .stage-host-content .cbpr-host-yesno strong{
+  color:#173e65!important;
+  font-size:clamp(38px,5vw,60px)!important;
+}
+body.kiosk-active .stage-host-content .cbpr-host-yesno p{
+  color:#697f90!important;
+  font-size:13px!important;
+}
+
+/* Participant game layout: questions/options are comfortable to read. */
+body:has(#appView) #gameView{
+  width:100%;
+  max-width:1050px;
+  margin:0 auto;
+}
+body:has(#appView) #gameView>.section-head{
+  align-items:center;
+  gap:14px;
+  margin-bottom:17px;
+}
+body:has(#appView) #gameView>.section-head h2{
+  color:#173e65!important;
+  font-size:clamp(20px,3vw,27px);
+  line-height:1.25;
+}
+body:has(#appView) #gameView>.section-head p{
+  color:#6e8293!important;
+  font-size:13px;
+  line-height:1.55;
+}
+body:has(#appView) #standardGameCard{
+  width:100%;
+  padding:clamp(18px,3vw,28px);
+  border:1px solid #dfe8ef;
+  border-radius:18px;
+  background:#fff;
+  box-shadow:0 10px 28px rgba(17,54,83,.06);
+}
+body:has(#appView) #standardGameCard .game-kicker{
+  color:#28709f!important;
+  font-size:10px!important;
+  letter-spacing:.13em;
+}
+body:has(#appView) #standardGameCard .game-question{
+  margin:12px 0 18px!important;
+  color:#173e65!important;
+  font-size:clamp(19px,2.5vw,27px)!important;
+  font-weight:800!important;
+  line-height:1.45!important;
+  letter-spacing:-.02em;
+}
+body:has(#appView) #standardGameCard .option-list{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:11px;
+}
+body:has(#appView) #standardGameCard .option{
+  min-height:60px;
+  align-items:center;
+  padding:15px 16px!important;
+  border:1px solid #dfe7ee!important;
+  border-radius:13px!important;
+  background:#fbfcfd!important;
+  color:#294963!important;
+  font-size:14px!important;
+  line-height:1.5!important;
+}
+body:has(#appView) #standardGameCard .option:hover{
+  border-color:#8db4d1!important;
+  background:#f1f7fb!important;
+}
+body:has(#appView) #standardGameCard .option .letter{
+  width:30px;height:30px;flex:0 0 30px;
+  color:#205f8d!important;
+  background:#eaf2f8!important;
+  border-radius:9px;
+  font-size:12px!important;
+  font-weight:900;
+}
+body:has(#appView) #standardGameCard .multi-option{
+  align-items:flex-start;
+  padding:15px!important;
+  font-size:14px!important;
+  line-height:1.5;
+}
+body:has(#appView) #standardGameCard .multi-option input{
+  width:20px;height:20px;flex:0 0 20px;
+}
+body:has(#appView) #standardGameCard .result,
+body:has(#appView) #standardGameCard .note{
+  font-size:13px!important;
+  line-height:1.6!important;
+}
+body:has(#appView) #standardGameCard .btn{
+  min-height:43px;
+  padding:11px 16px;
+  font-size:12px;
+}
+
+/* Pos 3 participant matching — restore readable type sizes. */
+body:has(#appView) .econ-match-game{
+  display:grid;
+  gap:14px;
+  width:100%;
+}
+body:has(#appView) .econ-match-intro{
+  padding:16px 18px;
+  border-radius:14px;
+  background:linear-gradient(110deg,#123b66,#1d5f8d)!important;
+}
+body:has(#appView) .econ-match-intro span{
+  color:#f2cf70!important;
+  font-size:10px!important;
+}
+body:has(#appView) .econ-match-intro h3{
+  margin:5px 0;
+  color:#fff!important;
+  font-size:clamp(19px,2.2vw,24px)!important;
+}
+body:has(#appView) .econ-match-intro p{
+  color:#d9e6f0!important;
+  font-size:12px!important;
+  line-height:1.55;
+}
+body:has(#appView) .econ-match-intro>strong{
+  flex-basis:68px;
+  padding:10px;
+  color:#fff!important;
+  font-size:23px!important;
+}
+body:has(#appView) .econ-match-intro>strong small{
+  color:#dbe7ef!important;
+  font-size:9px!important;
+}
+body:has(#appView) .econ-match-instruction{
+  padding:10px 13px;
+  color:#526d82!important;
+  font-size:11px!important;
+  line-height:1.5;
+}
+body:has(#appView) .econ-match-instruction span{
+  width:22px;height:22px;
+  background:#236b9e!important;
+  font-size:10px!important;
+}
+body:has(#appView) .econ-match-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:13px;
+  align-items:start;
+}
+body:has(#appView) .econ-match-questions,
+body:has(#appView) .econ-match-answers{
+  min-width:0;
+  padding:13px;
+  border:1px solid #dfe7ee!important;
+  border-radius:13px;
+  background:#f8fafc!important;
+}
+body:has(#appView) .econ-match-section-title{
+  margin-bottom:10px;
+  color:#315f80!important;
+  font-size:10px!important;
+  letter-spacing:.12em;
+}
+body:has(#appView) .econ-match-questions{gap:9px}
+body:has(#appView) .econ-match-question{
+  padding:12px;
+  border:1px solid #e0e8ee!important;
+  border-radius:11px;
+  background:#fff!important;
+}
+body:has(#appView) .econ-match-question-top{
+  gap:8px;
+  margin-bottom:8px;
+}
+body:has(#appView) .econ-match-question-top>span{
+  width:28px;height:28px;flex:0 0 28px;
+  border-radius:8px;
+  color:#1d5f8e!important;
+  background:#eaf2f8!important;
+  font-size:11px!important;
+}
+body:has(#appView) .econ-match-question-top small{
+  color:#71869a!important;
+  font-size:8px!important;
+  letter-spacing:.07em;
+}
+body:has(#appView) .econ-match-question p{
+  margin:0 0 10px;
+  color:#2d4a62!important;
+  font-size:13px!important;
+  line-height:1.55!important;
+}
+body:has(#appView) .econ-match-drop{
+  min-height:46px;
+  gap:9px;
+  padding:9px 11px;
+  color:#667f91!important;
+  background:#f2f7fa!important;
+  border:1px dashed #9ab2c3!important;
+  border-radius:9px;
+}
+body:has(#appView) .econ-match-drop>span{
+  color:#687f90!important;
+  font-size:11px!important;
+  line-height:1.45;
+}
+body:has(#appView) .econ-match-drop>b{
+  width:27px;height:27px;flex:0 0 27px;
+  color:#fff!important;
+  background:#246b9e!important;
+  border-radius:7px;
+  font-size:10px!important;
+}
+body:has(#appView) .econ-match-drop.filled{
+  color:#245f42!important;
+  background:#eff8f2!important;
+  border-color:#8fbea0!important;
+}
+body:has(#appView) .econ-match-drop.filled>b{background:#28774d!important}
+body:has(#appView) .econ-match-answer-list{gap:8px}
+body:has(#appView) .econ-match-answer{
+  grid-template-columns:30px minmax(0,1fr);
+  align-items:start;
+  gap:9px;
+  min-height:54px;
+  padding:11px 12px;
+  color:#2e4e67!important;
+  background:#fff!important;
+  border:1px solid #dfe7ee!important;
+  border-radius:10px;
+  cursor:pointer;
+}
+body:has(#appView) .econ-match-answer>b{
+  width:28px;height:28px;
+  color:#1e608f!important;
+  background:#eaf2f8!important;
+  border-radius:8px;
+  font-size:10px!important;
+}
+body:has(#appView) .econ-match-answer>span{
+  color:#36546c!important;
+  font-size:12px!important;
+  line-height:1.45!important;
+}
+body:has(#appView) .econ-match-answer>small{
+  color:#26764c!important;
+  font-size:9px!important;
+  line-height:1.4;
+}
+body:has(#appView) .econ-match-answer.used{
+  border-color:#9ac6a8!important;
+  background:#f2f9f4!important;
+}
+body:has(#appView) .econ-match-answer.selected{
+  border:2px solid #d5a947!important;
+  background:#fff9e9!important;
+}
+body:has(#appView) .econ-match-actions{gap:10px}
+body:has(#appView) .econ-match-reset,
+body:has(#appView) .econ-match-submit{
+  min-height:43px;
+  padding:11px 15px;
+  border-radius:10px;
+  font-size:11px!important;
+}
+body:has(#appView) .econ-match-reset{
+  color:#3f6179!important;
+  background:#f0f5f8!important;
+  border:1px solid #dbe5ec!important;
+}
+body:has(#appView) .econ-match-submit{
+  color:#fff!important;
+  background:#1d7952!important;
+}
+body:has(#appView) .econ-match-game .result,
+body:has(#appView) .econ-match-game .note{
+  font-size:12px!important;
+  line-height:1.6!important;
+}
+
+/* Mobile matching: answer bank stays reachable while the team fills slots. */
+@media(max-width:760px){
+  body:has(#appView) #gameView>.section-head{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+  body:has(#appView) #standardGameCard{
+    padding:15px;
+    border-radius:15px;
+  }
+  body:has(#appView) #standardGameCard .option-list{
+    grid-template-columns:1fr;
+  }
+  body:has(#appView) .econ-match-layout{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"answers" "questions";
+    gap:12px;
+  }
+  body:has(#appView) .econ-match-answers{
+    grid-area:answers;
+    position:sticky;
+    top:6px;
+    z-index:9;
+    max-height:32vh;
+    overflow:auto;
+    padding:10px;
+    background:#f5f8fb!important;
+    box-shadow:0 7px 18px rgba(17,54,83,.10);
+  }
+  body:has(#appView) .econ-match-questions{
+    grid-area:questions;
+    padding:10px;
+  }
+  body:has(#appView) .econ-match-answer-list{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:7px;
+  }
+  body:has(#appView) .econ-match-answer{
+    grid-template-columns:25px minmax(0,1fr);
+    gap:7px;
+    min-height:54px;
+    padding:9px 8px;
+  }
+  body:has(#appView) .econ-match-answer>b{
+    width:24px;height:24px;font-size:9px!important;
+  }
+  body:has(#appView) .econ-match-answer>span{
+    font-size:11px!important;
+    line-height:1.4!important;
+  }
+  body:has(#appView) .econ-match-question p{
+    font-size:13px!important;
+  }
+  body:has(#appView) .econ-match-drop{
+    min-height:45px;
+  }
+  body:has(#appView) .econ-match-intro{
+    align-items:flex-start;
+    padding:13px;
+  }
+  body:has(#appView) .econ-match-intro p{font-size:11px!important}
+}
+@media(max-width:390px){
+  body:has(#appView) .econ-match-answer-list{grid-template-columns:1fr}
+  body:has(#appView) .econ-match-answers{max-height:35vh}
+}
+
+/* Responsive projector gameplay: stack cleanly instead of squeezing columns. */
+@media(max-width:1050px){
+  body.kiosk-active .stage-game{padding:14px}
+  body.kiosk-active .stage-host-content{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"kicker" "question" "options" "media" "answer" "controls";
+    gap:11px;
+  }
+  body.kiosk-active .stage-host-content .host-media-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  body.kiosk-active .stage-game-slot.stage-match-mode .stage-host-content{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"kicker" "question" "media" "answer" "controls";
+  }
+  body.kiosk-active .stage-host-content .econ-host-columns>div{
+    max-height:48vh;
+  }
+  body.kiosk-active .stage-host-content .peka-slide{
+    max-height:55vh;
+  }
+}
+@media(max-width:620px){
+  body.kiosk-active .stage-game{padding:10px}
+  body.kiosk-active .stage-host-content{gap:9px}
+  body.kiosk-active .stage-host-content .game-question{padding:17px!important}
+  body.kiosk-active .stage-host-content .game-question b{font-size:21px!important}
+  body.kiosk-active .stage-host-content .game-question p{font-size:12px!important}
+  body.kiosk-active .stage-host-content .host-media-grid{grid-template-columns:1fr}
+  body.kiosk-active .stage-host-content .game-option-list{grid-template-columns:1fr}
+  body.kiosk-active .stage-host-content .econ-host-columns{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  body.kiosk-active .stage-host-content .econ-host-columns>div{max-height:42vh}
+  body.kiosk-active .stage-host-content .cbpr-host-images{grid-template-columns:1fr!important}
+}
