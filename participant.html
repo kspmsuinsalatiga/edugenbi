@@ -1169,7 +1169,15 @@ async function submitAnswer(answer,button){
   await loadScoreboard();
   if(data.completed){
    stopCbprRoundPolling();
-   $('answerResult').insertAdjacentHTML('beforeend','<p class="result">Semua ronde pos ini selesai. Nilai kelompok telah diperbarui pada leaderboard.</p>');
+   const finalPoints=Number(data.total_score??data.score??0);
+   const completionText=mission==='ekonomi'
+    ?'Pos 4 selesai. Nilai akhir hasil gabungan waktu puzzle dan 20 soal Yes/No adalah '+finalPoints+'/100.'
+    :mission==='bi'
+     ?'Pos 3 selesai. Nilai dari 10 pasangan sudah masuk ke leaderboard: '+finalPoints+'/100.'
+     :mission==='peka'
+      ?'Semua 4 soal PEKA selesai. Total nilai kelompok: '+finalPoints+'/100.'
+      :'Seluruh ronde pos selesai. Nilai kelompok: '+finalPoints+'/100.';
+   $('answerResult').insertAdjacentHTML('beforeend','<p class="result">'+esc(completionText)+'</p>');
   }
  }catch(e){if(button)button.disabled=false;toast(e.message||'Jawaban gagal dikirim.');}
 }
