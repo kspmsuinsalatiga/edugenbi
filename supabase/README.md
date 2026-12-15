@@ -44,6 +44,7 @@ The matching migration files are:
 - `20261215_four_posts_auto_scoring.sql`
 - `20261215_reset_partial_score_when_restarting_pos.sql`
 - `20261215_hide_final_challenge_from_result_rpcs.sql`
+- `20261215_validate_cbpr_puzzle_layout.sql`
 
 ## RLS controls
 - Participants may create only their own pending request, read their own request, and delete their own rejected request to reapply.
