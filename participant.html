@@ -357,7 +357,7 @@ body{background:#f2f6f8;color:#1d3550}
   <aside class="aris-cart-panel">
    <div class="aris-cart-heading"><div><span class="aris-kicker">KERANJANG KELOMPOK</span><h3>Pesanan tim</h3></div><span class="aris-cart-count" id="arisCartCount">0 item</span></div>
    <div class="aris-cart-items" id="arisCartItems"><div class="aris-cart-empty"><span>＋</span><b>Keranjang masih kosong</b><small>Pilih menu dari daftar di sebelah kiri.</small></div></div>
-   <div class="aris-cart-footer"><div class="aris-total-row"><span>Total belanja</span><strong id="arisTotal">฿0</strong></div><p>Nilai konversi Rupiah baru ditampilkan setelah pembayaran berhasil.</p><button class="btn aris-pay-btn" id="arisCheckoutBtn" type="button">Scan QR untuk bayar <span>↗</span></button><div class="aris-feedback" id="arisFeedback" role="status">Pilih menu sesuai kebutuhan, lalu lanjutkan ke pembayaran simulasi.</div></div>
+   <div class="aris-cart-footer"><div class="aris-total-row"><span>Total belanja</span><strong id="arisTotal">฿0</strong></div><p id="arisBalanceLine" class="aris-balance-line">Perkiraan Rupiah: Rp0 · Sisa saldo: Rp100.000</p><button class="btn aris-pay-btn" id="arisCheckoutBtn" type="button" disabled>Scan QR untuk bayar <span>↗</span></button><div class="aris-feedback" id="arisFeedback" role="status">Pilih menu sesuai kebutuhan, lalu lanjutkan ke pembayaran simulasi.</div></div>
   </aside>
  </div>
  <section id="arisReceipt" class="aris-receipt hidden"></section>
@@ -420,19 +420,14 @@ const MISSIONS=[
 ];
 
 const ARIS_MENU=[
- {id:'main-geprek',name:'Ayam Geprek + Nasi',category:'Paket nasi dan lauk',group:'main',price:21,desc:'Ayam geprek dengan nasi hangat.'},
- {id:'main-telur',name:'Nasi Telur',category:'Paket nasi dan lauk',group:'main',price:15,desc:'Nasi dan telur untuk santap sederhana.'},
- {id:'main-tempe-tahu',name:'Nasi Tempe Tahu',category:'Paket nasi dan lauk',group:'main',price:13,desc:'Paduan tempe dan tahu dengan nasi.'},
- {id:'main-ayam-kecap',name:'Nasi Ayam Kecap',category:'Paket nasi dan lauk',group:'main',price:28,desc:'Ayam kecap dengan nasi.'},
- {id:'main-ayam-suwir',name:'Nasi Ayam Suwir',category:'Paket nasi dan lauk',group:'main',price:24,desc:'Ayam suwir berbumbu dan nasi.'},
- {id:'main-nasi-goreng',name:'Nasi Goreng',category:'Paket nasi dan lauk',group:'main',price:28,desc:'Nasi goreng khas kantin.'},
+ {id:'main-nasi-goreng',name:'Nasi Goreng',category:'Nasi',group:'main',price:28,desc:'Nasi goreng sebagai pilihan nasi tanpa lauk tambahan.'},
  {id:'side-ayam-goreng',name:'Ayam Goreng',category:'Lauk tambahan',group:'side',price:15,desc:'Lauk pendamping.'},
  {id:'side-telur',name:'Telur Ceplok',category:'Lauk tambahan',group:'side',price:9,desc:'Telur ceplok siap santap.'},
  {id:'side-tempe',name:'Tempe Goreng',category:'Lauk tambahan',group:'side',price:4,desc:'Tempe goreng renyah.'},
  {id:'side-tahu',name:'Tahu Goreng',category:'Lauk tambahan',group:'side',price:2,desc:'Tahu goreng sederhana.'},
  {id:'side-perkedel',name:'Perkedel',category:'Lauk tambahan',group:'side',price:4,desc:'Perkedel kentang.'},
  {id:'side-bakwan',name:'Bakwan Jagung',category:'Lauk tambahan',group:'side',price:4,desc:'Bakwan jagung gurih.'},
- {id:'nasi-putih',name:'Nasi Putih',category:'Sayuran dan pelengkap',group:'veg',price:6,desc:'Nasi putih sebagai makanan pokok.'},
+ {id:'nasi-putih',name:'Nasi Putih',category:'Nasi',group:'main',price:6,desc:'Nasi putih sebagai pilihan nasi utama.'},
  {id:'sayur-sop',name:'Sayur Sop',category:'Sayuran dan pelengkap',group:'veg',price:9,desc:'Sayur sop hangat.'},
  {id:'sayur-bayam',name:'Sayur Bayam',category:'Sayuran dan pelengkap',group:'veg',price:6,desc:'Sayur bayam.'},
  {id:'oseng-tempe',name:'Oseng Tempe',category:'Sayuran dan pelengkap',group:'veg',price:6,desc:'Oseng tempe berbumbu.'},
@@ -454,7 +449,7 @@ const ARIS_MENU=[
  {id:'drink-pop-ice',name:'Pop Ice',category:'Minuman',group:'drink',price:13,desc:'Minuman Pop Ice.'},
  {id:'drink-juice',name:'Jus',category:'Minuman',group:'drink',price:19,desc:'Jus buah.'},
 ];
-const ARIS_CATEGORIES=[['all','Semua menu'],['main','Paket nasi'],['side','Lauk tambahan'],['veg','Sayur & pelengkap'],['snack','Jajanan'],['drink','Minuman']];
+const ARIS_CATEGORIES=[['all','Semua menu'],['main','Nasi'],['side','Lauk'],['veg','Sayur & pelengkap'],['snack','Jajanan'],['drink','Minuman']];
 
 const ARIS_QR_MERCHANTS={
  bkk:{key:'bkk',name:'GENBI Food Court Bangkok',area:'Pratunam · Bangkok, Thailand',code:'GENBI-TH-BKK-01'}
@@ -1008,7 +1003,7 @@ function restoreArisCart(sessionId){
 }
 function changeArisQty(id,delta){
  const item=ARIS_MENU.find(x=>x.id===id);if(!item||arisReceipt)return;
- const next=Math.max(0,Math.min(25,arisQty(id)+delta));
+ const next=Math.max(0,arisQty(id)+delta);
  if(next===0)delete arisCart[id];else arisCart[id]=next;
  persistArisCart();
  drawArisMenu();drawArisCartSummary();
@@ -1025,11 +1020,17 @@ function drawArisCartSummary(){
  $('arisCartCount').textContent=rows.reduce((n,x)=>n+arisQty(x.id),0)+' item';
  $('arisTotal').textContent='฿'+total.toLocaleString('id-ID');
  $('arisCartItems').innerHTML=rows.length?rows.map(item=>'<div class="aris-cart-row"><div class="aris-cart-row-copy"><b>'+esc(item.name)+'</b><small>฿'+item.price+' × '+arisQty(item.id)+'</small></div><div class="aris-cart-row-actions"><strong>฿'+(item.price*arisQty(item.id))+'</strong><div class="aris-mini-qty"><button type="button" data-aris-dec="'+item.id+'" aria-label="Kurangi">−</button><b>'+arisQty(item.id)+'</b><button type="button" data-aris-inc="'+item.id+'" aria-label="Tambah">+</button></div></div></div>').join(''):'<div class="aris-cart-empty"><span>＋</span><b>Keranjang masih kosong</b><small>Pilih menu dari daftar di sebelah kiri.</small></div>';
- $('arisCheckoutBtn').disabled=!rows.length;
+ const idrTotal=total*538,remaining=Math.max(0,100000-idrTotal),withinBalance=idrTotal<=100000;
+ $('arisCheckoutBtn').disabled=!rows.length||!withinBalance;
+ const balanceLine=$('arisBalanceLine');
+ if(balanceLine){
+  balanceLine.textContent='Perkiraan Rupiah: Rp'+idrTotal.toLocaleString('id-ID')+' · Sisa saldo: Rp'+remaining.toLocaleString('id-ID');
+  balanceLine.classList.toggle('over',!withinBalance);
+ }
  $('arisDockCount').textContent=rows.reduce((n,x)=>n+arisQty(x.id),0)+' item';
  $('arisDockTotal').textContent='฿'+total.toLocaleString('id-ID');
- $('arisDockAction').disabled=!rows.length||!!arisReceipt;
- $('arisDockAction').textContent='Scan QR & bayar';
+ $('arisDockAction').disabled=!rows.length||!withinBalance||!!arisReceipt;
+ $('arisDockAction').textContent=withinBalance?'Scan QR & bayar':'Saldo tidak cukup';
 }
 function showArisReceipt(receipt){
  arisReceipt=receipt;closeArisPaymentFlow();
@@ -1111,6 +1112,12 @@ async function checkoutArisCart(){
  if(!arisPaymentMerchantKey){showArisPayError('arisPayPinError','Scan QR merchant terlebih dahulu.');return;}
  const items=arisSelected().map(item=>({id:item.id,qty:arisQty(item.id)}));
  if(!items.length){setArisMessage('Pilih menu terlebih dahulu.','warn');return;}
+ const idrTotal=arisTotal()*538;
+ if(idrTotal>100000){
+  setArisMessage('Saldo kelompok tidak mencukupi. Kurangi pesanan sampai total konversi maksimal Rp100.000.','error');
+  showArisPayError('arisPayPinError','Total pesanan setara Rp'+idrTotal.toLocaleString('id-ID')+'. Saldo tersedia Rp100.000.');
+  return;
+ }
  const btn=$('arisCheckoutBtn');btn.disabled=true;btn.innerHTML='Memproses pembayaran…';
  setArisMessage('Kasir sedang memeriksa pesanan kelompok.','info');
  try{
@@ -1208,8 +1215,9 @@ async function init(){
 }
 
 $('arisDockAction').addEventListener('click',()=>{
- if(arisPortions()>=10)startScanner('payment');
- else $('arisMenuGrid').scrollIntoView({behavior:'smooth',block:'start'});
+ if(!arisSelected().length){$('arisMenuGrid').scrollIntoView({behavior:'smooth',block:'start'});return;}
+ if(arisTotal()*538>100000){toast('Total pesanan melebihi saldo kelompok Rp100.000. Kurangi jumlah menu.');return;}
+ startScanner('payment');
 });
 $('arisReturnHome').addEventListener('click',()=>{
  closeArisPaymentFlow();$('gameView').classList.add('hidden');$('scoreView').classList.remove('hidden');showTab('home');
@@ -1233,7 +1241,7 @@ $('arisCartItems').addEventListener('click',e=>{
  else if(dec)changeArisQty(dec.dataset.arisDec,-1);
 });
 $('arisSearch').addEventListener('input',e=>{arisSearchTerm=e.target.value.trim().toLowerCase();drawArisMenu();});
-$('arisCheckoutBtn').addEventListener('click',()=>startScanner('payment'));
+$('arisCheckoutBtn').addEventListener('click',()=>{if(arisTotal()*538>100000){setArisMessage('Saldo tidak cukup untuk pesanan ini. Kurangi jumlah menu terlebih dahulu.','error');return;}startScanner('payment');});
 $('arisPayClose').addEventListener('click',closeArisPaymentFlow);
 $('arisPayAmount').addEventListener('input',updateArisPayConversion);
 $('arisPayContinue').addEventListener('click',continueArisPayment);
