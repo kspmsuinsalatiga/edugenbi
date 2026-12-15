@@ -703,7 +703,20 @@ async function loadSelectedManualScore(){
 function answerLabel(answer,options,missionKey){
  if(!answer)return 'Belum dijawab';
  if(missionKey==='aris'){
-  try{const receipt=JSON.parse(answer);if(receipt&&Array.isArray(receipt.items))return receipt.items.map(x=>String(x.name||'Menu')+' × '+Number(x.quantity||0)).join(', ')+' · Total ฿'+Number(receipt.total_baht||0);}catch(_){}
+  try{
+   const receipt=JSON.parse(answer);
+   if(receipt&&Array.isArray(receipt.items)){
+    const items=receipt.items.map(x=>String(x.name||'Menu')+' × '+Number(x.quantity||0)).join(', ');
+    return items+' · Total ฿'+Number(receipt.total_baht||0)+' · Rp'+Number(receipt.idr_spent||0).toLocaleString('id-ID')+' · Sisa Rp'+Number(receipt.remaining_idr||0).toLocaleString('id-ID');
+   }
+  }catch(_){}
+ }
+ if(missionKey==='ekonomi'){
+  try{
+   const puzzle=JSON.parse(answer);
+   if(Array.isArray(puzzle.front)&&Array.isArray(puzzle.back))
+    return 'Puzzle tersusun lengkap · Sisi depan '+puzzle.front.length+'/16 · Sisi belakang '+puzzle.back.length+'/16';
+  }catch(_){}
  }
  return String(answer).split('|').map(value=>(options||[]).find(o=>o.value===value)?.label||value).join(', ');
 }
@@ -952,7 +965,7 @@ function renderRoundReview(s){
    ?formatMatchingPairs(a.answer,a.correct_answer,a.media,a.options)
    :'<p class="round-review-answer"><b>Jawaban kelompok:</b> '+esc(answerLabel(a.answer,a.options,mission))+'</p>';
   if(max===0)return '<article class="round-review-card"><header><div><b>Ronde '+Number(a.round_no)+' · Tugas pembuka</b><span class="tag yes">TERCATAT</span></div><small>Tidak berbobot poin</small></header><p class="round-review-prompt">'+esc(a.prompt||'Tugas pembuka')+'</p>'+submitted+'</article>';
-  const heading=isPuzzle?'Puzzle Rupiah':isYesNo?'Pernyataan '+(Number(a.round_no)-1)+' / 20':isMatching?'Mencocokkan konsep':'Soal '+Number(a.round_no)+' / 4';
+  const heading=isPuzzle?'Puzzle Rupiah':isYesNo?'Pernyataan '+(Number(a.round_no)-1)+' / 20':isMatching?'Mencocokkan konsep':mission==='aris'?'Transaksi belanja':'Soal '+Number(a.round_no)+' / 4';
   let detail=isMatching?'<div class="econ-pairs-review">'+submitted+'</div>':submitted;
   if(!isMatching&&a.correct_answer)detail+='<p class="fac-correct-answer"><b>Kunci:</b> '+esc(answerLabel(a.correct_answer,a.options,mission))+'</p>';
   if(autoMission){
@@ -966,7 +979,7 @@ function renderRoundReview(s){
    return '<article class="round-review-card auto-graded"><header><div><b>'+heading+'</b><span class="tag yes">DINILAI OTOMATIS</span></div><strong class="auto-score">'+points+' / '+max+' poin</strong></header><p class="round-review-prompt">'+esc(a.prompt||'Tantangan')+'</p>'+detail+timing+(a.explanation?'<p class="fac-explanation">'+esc(a.explanation)+'</p>':'')+'</article>';
   }
   const auto=suggestedRoundPoints(a);
-  const value=graded?Number(a.points_awarded??a.points??0):auto;
+  const value=graded?Number(a.points_awarded??a.points??0):'';
   return '<article class="round-review-card"><header><div><b>'+heading+' · '+(graded?'Sudah dinilai':'Jawaban baru masuk')+'</b><span class="tag '+(graded?'yes':'')+'">'+(graded?'DINILAI':'MENUNGGU PENILAIAN')+'</span></div><small>Maks. '+max+' poin</small></header><p class="round-review-prompt">'+esc(a.prompt||'Tantangan')+'</p>'+detail+ '<div class="round-review-actions"><label>Nilai transaksi / simulasi (0–100) <input type="number" min="0" max="'+max+'" step="1" value="'+value+'" data-grade-score="'+Number(a.round_no)+'"></label><span class="round-review-suggestion">Fasilitator menilai kewajaran pesanan untuk satu kelompok.</span><button type="button" class="btn blue" data-grade-save="'+Number(a.round_no)+'">'+(graded?'Perbarui nilai':'Simpan nilai pos')+'</button></div></article>';
  }).join('')+'</div>';
 }
@@ -975,7 +988,9 @@ async function gradeGameRound(roundNo,mode){
  const answer=(window.lastFacilitatorGameStatus?.answers||[]).find(a=>Number(a.round_no)===Number(roundNo));
  const input=$('answerList').querySelector('[data-grade-score="'+roundNo+'"]');
  const isCbprPuzzle=stationKey==='ekonomi'&&Number(roundNo)===1;
+ const isArisPurchase=stationKey==='aris';
  if(isCbprPuzzle&&(mode==='auto'||!input||String(input.value).trim()==='')){toast('Masukkan nilai puzzle antara 0 sampai 100 terlebih dahulu.');return;}
+ if(isArisPurchase&&(!input||String(input.value).trim()==='')){toast('Tinjau struk belanja dan masukkan nilai kelayakan 0 sampai 100.');return;}
  const points=mode==='auto'?suggestedRoundPoints(answer||{}):Number(input?.value);
  const max=Number(answer?.max_points||0);
  if(!Number.isInteger(points)||points<0||points>max){toast('Nilai harus berupa bilangan bulat 0 sampai '+max+'.');return;}
