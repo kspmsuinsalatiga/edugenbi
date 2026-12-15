@@ -953,11 +953,10 @@ function renderRoundReview(s){
    :'<p class="round-review-answer"><b>Jawaban kelompok:</b> '+esc(answerLabel(a.answer,a.options,mission))+'</p>';
   if(max===0)return '<article class="round-review-card"><header><div><b>Ronde '+Number(a.round_no)+' · Tugas pembuka</b><span class="tag yes">TERCATAT</span></div><small>Tidak berbobot poin</small></header><p class="round-review-prompt">'+esc(a.prompt||'Tugas pembuka')+'</p>'+submitted+'</article>';
   const heading=isPuzzle?'Puzzle Rupiah':isYesNo?'Pernyataan '+(Number(a.round_no)-1)+' / 20':isMatching?'Mencocokkan konsep':'Soal '+Number(a.round_no)+' / 4';
+  let detail=isMatching?'<div class="econ-pairs-review">'+submitted+'</div>':submitted;
+  if(!isMatching&&a.correct_answer)detail+='<p class="fac-correct-answer"><b>Kunci:</b> '+esc(answerLabel(a.correct_answer,a.options,mission))+'</p>';
   if(autoMission){
    const points=Number(a.points_awarded??a.points??0);
-   let detail=submitted;
-   if(isMatching)detail='<div class="econ-pairs-review">'+submitted+'</div>';
-   else detail+=a.correct_answer?'<p class="fac-correct-answer"><b>Kunci:</b> '+esc(answerLabel(a.correct_answer,a.options,mission))+'</p>':'';
    let timing='';
    if(isPuzzle){
     let payload={};try{payload=JSON.parse(a.answer||'{}');}catch(_){}
