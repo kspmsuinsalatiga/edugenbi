@@ -364,14 +364,14 @@ body.aris-menu-open{overflow:hidden}
   <p class="sub">Lihat jawaban setiap kelompok, lalu tentukan nilai secara manual. Nilai per pos maksimal 100 poin. Kelompok tetap dapat dinilai meskipun tidak sempat memainkan game.</p>
   <div class="fac-tools-grid">
    <div class="fac-tool-card">
-    <div class="eyebrow">INPUT NILAI MANUAL</div>
+    <div class="eyebrow">PENILAIAN BELANJA · POS 1</div>
     <label for="scoreTeam">Kelompok</label><select id="scoreTeam"></select>
-    <label for="scoreMission">Pos yang dinilai</label><select id="scoreMission"><option value="aris">Pos 1 · QRIS</option><option value="peka">Pos 2 · PEKA</option><option value="bi">Pos 3 · Ekonomi Cerdas — Pasangkan Konsep</option><option value="ekonomi">Pos 4 · Ke-Banksentralan — Puzzle CBP Rupiah</option></select>
-    <label for="scoreValue">Poin (0–100)</label><input id="scoreValue" type="number" min="0" max="100" step="1" value="0">
-    <label class="fac-check"><input id="scoreCompleted" type="checkbox" checked> Tandai pos selesai agar tidak dimainkan ulang</label>
+    <input type="hidden" id="scoreMission" value="aris"><div class="fac-score-context"><b>Pos 1 · QRIS</b><span>Nilai kewajaran kombinasi nasi, lauk, sayur, jajanan, dan minuman untuk satu kelompok.</span></div>
+    <label for="scoreValue">Nilai kelayakan pesanan (0–100)</label><input id="scoreValue" type="number" min="0" max="100" step="1" value="0">
+    <label class="fac-check"><input id="scoreCompleted" type="checkbox" checked> Tandai penilaian Pos 1 selesai</label>
     <div class="fac-tools-actions"><button class="btn blue" id="saveTeamScore" type="button">Simpan / atur nilai</button><button class="btn" id="addTeamScore" type="button">＋ Tambah poin</button></div>
     <div class="fac-score-current" id="currentScoreLabel">Nilai saat ini: —</div>
-    <p class="fac-tool-note">Tambah poin akan menjumlahkan nilai sebelumnya, dengan batas maksimal 100 poin untuk satu pos.</p>
+    <p class="fac-tool-note">Gunakan nilai ini untuk menilai apakah komposisi belanja cukup layak untuk kebutuhan satu kelompok. Pos 2–4 dinilai otomatis oleh sistem.</p>
    </div>
    <div class="fac-tool-card fac-reset-card" id="resetTools">
     <div class="eyebrow">RESET UNTUK TESTING / HARI H</div>
@@ -381,7 +381,7 @@ body.aris-menu-open{overflow:hidden}
     <button class="btn red" id="resetTeamPoints" type="button">Reset semua poin kelompok terpilih</button>
     <div class="fac-reset-divider"></div>
     <b>Reset poin seluruh kelompok</b>
-    <p>Semua poin seluruh kelompok pada semua pos menjadi 0. Sesi game aktif ditutup. Riwayat jawaban tetap disimpan, tetapi nilai ronde ikut dikosongkan.</p>
+    <p>Semua poin kelompok pada empat pos menjadi 0. Sesi game aktif ditutup. Riwayat jawaban tetap disimpan, tetapi nilai ronde ikut dikosongkan.</p>
     <button class="btn red" id="resetAllPoints" type="button">Reset poin seluruh game untuk semua kelompok</button>
    </div>
   </div>
