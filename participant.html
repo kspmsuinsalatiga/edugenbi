@@ -325,15 +325,15 @@ body{background:#f2f6f8;color:#1d3550}
    <button class="portal-tab" id="tabLeaderboard" type="button">🏆 Leaderboard</button>
   </nav>
   <section id="homeView">
-   <section class="hero"><div class="hero-inner"><div><div class="eyebrow">PAPAN SKOR KELOMPOK · 2026</div><h1 id="hello">Halo, Tim GENBI!</h1><p id="teamInfo">Satu akun untuk satu kelompok. Diskusikan jawaban bersama, scan QR di setiap aktivitas, dan kumpulkan poin tim.</p></div><div class="total"><div><small>TOTAL POIN KELOMPOK</small><strong id="totalScore">0</strong><span>Gabungan empat pos dan Final Challenge</span></div></div></div></section>
+   <section class="hero"><div class="hero-inner"><div><div class="eyebrow">PAPAN SKOR KELOMPOK · 2026</div><h1 id="hello">Halo, Tim GENBI!</h1><p id="teamInfo">Satu akun untuk satu kelompok. Diskusikan jawaban bersama, scan QR di setiap aktivitas, dan kumpulkan poin tim.</p></div><div class="total"><div><small>TOTAL POIN KELOMPOK</small><strong id="totalScore">0</strong><span>Akumulasi poin dari empat pos</span></div></div></div></section>
    <div class="actions"><button class="btn" id="scanMain" type="button">▦ Scan kehadiran / game</button><button class="btn secondary" id="refreshScore" type="button">↻ Perbarui skor</button></div>
-   <section class="summary-grid"><article class="summary"><small>4 pos selesai</small><strong id="donePosts">0/4</strong></article><article class="summary"><small>Final Challenge</small><strong id="finalStatus">Belum</strong></article><article class="summary"><small>Kehadiran kelompok</small><strong id="attendance">Belum</strong></article></section>
+   <section class="summary-grid"><article class="summary"><small>4 pos selesai</small><strong id="donePosts">0/4</strong></article><article class="summary"><small>Kehadiran kelompok</small><strong id="attendance">Belum</strong></article></section>
    <div class="section-head"><div><h2>Rapor poin per pos</h2><p>Nilai diperbarui setelah jawaban dinilai dan disimpan oleh fasilitator.</p></div><span class="pill" style="background:#eaf8ef;color:#176a49;border-color:#d7eee2">LIVE</span></div>
    <section class="score-grid" id="scoreGrid"></section>
    <p class="small" style="margin-top:12px">Gunakan satu perangkat utama untuk akun kelompok. Anggota berdiskusi bersama sebelum satu jawaban dikirim. QR kehadiran menandai kehadiran kelompok, bukan mencatat nama 10 anggota satu per satu.</p>
   </section>
   <section id="leaderboardView" class="hidden">
-   <div class="section-head"><div><h2>🏆 Leaderboard keseluruhan</h2><p>Peringkat gabungan dari seluruh pos dan final challenge, diperbarui secara real-time.</p></div><span class="pill" style="background:#eaf8ef;color:#176a49;border-color:#d7eee2">LIVE</span></div>
+   <div class="section-head"><div><h2>🏆 Leaderboard keseluruhan</h2><p>Peringkat gabungan dari empat pos, diperbarui secara real-time.</p></div><span class="pill" style="background:#eaf8ef;color:#176a49;border-color:#d7eee2">LIVE</span></div>
    <section class="panel"><div class="table-wrap"><table class="leader"><thead><tr><th>Rank</th><th>Kelompok</th><th>Poin total</th><th>Pos selesai</th></tr></thead><tbody id="leaderRows"><tr><td colspan="4">Menyiapkan leaderboard…</td></tr></tbody></table></div></section>
   </section>
  </section>
@@ -416,7 +416,7 @@ const MISSIONS=[
  {key:'peka',name:'PEKA',sub:'Perlindungan konsumen',icon:'🛡️',color:'#d95149',soft:'#fff0ed'},
  {key:'bi',name:'EKONOMI CERDAS',sub:'Pasangkan konsep ekonomi',icon:'🧩',color:'#327b91',soft:'#eaf5f7'},
  {key:'ekonomi',name:'KE-BANK SENTRALAN',sub:'Puzzle CBP Rupiah · peran Bank Indonesia',icon:'🇮🇩',color:'#16865d',soft:'#eaf8f0'},
- {key:'final',name:'FINAL CHALLENGE',sub:'15 soal lintas pos',icon:'🏆',color:'#7954d8',soft:'#f1edff'}
+
 ];
 
 const ARIS_MENU=[
@@ -537,7 +537,6 @@ async function loadScoreboard(){
  const total=Number(mine?.total_score||0);
  $('totalScore').textContent=total.toLocaleString('id-ID');
  $('donePosts').textContent=MISSIONS.slice(0,4).filter(m=>assessments.some(r=>r.mission_key===m.key&&r.completed)).length+'/4';
- $('finalStatus').textContent=assessments.some(r=>r.mission_key==='final'&&r.completed)?'Selesai':'Belum';
  const rank=rows.findIndex(x=>x.team_id===account.team_id)+1;
  attendanceChecked=!!c.data?.checked_in;
  $('attendance').textContent=attendanceChecked?'Hadir':'Belum';
@@ -576,7 +575,7 @@ async function handleScannedUrl(value){
   if(changedSession)persistArisCart();
   toast(joined.status==='already_joined'?'Kembali ke sesi kelompok.':'Pos berhasil dimasuki: '+joined.team_name+'.');
   cleanUrl();$('scoreView').classList.add('hidden');$('gameView').classList.remove('hidden');
-  await loadQuestion();if(joined.mission_key==='ekonomi')startCbprRoundPolling();return;
+  await loadQuestion();if(['peka','ekonomi'].includes(joined.mission_key))startCbprRoundPolling();return;
  }
  if(scan.type==='payment'){
   const merchant=ARIS_QR_MERCHANTS[scan.merchantKey];
@@ -888,13 +887,20 @@ async function loadQuestion(){
   return;
  }
  gameContext.isCbprYesNo=data.mission_key==='ekonomi'&&Number(data.round_no)>1&&(data.options||[]).some(o=>o.value==='yes')&&(data.options||[]).some(o=>o.value==='no');
+ const isPeka=gameContext.missionKey==='peka';
  $('gameMeta').textContent=gameContext.isCbprYesNo
   ?'Tahap 2 dari 2 · Jawab 20 pernyataan CBP Rupiah. Setiap jawaban benar bernilai 5 poin.'
-  :'Tantangan dan materi ditampilkan di layar fasilitator. Diskusikan bersama, lalu kirim jawaban kelompok dari HP ini. Nilai akan diinput fasilitator.';
+  :isPeka
+   ?'Baca setiap kasus dengan teliti. Jawaban langsung dinilai dan soal berikutnya terbuka otomatis.'
+   :'Diskusikan bersama anggota kelompok sebelum mengirim jawaban.';
  $('roundLabel').textContent=gameContext.isCbprYesNo
   ?'CBP RUPIAH · PERNYATAAN '+(Number(data.round_no)-1)+' / 20 · 5 POIN'
-  :'RONDE '+data.round_no+' / '+data.round_total+' · PENILAIAN FASILITATOR';
- $('questionText').textContent=gameContext.isCbprYesNo?(data.prompt||'Baca pernyataan berikut. Pilih YES atau NO.'):(data.answer_mode==='multi'?'Pilih semua jawaban yang sesuai':'Pilih satu jawaban terbaik');
+  :isPeka
+   ?'PEKA · SOAL '+data.round_no+' / '+data.round_total+' · 25 POIN'
+   :'RONDE '+data.round_no+' / '+data.round_total;
+ $('questionText').textContent=(gameContext.isCbprYesNo||isPeka)
+  ?(data.prompt||'Baca soal berikut dengan teliti.')
+  :(data.answer_mode==='multi'?'Pilih semua jawaban yang sesuai':'Pilih satu jawaban terbaik');
  const result=data.answer_result;
  if(gameContext.isCbprYesNo){
   $('options').innerHTML='<section class="cbpr-yesno-options">'+data.options.map(o=>'<button type="button" class="cbpr-yesno-choice '+(o.value==='yes'?'yes':'no')+'" data-answer="'+esc(o.value)+'" '+(data.already_answered?'disabled':'')+'><b>'+esc(o.label)+'</b><span>'+(o.value==='yes'?'Pernyataan sesuai materi CBP Rupiah':'Pernyataan tidak sesuai materi CBP Rupiah')+'</span></button>').join('')+'</section>';
@@ -927,27 +933,37 @@ function stopCbprRoundPolling(){
 function startCbprRoundPolling(){
  stopCbprRoundPolling();
  cbprRoundPollTimer=setInterval(async()=>{
-  if(cbprRoundPollBusy||!gameContext||gameContext.missionKey!=='ekonomi'||$('gameView').classList.contains('hidden'))return;
+  if(cbprRoundPollBusy||!gameContext||!['peka','ekonomi'].includes(gameContext.missionKey)||$('gameView').classList.contains('hidden'))return;
   cbprRoundPollBusy=true;
   try{
    const oldRound=Number(gameContext.roundNo||0);
+   const mission=gameContext.missionKey;
    const {data,error}=await db.rpc('participant_get_game_question',{p_session_id:gameContext.sessionId,p_access_token:gameContext.token});
    if(error){
-    if(String(error.message||'').includes('Sesi permainan sudah ditutup fasilitator')){
-     stopCbprRoundPolling();gameContext=null;
+    const message=String(error.message||'');
+    if(message.includes('Sesi permainan sudah ditutup')||message.includes('semua ronde')||message.includes('permainan telah selesai')){
+     stopCbprRoundPolling();
      $('gameView').classList.add('hidden');$('scoreView').classList.remove('hidden');showTab('home');
-     await loadScoreboard();toast('Pos 4 selesai. Nilai akhir kelompok sudah diperbarui.');
+     gameContext=null;await loadScoreboard();
+     toast(mission==='peka'?'PEKA selesai. Nilai seluruh soal sudah masuk ke papan skor.':'Pos 4 selesai. Nilai akhir kelompok sudah diperbarui.');
     }
+    return;
+   }
+   if(data?.status==='completed'||data?.completed===true||data?.session_status==='closed'){
+    stopCbprRoundPolling();$('gameView').classList.add('hidden');$('scoreView').classList.remove('hidden');showTab('home');
+    gameContext=null;await loadScoreboard();
+    toast(mission==='peka'?'PEKA selesai. Nilai seluruh soal sudah masuk ke papan skor.':'Pos 4 selesai. Nilai akhir kelompok sudah diperbarui.');
     return;
    }
    if(Number(data.round_no)>oldRound){
     await loadQuestion();
-    if(Number(data.round_no)===2)toast('Nilai puzzle tersimpan. Babak Yes/No dimulai otomatis.');
+    if(mission==='ekonomi'&&Number(data.round_no)===2)toast('Puzzle selesai. Tahap Yes/No dimulai otomatis.');
+    else if(mission==='peka')toast('Jawaban dinilai. Soal PEKA berikutnya sudah dibuka.');
     else toast('Pernyataan Yes/No berikutnya sudah dibuka.');
    }
-  }catch(e){console.warn('Sinkronisasi ronde Pos 4:',e.message||e);}
+  }catch(e){console.warn('Sinkronisasi soal otomatis:',e.message||e);}
   finally{cbprRoundPollBusy=false;}
- },1600);
+ },1300);
 }
 async function checkNextQuestion(){
  const btn=$('reloadQuestion');
@@ -1112,27 +1128,37 @@ async function checkoutArisCart(){
 async function submitAnswer(answer,button){
  if(button)button.disabled=true;
  try{
+  const mission=gameContext?.missionKey;
   const {data,error}=await db.rpc('participant_submit_game_answer',{p_session_id:gameContext.sessionId,p_access_token:gameContext.token,p_answer:answer});
   if(error)throw error;
+  $('options').querySelectorAll('button,input').forEach(x=>x.disabled=true);
   if(gameContext.isEconomiMatching){
    if(econMatchState){econMatchState.locked=true;econMatchSave();}
-   $('answerResult').innerHTML='<div class="result">✅ 10 pasangan jawaban sudah dikirim ke fasilitator. Nilai akan ditentukan berdasarkan jumlah pasangan yang benar.</div>';
-   $('options').querySelectorAll('button').forEach(x=>x.disabled=true);
+   const results=Array.isArray(data.pair_results)?data.pair_results:[];
+   const rows=results.map((r,i)=>'<article class="econ-match-result-row '+(r.is_correct?'correct':'incorrect')+'"><div><b>'+String(r.number||String(i+1).padStart(2,'0'))+'. '+esc(r.prompt||'Pertanyaan')+'</b><span>'+(r.is_correct?'✓ Tepat':'Perlu diperbaiki')+'</span></div><p>Jawaban kelompok: '+esc(r.selected_label||r.selected||'Belum dipasangkan')+'</p>'+(!r.is_correct?'<small>Jawaban benar: '+esc(r.correct_label||r.correct||'—')+'</small>':'')+'</article>').join('');
+   const correct=Number(data.correct_pairs??data.correct_count??0),total=Number(data.total_pairs??10),points=Number(data.points_awarded??data.score_awarded??0);
+   $('answerResult').innerHTML='<section class="econ-match-result"><header><div><span>HASIL POS 3 · EKONOMI CERDAS</span><b>'+correct+' dari '+total+' pasangan benar</b></div><strong>+'+points+' poin</strong></header><div class="econ-match-result-list">'+rows+'</div><p class="econ-match-result-note">Nilai otomatis dihitung 10 poin untuk setiap pasangan yang benar. Hasil sudah masuk ke papan skor kelompok.</p></section>';
   }else if(gameContext.isCbprJigsaw){
-    if(cbprPuzzleState){cbprPuzzleState.locked=true;cbprSavePuzzle();}
-    $('answerResult').innerHTML='<div class="note">Puzzle berhasil dikirim ke fasilitator. Setelah nilai puzzle dimasukkan, layar ini akan otomatis beralih ke babak Yes/No.</div>';
-    $('options').querySelectorAll('button').forEach(x=>x.disabled=true);
-   }else if(gameContext.isCbprYesNo){
-    $('answerResult').innerHTML='<div class="note">Jawaban tersimpan. Menunggu fasilitator memasukkan nilai; pernyataan berikutnya akan terbuka otomatis.</div>';
-    $('options').querySelectorAll('button,input').forEach(x=>x.disabled=true);
-   }else{
-   $('answerResult').innerHTML='<div class="result '+(data.correct?'':'bad')+'">'+(data.correct?'✅ Jawaban benar!':'Jawaban sudah tersimpan.')+'<br>Nilai pos akan ditentukan oleh fasilitator.<br>'+esc(data.explanation||'')+'</div>';
-   $('options').querySelectorAll('button,input').forEach(x=>x.disabled=true);
+   if(cbprPuzzleState){cbprPuzzleState.locked=true;cbprSavePuzzle();}
+   const secs=Number(data.elapsed_seconds||0),score=Number(data.points_awarded??data.score_awarded??0);
+   $('answerResult').innerHTML='<div class="result">Puzzle selesai dalam '+(secs?Math.floor(secs/60)+' menit '+(secs%60)+' detik':'waktu tercatat')+'. Nilai kecepatan: <b>'+score+'/100</b>. Tahap Yes/No akan terbuka otomatis.</div>';
+  }else if(gameContext.isCbprYesNo){
+   $('answerResult').innerHTML='<div class="result '+(data.correct?'':'bad')+'">'+(data.correct?'✓ Jawaban tepat':'Jawaban belum tepat')+' · '+Number(data.points_awarded||0)+'/5 poin.<br>'+esc(data.explanation||'')+'</div>';
+  }else if(mission==='peka'){
+   const pts=Number(data.points_awarded??(data.correct?25:0)),max=Number(data.max_points||25);
+   $('answerResult').innerHTML='<div class="result '+(data.correct?'':'bad')+'">'+(data.correct?'✓ Jawaban tepat':'Jawaban belum tepat')+' · '+pts+'/'+max+' poin.<br>'+esc(data.explanation||'')+'<small class="auto-next-note">Soal berikutnya akan muncul otomatis.</small></div>';
+  }else{
+   $('answerResult').innerHTML='<div class="result '+(data.correct?'':'bad')+'">'+(data.correct?'✓ Jawaban benar!':'Jawaban sudah tersimpan.')+'<br>'+esc(data.explanation||'')+'</div>';
   }
-  $('options').querySelectorAll('button,input').forEach(x=>x.disabled=true);
-  $('reloadQuestion').classList.remove('hidden');$('reloadQuestion').dataset.sessionClosed='false';
+  const autoMission=['peka','bi','ekonomi'].includes(mission);
+  $('reloadQuestion').classList.toggle('hidden',autoMission);
+  $('reloadQuestion').dataset.sessionClosed='false';
   $('reloadQuestion').disabled=false;$('reloadQuestion').textContent='Jawaban Selanjutnya →';
   await loadScoreboard();
+  if(data.completed){
+   stopCbprRoundPolling();
+   $('answerResult').insertAdjacentHTML('beforeend','<p class="result">Semua ronde pos ini selesai. Nilai kelompok telah diperbarui pada leaderboard.</p>');
+  }
  }catch(e){if(button)button.disabled=false;toast(e.message||'Jawaban gagal dikirim.');}
 }
 async function startScanner(purpose='game'){
