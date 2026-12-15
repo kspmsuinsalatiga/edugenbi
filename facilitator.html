@@ -1213,7 +1213,7 @@ async function enter(session){
 }
 async function logout(){
  if(pollTimer)clearInterval(pollTimer);
- await db.auth.signOut();user=null;showLogin();setStatus('Keluar');
+ await db.auth.signOut({scope:'local'});user=null;showLogin();setStatus('Keluar');
 }
 async function init(){
  if(!window.supabase?.createClient){notice('Pustaka koneksi gagal dimuat. Periksa internet.',true);return;}
@@ -1221,7 +1221,7 @@ async function init(){
  $('loginForm').addEventListener('submit',async e=>{
   e.preventDefault();const btn=$('loginBtn');btn.disabled=true;btn.textContent='Memeriksa akses…';
   try{const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;await enter(data);}
-  catch(err){try{await db.auth.signOut();}catch(_){}showLogin();notice(err.message||'Tidak dapat masuk.',true);}
+  catch(err){try{await db.auth.signOut({scope:'local'});}catch(_){}showLogin();notice(err.message||'Tidak dapat masuk.',true);}
   finally{btn.disabled=false;btn.textContent='Masuk ke ruang kendali →';}
  });
  $('logout').addEventListener('click',logout);
@@ -1293,7 +1293,7 @@ $('saveTeamScore').addEventListener('click',()=>saveManualScore('set'));
  $('resultsTeam').addEventListener('change',loadGameResults);
  $('nextGroup').addEventListener('click',returnToStationQr);
  $('teamGrid').addEventListener('click',e=>{const b=e.target.closest('.reset-account');if(b)resetAccount(b.dataset.team);});
- const {data:{session}}=await db.auth.getSession();if(session){try{await enter(session);}catch(e){await db.auth.signOut();showLogin();notice(e.message||'Sesi tidak dapat digunakan.',true);}}
+ const {data:{session}}=await db.auth.getSession();if(session){try{await enter(session);}catch(e){await db.auth.signOut({scope:'local'});showLogin();notice(e.message||'Sesi tidak dapat digunakan.',true);}}
 }
 document.addEventListener('DOMContentLoaded',init,{once:true});
 if(document.readyState!=='loading')init();
