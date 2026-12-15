@@ -603,7 +603,7 @@ function prepareStageDOM(){
  const head=info.querySelector('.game-top'),qr=$('gameQr'),row=info.querySelector('.qr-inline'),host=row?.children[1],rank=$('stationTop')?.closest('.panel');
  if(head)$('stageHostHeader').appendChild(head);
  if(qr){qr.classList.add('stage-qr');$('stageQrHolder').appendChild(qr);}
- if(host)$('stageGameSlot').appendChild(host);
+ if(host){host.classList.add('stage-host-content');$('stageGameSlot').appendChild(host);}
  if(rank)$('stageRankSlot').appendChild(rank);
  info.dataset.stageReady='1';
 }
@@ -1054,6 +1054,7 @@ async function refreshGameStatus(){
  if(error){toast(error.message);return;}
  const q=s.current_question,answered=Number(s.answered||0),total=Number(s.round_total||0),mission=MISSIONS[stationKey];
  const currentAnswered=(s.answers||[]).some(a=>Number(a.round_no)===Number(s.current_round));
+ $('stageGameSlot').classList.toggle('stage-match-mode',stationKey==='bi');
  $('activeGameLabel').textContent=stationDisplayLabel(stationKey).toUpperCase()+' · KELOMPOK AKTIF';
  $('activeGameTitle').textContent=(mission?.title||stationKey)+' · '+(s.team_name||station.active_team_name||'Kelompok');
  $('activeGameMeta').textContent='Kelompok sedang bermain. Jawaban dikirim dari HP perwakilan kelompok.';
