@@ -1564,3 +1564,168 @@ body:has(#appView) .econ-match-game .note{
   body.kiosk-active .stage-host-content .econ-host-columns>div{max-height:42vh}
   body.kiosk-active .stage-host-content .cbpr-host-images{grid-template-columns:1fr!important}
 }
+
+
+
+/* GENBI MISSION · Consistent automatic-score and Pos 1 review states */
+body:has(#dashboard) .fac-score-context{
+  display:grid;gap:5px;padding:12px 13px;margin:2px 0 4px;
+  border:1px solid #dce7ef;border-radius:11px;background:#f2f6f9;
+}
+body:has(#dashboard) .fac-score-context b{
+  color:#183f63;font-size:12px;font-weight:850;
+}
+body:has(#dashboard) .fac-score-context span{
+  color:#6c8091;font-size:10px;line-height:1.55;
+}
+body:has(#dashboard) .round-review-list{display:grid;gap:12px}
+body:has(#dashboard) .round-review-card.auto-graded{
+  padding:15px 16px;border:1px solid #dfe8ee;border-radius:13px;
+  background:#fff;box-shadow:0 4px 14px rgba(16,51,79,.045);
+}
+body:has(#dashboard) .round-review-card.auto-graded>header{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;flex-wrap:wrap;margin-bottom:11px;
+}
+body:has(#dashboard) .round-review-card.auto-graded>header>div{
+  display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+}
+body:has(#dashboard) .round-review-card.auto-graded>header>div>b{
+  color:#183e62;font-size:12px;font-weight:850;
+}
+body:has(#dashboard) .round-review-card.auto-graded .tag.yes{
+  color:#236747;background:#edf6f0;border:1px solid #d4e9db;
+}
+body:has(#dashboard) .round-review-card.auto-graded .auto-score{
+  color:#205e8e;background:#eef4f8;border:1px solid #dbe7ef;
+  border-radius:9px;padding:7px 10px;font-size:13px;font-weight:900;
+}
+body:has(#dashboard) .round-review-card.auto-graded .round-review-prompt{
+  margin:0 0 10px;color:#27465f;font-size:12px;line-height:1.6;font-weight:700;
+}
+body:has(#dashboard) .round-review-card.auto-graded .round-review-answer,
+body:has(#dashboard) .round-review-card.auto-graded .fac-correct-answer{
+  margin:7px 0;color:#61778a;font-size:10px;line-height:1.55;
+}
+body:has(#dashboard) .round-review-card.auto-graded .econ-pairs-review{
+  display:grid;gap:8px;
+}
+body:has(#dashboard) .round-review-card.auto-graded .econ-pair-review{
+  display:grid;gap:5px;padding:10px 11px;
+  border:1px solid #e1e9ee;border-radius:9px;background:#f9fbfc;
+}
+body:has(#dashboard) .round-review-card.auto-graded .econ-pair-review>b{
+  color:#284b67;font-size:10px;line-height:1.5;
+}
+body:has(#dashboard) .round-review-card.auto-graded .econ-pair-review .match-good{
+  color:#2a7550;font-size:10px;font-weight:750;
+}
+body:has(#dashboard) .round-review-card.auto-graded .econ-pair-review .match-bad{
+  color:#a34c48;font-size:10px;font-weight:750;
+}
+body:has(#dashboard) .round-review-card.auto-graded .econ-pair-review small{
+  color:#49677e;font-size:10px;line-height:1.5;
+}
+body:has(#dashboard) .round-review-card.auto-graded .fac-timing{
+  margin:9px 0 0;padding:9px 10px;
+  color:#315a76;background:#f1f6f9;border:1px solid #e0e9ef;
+  border-radius:8px;font-size:10px;
+}
+body:has(#dashboard) .round-review-card.auto-graded .fac-explanation{
+  margin:9px 0 0;color:#6c8091;font-size:10px;line-height:1.55;
+}
+body:has(#dashboard) .round-review-card .round-review-actions{
+  display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+}
+body:has(#dashboard) .round-review-card .round-review-actions label{
+  display:grid;gap:5px;color:#365a75;font-size:10px;font-weight:800;
+}
+body:has(#dashboard) .round-review-card .round-review-actions input{
+  width:130px;min-height:37px;
+}
+body:has(#dashboard) .round-review-card .round-review-suggestion{
+  color:#778a99;font-size:9px;
+}
+body:has(#dashboard) .notice{
+  padding:12px 14px;border-radius:11px;background:#f0f5f8;
+  border:1px solid #dce7ef;color:#426178;font-size:10px;line-height:1.55;
+}
+
+/* Participant: readable automatic result cards, not a wall of feedback text. */
+body:has(#appView) .econ-match-result{
+  display:grid;gap:12px;margin-top:15px;padding:16px;
+  color:#29475f;background:#fff;border:1px solid #dce6ee;
+  border-radius:15px;box-shadow:0 7px 20px rgba(17,54,83,.05);
+}
+body:has(#appView) .econ-match-result>header{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;padding:0 0 11px;border-bottom:1px solid #e7edf2;
+}
+body:has(#appView) .econ-match-result>header>div{
+  display:grid;gap:5px;
+}
+body:has(#appView) .econ-match-result>header span{
+  color:#2b6c99;font-size:9px;font-weight:900;letter-spacing:.12em;
+}
+body:has(#appView) .econ-match-result>header b{
+  color:#173e65;font-size:16px;line-height:1.3;
+}
+body:has(#appView) .econ-match-result>header strong{
+  flex:0 0 auto;padding:8px 10px;border:1px solid #dce8ef;
+  border-radius:9px;background:#eff5f8;color:#215d88;font-size:14px;
+}
+body:has(#appView) .econ-match-result-list{display:grid;gap:8px}
+body:has(#appView) .econ-match-result-row{
+  display:grid;gap:6px;padding:11px 12px;
+  border:1px solid #e1e9ef;border-radius:10px;background:#fbfcfd;
+}
+body:has(#appView) .econ-match-result-row>div{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:8px;
+}
+body:has(#appView) .econ-match-result-row>div>b{
+  color:#294a65;font-size:11px;line-height:1.5;
+}
+body:has(#appView) .econ-match-result-row>div>span{
+  flex:0 0 auto;font-size:9px;font-weight:850;
+}
+body:has(#appView) .econ-match-result-row.correct{
+  background:#f5faf6;border-color:#dcebe0;
+}
+body:has(#appView) .econ-match-result-row.correct>div>span{color:#357650}
+body:has(#appView) .econ-match-result-row.incorrect{
+  background:#fff9f8;border-color:#efe0dc;
+}
+body:has(#appView) .econ-match-result-row.incorrect>div>span{color:#a34d48}
+body:has(#appView) .econ-match-result-row p{
+  margin:0;color:#657b8d;font-size:10px;line-height:1.5;
+}
+body:has(#appView) .econ-match-result-row small{
+  color:#1f6547;font-size:10px;line-height:1.5;font-weight:750;
+}
+body:has(#appView) .econ-match-result-note{
+  margin:0;padding:10px 11px;border-radius:9px;
+  color:#496b7e;background:#f2f6f8;font-size:10px;line-height:1.55;
+}
+body:has(#appView) .auto-next-note{
+  display:block;margin-top:7px;color:#617b8e;font-size:10px;font-weight:700;
+}
+body:has(#appView) .aris-balance-line{
+  margin:0 0 9px;padding:9px 11px;border:1px solid #dce8ef;
+  border-radius:9px;background:#f2f7fa;color:#315b77;
+  font-size:10px;line-height:1.5;font-weight:750;
+}
+body:has(#appView) .aris-balance-line.over{
+  color:#a54c47;background:#fff5f3;border-color:#efd8d4;
+}
+body:has(#appView) #arisCheckoutBtn:disabled{
+  opacity:.5;cursor:not-allowed;filter:saturate(.55);
+}
+@media(max-width:760px){
+ body:has(#appView) .econ-match-result{padding:12px;gap:9px}
+ body:has(#appView) .econ-match-result>header b{font-size:14px}
+ body:has(#appView) .econ-match-result>header strong{font-size:12px}
+ body:has(#appView) .econ-match-result-row>div>b{font-size:10px}
+ body:has(#appView) .econ-match-result-row p,
+ body:has(#appView) .econ-match-result-row small{font-size:9px}
+ body:has(#dashboard) .round-review-card.auto-graded{padding:12px}
+}
