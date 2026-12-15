@@ -355,7 +355,7 @@ body.aris-menu-open{overflow:hidden}
  <section class="panel" id="teamsPanel"><h2>1. Akun kelompok & perangkat</h2><p class="sub">Setiap kelompok memakai satu kode akses dan satu perangkat utama. Reset hanya jika kelompok harus pindah perangkat; tindakan ini akan melepas akun yang sedang terhubung.</p><div id="teamGrid" class="team-grid"></div></section>
  <section class="panel" id="attendancePanel"><h2>2. Kehadiran kelompok</h2><p class="sub">Tekan mulai kehadiran, tampilkan QR di meja registrasi, lalu setiap akun kelompok memindai QR yang sama. Sistem mencatat satu check-in per kelompok (bukan absensi nama anggota satu per satu).</p><div class="attendance"><div><div class="game-controls"><button type="button" class="btn" id="startAttendance">＋ Mulai sesi kehadiran & tampilkan QR</button><button type="button" class="btn red" id="closeAttendance" disabled>Tutup check-in</button><button type="button" class="btn ghost" id="refreshAttendance">↻ Perbarui daftar</button></div><div class="notice" id="attendanceNotice">Belum ada sesi kehadiran yang dibuka.</div><div id="attendanceList" class="att-list"></div></div><div class="qr-box" id="attendanceQr"><b>QR kehadiran tampil di sini</b><small>QR akan dibuat setelah tombol mulai ditekan.</small></div></div></section>
  <section class="panel" id="stationPanel"><h2>3. Kendali permainan pos</h2><p class="sub">Pilih salah satu pos yang tersedia lalu mulai. Untuk pindah pos, tekan Ganti Pos pada bagian atas layar presentasi, pilih pos lain, lalu mulai kembali. Layar menunggu menampilkan QR dan Peringkat teratas.</p><div class="game-layout">
-  <aside class="game-form"><div class="eyebrow" style="margin-bottom:9px">KONTROL POS</div><label for="gameMission">POS YANG DIJAGA</label><select id="gameMission"><option value="aris">Pos 1 · POS QRIS — Kantin Indonesia di Thailand</option><option value="peka">Pos 2 · PEKA — Detektif Chat</option><option value="bi">Pos 3 · Ekonomi Cerdas — Pasangkan Konsep</option><option value="ekonomi">Pos 4 · Ke-Banksentralan — Puzzle CBP Rupiah</option><option value="final">Final Challenge — Bank Sentral Quiz</option></select><button type="button" class="btn blue" id="startGame" style="width:100%;padding:12px">▶ Mulai pos & tampilkan QR</button><div class="notice warn">Layar presentasi tampil penuh. Setelah kelompok scan, game muncul otomatis. Fasilitator mengatur ronde; setelah ronde terakhir ditutup, layar otomatis kembali ke QR dan Peringkat teratas. Kelompok yang ditandai selesai oleh fasilitator tidak dapat masuk ulang sampai statusnya direset.</div></aside>
+  <aside class="game-form"><div class="eyebrow" style="margin-bottom:9px">KONTROL POS</div><label for="gameMission">POS YANG DIJAGA</label><select id="gameMission"><option value="aris">Pos 1 · POS QRIS — Kantin Indonesia di Thailand</option><option value="peka">Pos 2 · PEKA — Detektif Chat</option><option value="bi">Pos 3 · Ekonomi Cerdas — Pasangkan Konsep</option><option value="ekonomi">Pos 4 · Ke-Banksentralan — Puzzle CBP Rupiah</option></select><button type="button" class="btn blue" id="startGame" style="width:100%;padding:12px">▶ Mulai pos & tampilkan QR</button><div class="notice warn">Layar presentasi tampil penuh. Setelah kelompok scan, game muncul otomatis. Fasilitator mengatur ronde; setelah ronde terakhir ditutup, layar otomatis kembali ke QR dan Peringkat teratas. Kelompok yang ditandai selesai oleh fasilitator tidak dapat masuk ulang sampai statusnya direset.</div></aside>
   <div class="game-info"><div class="game-top"><div><div class="eyebrow" id="activeGameLabel">BELUM ADA POS AKTIF</div><h3 id="activeGameTitle">Pilih pos yang dijaga</h3><p class="sub" id="activeGameMeta">QR pos akan muncul setelah tombol mulai ditekan.</p></div><span class="status" id="gameStatus">Standby</span></div><div class="qr-inline"><div class="qr-box" id="gameQr"><b>QR pos tampil di sini</b><small>QR ini dipakai ulang untuk menerima kelompok berikutnya.</small></div><div><div class="game-kicker" id="roundLine">MENUNGGU KELOMPOK</div><div class="game-question"><b id="hostQuestion">Kelompok berikutnya silakan scan QR pos.</b><p id="hostAnswer">Setelah scan berhasil, tantangan akan tampil di layar fasilitator.</p></div><div class="host-media-grid" id="hostMedia"></div><div class="game-option-list" id="hostOptions"></div><div class="answer-list" id="answerList"></div><div class="game-controls"><button type="button" class="btn blue" id="nextRound" disabled>Buka soal berikutnya →</button><button type="button" class="btn red" id="closeGame" disabled>Tutup game</button><button type="button" class="btn hidden" id="nextGroup">Kembali ke QR untuk kelompok berikutnya</button><button type="button" class="btn ghost" id="refreshGame" disabled>↻ Perbarui status</button></div></div></div></div>
  </div></section>
  
@@ -366,7 +366,7 @@ body.aris-menu-open{overflow:hidden}
    <div class="fac-tool-card">
     <div class="eyebrow">INPUT NILAI MANUAL</div>
     <label for="scoreTeam">Kelompok</label><select id="scoreTeam"></select>
-    <label for="scoreMission">Pos yang dinilai</label><select id="scoreMission"><option value="aris">Pos 1 · QRIS</option><option value="peka">Pos 2 · PEKA</option><option value="bi">Pos 3 · Ekonomi Cerdas — Pasangkan Konsep</option><option value="ekonomi">Pos 4 · Ke-Banksentralan — Puzzle CBP Rupiah</option><option value="final">Final Challenge</option></select>
+    <label for="scoreMission">Pos yang dinilai</label><select id="scoreMission"><option value="aris">Pos 1 · QRIS</option><option value="peka">Pos 2 · PEKA</option><option value="bi">Pos 3 · Ekonomi Cerdas — Pasangkan Konsep</option><option value="ekonomi">Pos 4 · Ke-Banksentralan — Puzzle CBP Rupiah</option></select>
     <label for="scoreValue">Poin (0–100)</label><input id="scoreValue" type="number" min="0" max="100" step="1" value="0">
     <label class="fac-check"><input id="scoreCompleted" type="checkbox" checked> Tandai pos selesai agar tidak dimainkan ulang</label>
     <div class="fac-tools-actions"><button class="btn blue" id="saveTeamScore" type="button">Simpan / atur nilai</button><button class="btn" id="addTeamScore" type="button">＋ Tambah poin</button></div>
@@ -376,7 +376,7 @@ body.aris-menu-open{overflow:hidden}
    <div class="fac-tool-card fac-reset-card" id="resetTools">
     <div class="eyebrow">RESET UNTUK TESTING / HARI H</div>
     <b>Reset poin satu kelompok</b>
-    <p>Pilih satu kelompok. Semua poin kelompok tersebut pada Pos 1–4 dan Final Challenge menjadi 0. Nilai kelompok lain tidak berubah.</p>
+    <p>Pilih satu kelompok. Semua poin kelompok tersebut pada Pos 1–4 menjadi 0. Nilai kelompok lain tidak berubah.</p>
     <label for="resetTeamSelect">Kelompok yang akan direset</label><select id="resetTeamSelect"></select>
     <button class="btn red" id="resetTeamPoints" type="button">Reset semua poin kelompok terpilih</button>
     <div class="fac-reset-divider"></div>
@@ -386,7 +386,7 @@ body.aris-menu-open{overflow:hidden}
    </div>
   </div>
   <div class="fac-history-head" id="historyAnchor"><div><div class="eyebrow">RIWAYAT JAWABAN</div><b>Hasil permainan per kelompok</b><p class="sub">Jawaban, kunci jawaban, status benar/salah, dan bukti transaksi Pos 1 tampil di sini.</p></div>
-   <div class="fac-history-filters"><select id="resultsMission"><option value="">Semua pos</option><option value="aris">Pos 1 · QRIS</option><option value="peka">Pos 2 · PEKA</option><option value="bi">Pos 3 · Ekonomi Cerdas — Pasangkan Konsep</option><option value="ekonomi">Pos 4 · Ke-Banksentralan — Puzzle CBP Rupiah</option><option value="final">Final Challenge</option></select><select id="resultsTeam"><option value="">Semua kelompok</option></select><button class="btn ghost" id="loadGameResults" type="button">↻ Muat hasil</button></div>
+   <div class="fac-history-filters"><select id="resultsMission"><option value="">Semua pos</option><option value="aris">Pos 1 · QRIS</option><option value="peka">Pos 2 · PEKA</option><option value="bi">Pos 3 · Ekonomi Cerdas — Pasangkan Konsep</option><option value="ekonomi">Pos 4 · Ke-Banksentralan — Puzzle CBP Rupiah</option></select><select id="resultsTeam"><option value="">Semua kelompok</option></select><button class="btn ghost" id="loadGameResults" type="button">↻ Muat hasil</button></div>
   </div>
   <div id="gameResultsList" class="fac-history-list"><div class="fac-history-empty">Tekan “Muat hasil” untuk melihat riwayat permainan.</div></div>
  </section>
@@ -572,23 +572,7 @@ const MISSIONS={
  ekonomi:{title:'KE-BANKSENTRALAN · CINTA, BANGGA, PAHAM RUPIAH · Puzzle Susun Uang',questions:[
   {prompt:'PUZZLE SUSUN RUPIAH · Susun 16 keping sisi depan dan 16 keping sisi belakang uang Rp100.000 TE 2016 ke posisi yang tepat. Pilih satu keping, lalu ketuk slot tujuan. Keping juga bisa diseret. Selesaikan kedua sisi sampai gambar uang utuh.',options:[{label:'Puzzle tersusun lengkap',value:'puzzle_selesai'},{label:'Puzzle belum selesai',value:'belum_selesai'}],answer:'puzzle_selesai',points:100,explanation:'Kedua sisi uang Rp100.000 berhasil disusun. Ingat unsur desainnya: Soekarno–Mohammad Hatta pada bagian depan serta Tari Topeng Betawi, Raja Ampat, dan Anggrek Bulan pada bagian belakang.'}
  ]},
- final:{title:'FINAL CHALLENGE · Bank Sentral Quiz',questions:[
-  {prompt:'Apa kepanjangan QRIS?',options:[{label:'Quick Response Code Indonesian Standard',value:'A'},{label:'Quick Retail International System',value:'B'},{label:'Quality Response Indonesia Service',value:'C'}],answer:'A',points:7,explanation:'QRIS adalah Quick Response Code Indonesian Standard.'},
-  {prompt:'QRIS bertujuan utama untuk…',options:[{label:'Menstandarkan pembayaran berbasis QR di Indonesia',value:'A'},{label:'Mengganti uang Rupiah menjadi poin',value:'B'},{label:'Menghapus rekening bank',value:'C'}],answer:'A',points:7,explanation:'QRIS menjadi standar nasional pembayaran QR.'},
-  {prompt:'Pada MPM Statis, siapa yang memasukkan nominal pembayaran?',options:[{label:'Pembayar/konsumen',value:'A'},{label:'Bank sentral',value:'B'},{label:'Penerbit uang',value:'C'}],answer:'A',points:7,explanation:'Nominal diketik oleh pembayar setelah memindai QR statis.'},
-  {prompt:'Pada MPM Dinamis, nominal transaksi…',options:[{label:'Disiapkan merchant pada QR yang dibuat',value:'A'},{label:'Selalu diketik oleh pembeli setelah scan',value:'B'},{label:'Tidak perlu dicantumkan',value:'C'}],answer:'A',points:7,explanation:'QR dinamis memuat jumlah transaksi yang telah dimasukkan merchant.'},
-  {prompt:'Dalam CPM, QR ditampilkan oleh…',options:[{label:'Konsumen untuk dipindai merchant',value:'A'},{label:'Merchant pada meja kasir',value:'B'},{label:'Bank Indonesia di papan pengumuman',value:'C'}],answer:'A',points:7,explanation:'Customer Presented Mode berarti konsumen menampilkan QR.'},
-  {prompt:'QRIS Antarnegara berguna untuk…',options:[{label:'Pembayaran lintas negara melalui interkoneksi sistem QR',value:'A'},{label:'Mengganti seluruh uang negara lain',value:'B'},{label:'Menghapus semua biaya transaksi',value:'C'}],answer:'A',points:7,explanation:'Skema ini menghubungkan sistem pembayaran QR antarnegara.'},
-  {prompt:'Apakah OTP boleh dikirim ke orang yang mengaku petugas bank?',options:[{label:'Tidak, OTP bersifat rahasia',value:'A'},{label:'Boleh jika mendesak',value:'B'},{label:'Boleh jika mengirim foto KTP',value:'C'}],answer:'A',points:7,explanation:'OTP tidak boleh dibagikan.'},
-  {prompt:'Apakah centang verifikasi saja cukup membuktikan semua permintaan pesan aman?',options:[{label:'Tidak, periksa kanal, konteks, isi, dan permintaan data',value:'A'},{label:'Ya, semua pesan pasti aman',value:'B'},{label:'Ya, terutama bila meminta OTP',value:'C'}],answer:'A',points:7,explanation:'Verifikasi perlu dilakukan secara menyeluruh, tidak bertumpu pada satu tanda.'},
-  {prompt:'Apa langkah aman saat menerima tautan yang mencurigakan?',options:[{label:'Jangan klik; verifikasi lewat kanal resmi yang dicari mandiri',value:'A'},{label:'Klik untuk melihat apakah palsu',value:'B'},{label:'Masukkan data asal',value:'C'}],answer:'A',points:7,explanation:'Jangan berinteraksi dengan tautan mencurigakan.'},
-  {prompt:'Inflasi adalah…',options:[{label:'Kenaikan harga barang dan jasa secara umum dan berkelanjutan',value:'A'},{label:'Kenaikan harga satu barang saja',value:'B'},{label:'Penurunan pendapatan satu orang',value:'C'}],answer:'A',points:7,explanation:'Inflasi mengukur kenaikan harga secara umum dan berkelanjutan.'},
-  {prompt:'Kestabilan harga membantu menjaga…',options:[{label:'Daya beli masyarakat',value:'A'},{label:'Harga selalu nol',value:'B'},{label:'Keuntungan setiap perusahaan',value:'C'}],answer:'A',points:6,explanation:'Kestabilan harga membantu melindungi daya beli.'},
-  {prompt:'Bank Indonesia adalah…',options:[{label:'Bank sentral Republik Indonesia',value:'A'},{label:'Bank komersial milik semua warga',value:'B'},{label:'Koperasi simpan pinjam nasional',value:'C'}],answer:'A',points:6,explanation:'BI merupakan bank sentral Republik Indonesia.'},
-  {prompt:'Sistem pembayaran yang baik seharusnya…',options:[{label:'Aman, efisien, dan lancar',value:'A'},{label:'Selalu tunai',value:'B'},{label:'Tidak diatur',value:'C'}],answer:'A',points:6,explanation:'Salah satu peran BI menjaga sistem pembayaran aman, efisien, dan lancar.'},
-  {prompt:'Pengelolaan Rupiah oleh BI mencakup…',options:[{label:'Pengeluaran, pengedaran, penarikan, dan pemusnahan sesuai ketentuan',value:'A'},{label:'Menetapkan harga seluruh barang',value:'B'},{label:'Mencetak uang oleh setiap toko',value:'C'}],answer:'A',points:6,explanation:'Pengelolaan Rupiah berada dalam kewenangan BI sesuai peraturan.'},
-  {prompt:'Kebijakan makroprudensial bertujuan…',options:[{label:'Menjaga ketahanan sistem keuangan dan memitigasi risiko sistemik',value:'A'},{label:'Menentukan harga satu produk',value:'B'},{label:'Mengatur pilihan belanja keluarga',value:'C'}],answer:'A',points:6,explanation:'Kebijakan makroprudensial memperhatikan stabilitas sistem keuangan secara keseluruhan.'}
- ]}
+
 };
 let db=null,user=null,data={teams:[],accounts:[],attendance:{active:false,teams:[]}},activeSession=null,activeToken=null,activeStationId=null,stationToken=null,stationKey=null,attendanceToken=null,pollTimer=null,refreshing=false,stationReturning=false,startingGame=false,switchingStation=false,managerSelectionKey='';
 const $=id=>document.getElementById(id);
@@ -680,7 +664,7 @@ async function authorize(){const {data,error}=await db.rpc('is_genbi_facilitator
 function showLogin(){$('loginView').classList.remove('hidden');$('dashboard').classList.add('hidden');$('logout').classList.add('hidden');}
 function showDashboard(){$('loginView').classList.add('hidden');$('dashboard').classList.remove('hidden');$('logout').classList.remove('hidden');}
 
-const MISSION_LABELS={aris:'Pos 1 · QRIS',peka:'Pos 2 · PEKA',bi:'Pos 3 · Ekonomi Cerdas — Pasangkan Konsep',ekonomi:'Pos 4 · Ke-Banksentralan — Puzzle CBP Rupiah',final:'Final Challenge'};
+const MISSION_LABELS={aris:'Pos 1 · QRIS',peka:'Pos 2 · PEKA',bi:'Pos 3 · Ekonomi Cerdas — Pasangkan Konsep',ekonomi:'Pos 4 · Ke-Banksentralan — Puzzle CBP Rupiah'};
 function stationDisplayLabel(key){return MISSION_LABELS[key]||String(key||'').toUpperCase();}
 
 function populateManagerSelectors(){
@@ -766,17 +750,17 @@ async function saveManualScore(mode){
 async function resetPointsForTeam(teamId){
  const team=data.teams.find(t=>t.id===teamId);
  if(!team){toast('Pilih kelompok yang akan direset pada bagian Reset Poin.');return;}
- if(!confirm('Reset poin semua pos milik '+team.team_name+' menjadi 0? Riwayat jawaban, akun perangkat, pendaftaran, dan kehadiran tetap disimpan. Sesi game aktif kelompok ini akan ditutup agar bisa bermain ulang.'))return;
+ if(!confirm('Reset poin Pos 1–4 milik '+team.team_name+' menjadi 0? Riwayat jawaban, akun perangkat, pendaftaran, dan kehadiran tetap disimpan. Sesi game aktif kelompok ini akan ditutup agar bisa bermain ulang.'))return;
  const btn=$('resetTeamPoints');btn.disabled=true;
  try{
   const {data:result,error}=await db.rpc('facilitator_reset_points',{p_team_id:teamId});if(error)throw error;
-  toast('Semua poin '+team.team_name+' pada Pos 1–4 dan Final Challenge berhasil direset. Riwayat jawaban tetap tersimpan.');
+  toast('Semua poin '+team.team_name+' pada Pos 1–4 berhasil direset. Riwayat jawaban tetap tersimpan.');
   managerSelectionKey='';await loadAll();if(stationKey)await refreshStationLeaderboard();if(activeStationId)await refreshGameStatus();
  }catch(e){toast(e.message||'Reset poin kelompok gagal.');}
  finally{btn.disabled=false;}
 }
 async function resetAllTeamPoints(){
- if(!confirm('Reset poin seluruh kelompok pada semua pos menjadi 0? Semua sesi game yang sedang berlangsung akan ditutup. Riwayat jawaban, akun perangkat, pendaftaran, dan kehadiran TIDAK dihapus. Lanjutkan?'))return;
+ if(!confirm('Reset poin seluruh kelompok pada Pos 1–4 menjadi 0? Semua sesi game yang sedang berlangsung akan ditutup. Riwayat jawaban, akun perangkat, pendaftaran, dan kehadiran TIDAK dihapus. Lanjutkan?'))return;
  const btn=$('resetAllPoints');btn.disabled=true;
  try{
   const {data:result,error}=await db.rpc('facilitator_reset_points',{p_team_id:null});if(error)throw error;
@@ -950,29 +934,41 @@ function suggestedRoundPoints(answer){
 function renderRoundReview(s){
  const answers=Array.isArray(s.answers)?s.answers:[];
  if(!answers.length){$('answerList').innerHTML='';return;}
- const isCbpr=s.mission_key==='ekonomi';
- const intro=isCbpr
-  ?'<div class="notice"><b>Perhitungan nilai Pos 4:</b> rata-rata nilai puzzle (0–100) dan total nilai 20 soal Yes/No (0–100). Hasil dibulatkan ke bilangan bulat terdekat setelah seluruh ronde dinilai.</div>'
-  :'';
+ const mission=s.mission_key||stationKey;
+ const autoMission=['peka','bi','ekonomi'].includes(mission);
+ const intro=mission==='ekonomi'
+  ?'<div class="notice"><b>Nilai Pos 4:</b> puzzle dinilai otomatis berdasarkan waktu penyelesaian; 20 pernyataan Yes/No masing-masing bernilai 5 poin. Nilai akhir adalah rata-rata kedua tahap.</div>'
+  :mission==='bi'
+   ?'<div class="notice"><b>Nilai Pos 3:</b> setiap pasangan yang benar mendapat 10 poin. Skor maksimal 100 poin dan dihitung otomatis saat jawaban dikirim.</div>'
+   :mission==='peka'
+    ?'<div class="notice"><b>Nilai Pos 2:</b> setiap soal bernilai 25 poin. Sistem memeriksa jawaban dan membuka soal berikutnya secara otomatis.</div>'
+    :'';
  $('answerList').innerHTML=intro+'<div class="round-review-list">'+answers.map(a=>{
-  const max=Number(a.max_points||0),auto=suggestedRoundPoints(a),graded=!!a.graded_at;
+  const max=Number(a.max_points||0),graded=!!a.graded_at;
   const isMatching=a.answer_mode==='matching';
-  const isPuzzle=isCbpr&&Number(a.round_no)===1;
-  const isYesNo=isCbpr&&Number(a.round_no)>1;
+  const isPuzzle=mission==='ekonomi'&&Number(a.round_no)===1;
+  const isYesNo=mission==='ekonomi'&&Number(a.round_no)>1;
   const submitted=isMatching
    ?formatMatchingPairs(a.answer,a.correct_answer,a.media,a.options)
-   :'<p class="round-review-answer"><b>Jawaban kelompok:</b> '+esc(answerLabel(a.answer,a.options,s.mission_key))+'</p>';
-  if(max===0)return '<article class="round-review-card"><header><div><b>Ronde '+Number(a.round_no)+' · Tugas pembuka selesai</b><span class="tag yes">TERCATAT</span></div><small>Tidak berbobot poin</small></header><p class="round-review-prompt">'+esc(a.prompt||'Tugas pembuka')+'</p>'+submitted+'</article>';
-  const heading=isPuzzle?'TAHAP 1 · NILAI PUZZLE':isYesNo?'Pernyataan '+(Number(a.round_no)-1)+' / 20':'Ronde '+Number(a.round_no);
-  const value=graded?Number(a.points||0):(isPuzzle?'':auto);
-  return '<article class="round-review-card"><header><div><b>'+heading+' · '+(graded?'Sudah dinilai':'Jawaban baru masuk')+'</b><span class="tag '+(graded?'yes':'')+'">'+(graded?'DINILAI':'MENUNGGU PENILAIAN')+'</span></div><small>Maks. '+max+' poin</small></header>'+
-   '<p class="round-review-prompt">'+esc(a.prompt||'Tantangan')+'</p>'+
-   (isMatching?'<div class="econ-pairs-review">'+submitted+'</div>':submitted)+
-   '<div class="round-review-actions"><label>'+(isPuzzle?'Nilai puzzle (0–100)':isYesNo?'Nilai pernyataan (0–5)':'Nilai ronde')+' <input type="number" min="0" max="'+max+'" step="1" value="'+value+'" data-grade-score="'+Number(a.round_no)+'"></label>'+
-   (isPuzzle?'<span class="round-review-suggestion">Masukkan skor puzzle secara manual</span>':'<span class="round-review-suggestion">Saran otomatis: '+auto+'/'+max+'</span>')+
-   (isPuzzle?'':'<button type="button" class="btn ghost" data-grade-auto="'+Number(a.round_no)+'">Nilai otomatis</button>')+
-   '<button type="button" class="btn blue" data-grade-save="'+Number(a.round_no)+'">'+(graded?'Perbarui nilai':'Simpan nilai ronde')+'</button></div>'+
-   '</article>';
+   :'<p class="round-review-answer"><b>Jawaban kelompok:</b> '+esc(answerLabel(a.answer,a.options,mission))+'</p>';
+  if(max===0)return '<article class="round-review-card"><header><div><b>Ronde '+Number(a.round_no)+' · Tugas pembuka</b><span class="tag yes">TERCATAT</span></div><small>Tidak berbobot poin</small></header><p class="round-review-prompt">'+esc(a.prompt||'Tugas pembuka')+'</p>'+submitted+'</article>';
+  const heading=isPuzzle?'Puzzle Rupiah':isYesNo?'Pernyataan '+(Number(a.round_no)-1)+' / 20':isMatching?'Mencocokkan konsep':'Soal '+Number(a.round_no)+' / 4';
+  if(autoMission){
+   const points=Number(a.points_awarded??a.points??0);
+   let detail=submitted;
+   if(isMatching)detail='<div class="econ-pairs-review">'+submitted+'</div>';
+   else detail+=a.correct_answer?'<p class="fac-correct-answer"><b>Kunci:</b> '+esc(answerLabel(a.correct_answer,a.options,mission))+'</p>':'';
+   let timing='';
+   if(isPuzzle){
+    let payload={};try{payload=JSON.parse(a.answer||'{}');}catch(_){}
+    const seconds=Number(a.elapsed_seconds||payload.elapsed_seconds||0);
+    timing=seconds?'<p class="fac-timing">Waktu penyelesaian: <b>'+Math.floor(seconds/60)+' menit '+(seconds%60)+' detik</b></p>':'';
+   }
+   return '<article class="round-review-card auto-graded"><header><div><b>'+heading+'</b><span class="tag yes">DINILAI OTOMATIS</span></div><strong class="auto-score">'+points+' / '+max+' poin</strong></header><p class="round-review-prompt">'+esc(a.prompt||'Tantangan')+'</p>'+detail+timing+(a.explanation?'<p class="fac-explanation">'+esc(a.explanation)+'</p>':'')+'</article>';
+  }
+  const auto=suggestedRoundPoints(a);
+  const value=graded?Number(a.points_awarded??a.points??0):auto;
+  return '<article class="round-review-card"><header><div><b>'+heading+' · '+(graded?'Sudah dinilai':'Jawaban baru masuk')+'</b><span class="tag '+(graded?'yes':'')+'">'+(graded?'DINILAI':'MENUNGGU PENILAIAN')+'</span></div><small>Maks. '+max+' poin</small></header><p class="round-review-prompt">'+esc(a.prompt||'Tantangan')+'</p>'+detail+ '<div class="round-review-actions"><label>Nilai transaksi / simulasi (0–100) <input type="number" min="0" max="'+max+'" step="1" value="'+value+'" data-grade-score="'+Number(a.round_no)+'"></label><span class="round-review-suggestion">Fasilitator menilai kewajaran pesanan untuk satu kelompok.</span><button type="button" class="btn blue" data-grade-save="'+Number(a.round_no)+'">'+(graded?'Perbarui nilai':'Simpan nilai pos')+'</button></div></article>';
  }).join('')+'</div>';
 }
 async function gradeGameRound(roundNo,mode){
@@ -1123,7 +1119,7 @@ async function refreshGameStatus(){
  window.lastFacilitatorGameStatus=s;
  renderRoundReview(s);
  const active=s.status==='active';
- $('nextRound').disabled=!active||!currentAnswered;$('nextRound').classList.toggle('hidden',stationKey==='ekonomi');$('closeGame').disabled=!active;$('nextGroup').classList.add('hidden');
+ $('nextRound').disabled=!active||!currentAnswered;$('nextRound').classList.toggle('hidden',['peka','bi','ekonomi'].includes(stationKey));$('closeGame').disabled=!active;$('nextGroup').classList.add('hidden');
  $('nextRound').textContent=Number(s.current_round)<total?'Buka ronde berikutnya':'Selesaikan & kembali ke QR';
  showStageGame();
  if(!active){closeArisPaymentModal();await returnToStationQr(true);return;}
@@ -1138,7 +1134,7 @@ async function refreshGameStatus(){
 }
 async function advanceGame(){
  if(!activeSession)return;
- if(stationKey==='ekonomi'){toast('Pos 4 berpindah otomatis setelah fasilitator menyimpan nilai puzzle atau pernyataan.');return;}
+ if(['peka','bi','ekonomi'].includes(stationKey)){toast('Pos ini dinilai dan berpindah ronde secara otomatis setelah jawaban kelompok dikirim.');return;}
  const {data:s,error:statusError}=await db.rpc('facilitator_get_game_status',{p_session_id:activeSession});
  if(statusError){toast(statusError.message);return;}
  const current=(s.answers||[]).find(a=>Number(a.round_no)===Number(s.current_round));
