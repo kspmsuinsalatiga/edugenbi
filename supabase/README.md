@@ -23,12 +23,27 @@ The old invite-code RPC `public.join_team(text)` has had client EXECUTE privileg
 - `public.teams`: the 10 event teams.
 - `public.team_members`: approved anonymous Auth users mapped to teams.
 - `public.participant_registrations`: pending/approved/rejected registration requests, with private-to-owner or facilitator-only reads.
-- `public.mission_progress`: one record per team and mission (`aris`, `peka`, `ekonomi`, `bi`, `final`).
+- `public.mission_progress`: one record per team and mission (`aris`, `peka`, `bi`, `ekonomi`).
 - `public.mission_events`: activity records.
 - `public.facilitator_assessments`: official facilitator score, completion flag and notes per team/mission.
 - `public.leaderboard_public`: derived leaderboard maintained by database triggers.
 - `private.facilitator_users`: one-account allowlist, not exposed to anonymous/public users.
 - `private.team_invites`: legacy bcrypt invite hashes; no longer used by the participant route.
+
+
+## Four-post scoring (15 December 2026)
+
+- **Pos 1 ARIS:** participants choose rice and side dishes separately. The cart may contain any available menu and quantity; checkout is allowed only while the simulated conversion remains within Rp100,000 (฿1 = Rp538). The facilitator manually evaluates whether the order is reasonable for one group and assigns 0–100 points.
+- **Pos 2 PEKA:** four questions are auto-graded at 25 points each. After each submission, the server advances the session and both clients poll the new question. A completed session writes the cumulative score to `facilitator_assessments`.
+- **Pos 3 EKONOMI CERDAS (`bi`):** ten matching pairs are checked server-side. Each correct pair earns 10 points; the participant receives a per-pair result with the correct match for errors.
+- **Pos 4 KE-BANK SENTRALAN (`ekonomi`):** the Rupiah puzzle is scored by completion time (100 points within two minutes, then minus 5 points per additional 30 seconds, floor 20). Twenty Yes/No questions are worth 5 points each. The final post score is the rounded average of puzzle and Yes/No subtotals.
+- **Leaderboard:** existing assessment trigger refreshes `leaderboard_public`; the score sum and completion count include only `aris`, `peka`, `bi`, and `ekonomi`. Legacy Final Challenge records remain in history storage but are excluded from current screens and totals.
+- **Retries:** when an unfinished post starts a new session, its current assessment score resets to zero. Old game sessions and answers remain in history.
+
+The matching migration files are:
+- `20261215_four_posts_auto_scoring.sql`
+- `20261215_reset_partial_score_when_restarting_pos.sql`
+- `20261215_hide_final_challenge_from_result_rpcs.sql`
 
 ## RLS controls
 - Participants may create only their own pending request, read their own request, and delete their own rejected request to reapply.
