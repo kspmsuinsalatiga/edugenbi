@@ -701,7 +701,9 @@ async function cbprCheckPuzzle(button){
  const front=cbprPuzzleState.front.placements,back=cbprPuzzleState.back.placements;
  const complete=front.every((piece,slot)=>piece===slot)&&back.every((piece,slot)=>piece===slot);
  if(!complete){$('answerResult').innerHTML='<div class="note">Susunan belum sesuai. Periksa kembali posisi keping pada kedua sisi uang, lalu coba lagi.</div>';return;}
- button.disabled=true;button.textContent='Menyimpan hasil puzzle…';await submitAnswer('puzzle_selesai',button);
+ button.disabled=true;button.textContent='Menyimpan hasil puzzle…';
+ const verifiedLayout=JSON.stringify({front,back});
+ await submitAnswer(verifiedLayout,button);
 }
 function bindCbprPuzzleEvents(){
  const root=$('options');
