@@ -42,6 +42,7 @@ The old invite-code RPC `public.join_team(text)` has had client EXECUTE privileg
 - **ARIS payment fix (16 December 2026):** the legacy `meal_portions >= 10` check has been replaced with `meal_portions >= 0`; any menu combination is accepted if the server-computed debit is within the Rp100,000 balance. Failed checkout errors are shown in the PIN dialog, requests time out visibly, and the participant checks the saved receipt before retrying.
 
 The matching migration files are:
+- `20261216_scoped_point_reset.sql` — password-confirmed reset for one team, one post across all teams, or the entire event. Resets both `mission_progress` and `facilitator_assessments`, clears awarded points for affected game sessions, closes affected sessions while keeping the station QR open, and preserves historical answer rows.
 - `20261215_four_posts_auto_scoring.sql`
 - `20261215_reset_partial_score_when_restarting_pos.sql`
 - `20261215_hide_final_challenge_from_result_rpcs.sql`
