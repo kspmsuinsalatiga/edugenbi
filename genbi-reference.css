@@ -1729,3 +1729,33 @@ body:has(#appView) #arisCheckoutBtn:disabled{
  body:has(#appView) .econ-match-result-row small{font-size:9px}
  body:has(#dashboard) .round-review-card.auto-graded{padding:12px}
 }
+
+
+
+/* ARIS checkout: visible progress and recovery feedback inside the PIN dialog. */
+body:has(#appView) .aris-pay-status{
+  margin:9px 0 0;padding:10px 12px;border-radius:9px;
+  color:#315c78;background:#f1f6f9;border:1px solid #dfe9ef;
+  font-size:10px;line-height:1.55;font-weight:700;
+}
+body:has(#appView) .aris-pay-status:empty{display:none}
+body:has(#appView) .aris-pay-status[data-state="busy"]{
+  color:#285d83;background:#edf5fa;border-color:#d7e7f1;
+}
+body:has(#appView) .aris-pay-status[data-state="error"]{
+  color:#984740;background:#fff5f3;border-color:#efd8d4;
+}
+body:has(#appView) .aris-pay-spinner{
+  display:inline-block;width:13px;height:13px;margin-right:7px;
+  vertical-align:-2px;border:2px solid currentColor;
+  border-right-color:transparent;border-radius:50%;
+  animation:aris-pay-spin .7s linear infinite;
+}
+@keyframes aris-pay-spin{to{transform:rotate(360deg)}}
+body:has(#appView) .aris-pay-close:disabled,
+body:has(#appView) .aris-pay-secondary:disabled{
+  opacity:.4;cursor:wait;
+}
+body:has(#appView) #arisPayConfirm[aria-busy="true"]{
+  cursor:wait;opacity:.82;
+}
