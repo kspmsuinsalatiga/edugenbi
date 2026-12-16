@@ -1072,6 +1072,12 @@ function openArisPaymentFlow(merchantKey){
  const merchant=ARIS_QR_MERCHANTS[merchantKey];
  if(!merchant)throw new Error('Merchant QR tidak dikenal.');
  if(arisReceipt)throw new Error('Transaksi kelompok sudah selesai.');
+ if(arisPaymentInFlight)throw new Error('Pembayaran sebelumnya masih diproses. Periksa status struk terlebih dahulu.');
+ arisPaymentInFlight=false;
+ $('arisPayConfirm').disabled=false;$('arisPayConfirm').removeAttribute('aria-busy');
+ $('arisPayConfirm').innerHTML='Konfirmasi & bayar <span>✓</span>';
+ $('arisPayClose').disabled=false;$('arisPayBack').disabled=false;
+ $('arisPayStatus').textContent='';$('arisPayStatus').dataset.state='';
  arisPaymentMerchantKey=merchantKey;
  $('arisPayMerchantName').textContent=merchant.name;
  $('arisPayMerchantArea').textContent=merchant.area;
@@ -1332,7 +1338,7 @@ $('arisPayAmount').addEventListener('input',updateArisPayConversion);
 $('arisPayContinue').addEventListener('click',continueArisPayment);
 $('arisPayBack').addEventListener('click',()=>{$('arisPayPinStep').classList.add('hidden');$('arisPayAmountStep').classList.remove('hidden');$('arisPayStepOne').classList.add('active');$('arisPayStepTwo').classList.remove('active');});
 $('arisPayConfirm').addEventListener('click',confirmArisPayment);
-$('arisPayModal').addEventListener('click',e=>{if(e.target===$('arisPayModal'))closeArisPaymentFlow();});
+$('arisPayModal').addEventListener('click',e=>{if(e.target===$('arisPayModal')&&!arisPaymentInFlight)closeArisPaymentFlow();});
 
 bindCbprPuzzleEvents();
 bindEconomiMatchEvents();
