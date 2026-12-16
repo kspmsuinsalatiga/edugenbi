@@ -336,10 +336,33 @@ body.aris-menu-open{overflow:hidden}
 .cbpr-host-yesno small{display:block;color:#1d638f;font-size:9px;font-weight:950;letter-spacing:.16em}
 .cbpr-host-yesno strong{display:block;color:#173f5d;font-size:clamp(28px,4vw,46px);letter-spacing:.08em;margin:7px 0}
 .cbpr-host-yesno p{margin:0;color:#71879a;font-size:10px}
+
+/* Scoped reset controls and password confirmation */
+.fac-reset-controls{display:grid;gap:10px;margin-top:12px}
+.fac-reset-field{display:grid;gap:5px}
+.fac-reset-field label{font-size:9px;font-weight:900;color:#506576}
+.fac-reset-field select{width:100%;min-width:0;border:1px solid #dbe5eb;border-radius:9px;padding:10px;background:#fff;color:#1d3550;font:inherit;font-size:10px}
+.fac-reset-help{margin:0!important;line-height:1.6}
+.fac-reset-confirm-modal{position:fixed;inset:0;z-index:5000;background:rgba(7,20,34,.72);display:grid;place-items:center;padding:16px}
+.fac-reset-dialog{width:min(100%,480px);max-height:min(90vh,680px);overflow:auto;background:#fff;border:1px solid #e4edf2;border-radius:18px;padding:20px;box-shadow:0 25px 90px rgba(0,0,0,.28)}
+.fac-reset-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.fac-reset-dialog-head h2{font-size:19px;line-height:1.2;margin:5px 0}
+.fac-reset-dialog-head p{font-size:10px;color:#718391;line-height:1.6;margin:0}
+.fac-reset-dialog-close{flex:0 0 34px;width:34px;height:34px;border:1px solid #e2e9ed;border-radius:9px;background:#f6f8f9;color:#40576b;font-size:21px;line-height:1}
+.fac-reset-summary{border:1px solid #f1d9d4;background:#fff7f5;color:#813b34;border-radius:11px;padding:12px;font-size:11px;line-height:1.65;margin:12px 0}
+.fac-reset-password{display:grid;gap:6px;margin:12px 0}
+.fac-reset-password label{font-size:10px;font-weight:900;color:#506576}
+.fac-reset-password input{width:100%;border:1px solid #dbe5eb;border-radius:10px;padding:12px;background:#fff;color:#1d3550;font:inherit;font-size:13px}
+.fac-reset-password input:focus,.fac-reset-field select:focus{outline:3px solid #2673c826;border-color:#2673c8}
+.fac-reset-error{font-size:10px;line-height:1.5;color:#a43e35;background:#fff0ed;border-radius:9px;padding:9px 10px;margin:8px 0}
+.fac-reset-dialog-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:14px}
+.fac-reset-dialog-actions .btn{min-width:110px}
+.fac-reset-dialog button:disabled{opacity:.55;cursor:wait}
+
 </style>
   <link rel="stylesheet" href="./genbi-ui.css?v=20261208">
 <link rel="stylesheet" href="./genbi-refresh.css?v=20261213">
-<link rel="stylesheet" href="./genbi-reference.css?v=20261216-aris-payment-fix">
+<link rel="stylesheet" href="./genbi-reference.css?v=20261216-scoped-point-reset">
 </head>
 <body>
 <header class="top"><div class="brand"><img class="genbi-logo" src="./assets/genbi-logo-transparent.png" alt="Logo Generasi Baru Indonesia"><div><b>GENBI MISSION</b><small>PORTAL FASILITATOR</small></div></div><nav class="nav"><a href="./">Menu utama</a><a href="./participant.html">Portal peserta</a><button type="button" id="logout" class="hidden">Keluar</button></nav></header>
@@ -374,15 +397,34 @@ body.aris-menu-open{overflow:hidden}
     <p class="fac-tool-note">Gunakan nilai ini untuk menilai apakah komposisi belanja cukup layak untuk kebutuhan satu kelompok. Pos 2–4 dinilai otomatis oleh sistem.</p>
    </div>
    <div class="fac-tool-card fac-reset-card" id="resetTools">
-    <div class="eyebrow">RESET UNTUK TESTING / HARI H</div>
-    <b>Reset poin satu kelompok</b>
-    <p>Pilih satu kelompok. Semua poin kelompok tersebut pada Pos 1–4 menjadi 0. Nilai kelompok lain tidak berubah.</p>
-    <label for="resetTeamSelect">Kelompok yang akan direset</label><select id="resetTeamSelect"></select>
-    <button class="btn red" id="resetTeamPoints" type="button">Reset semua poin kelompok terpilih</button>
-    <div class="fac-reset-divider"></div>
-    <b>Reset poin seluruh kelompok</b>
-    <p>Semua poin kelompok pada empat pos menjadi 0. Sesi game aktif ditutup. Riwayat jawaban tetap disimpan, tetapi nilai ronde ikut dikosongkan.</p>
-    <button class="btn red" id="resetAllPoints" type="button">Reset poin seluruh game untuk semua kelompok</button>
+    <div class="eyebrow">PENGELOLAAN POIN · RESET TERKENDALI</div>
+    <b>Reset poin dan progres</b>
+    <p>Pilih cakupan reset. Setiap tindakan meminta password akun fasilitator sebelum data diubah.</p>
+    <div class="fac-reset-controls">
+     <div class="fac-reset-field">
+      <label for="resetScope">Jenis reset</label>
+      <select id="resetScope">
+       <option value="team">Reset per kelompok</option>
+       <option value="mission">Reset per pos (semua kelompok)</option>
+       <option value="all">Reset seluruhnya</option>
+      </select>
+     </div>
+     <div class="fac-reset-field" id="resetTeamField">
+      <label for="resetTeamSelect">Kelompok yang akan direset</label>
+      <select id="resetTeamSelect"></select>
+     </div>
+     <div class="fac-reset-field hidden" id="resetMissionField">
+      <label for="resetMissionSelect">Pos yang akan direset</label>
+      <select id="resetMissionSelect">
+       <option value="aris">Pos 1 · ARIS — QRIS</option>
+       <option value="peka">Pos 2 · PEKA</option>
+       <option value="bi">Pos 3 · Ekonomi Cerdas</option>
+       <option value="ekonomi">Pos 4 · Ke-Bank Sentralan</option>
+      </select>
+     </div>
+     <div class="fac-reset-help notice warn" id="resetScopeHelp" role="status">Seluruh poin dan status Pos 1–4 untuk satu kelompok akan dikembalikan ke 0 / belum selesai.</div>
+     <button class="btn red" id="resetConfirmOpen" type="button">Lanjutkan ke konfirmasi reset</button>
+    </div>
    </div>
   </div>
   <div class="fac-history-head" id="historyAnchor"><div><div class="eyebrow">RIWAYAT JAWABAN</div><b>Hasil permainan per kelompok</b><p class="sub">Jawaban, kunci jawaban, status benar/salah, dan bukti transaksi Pos 1 tampil di sini.</p></div>
@@ -392,6 +434,28 @@ body.aris-menu-open{overflow:hidden}
  </section>
 <section class="panel" id="leaderboardPanel"><h2>Peringkat pos aktif</h2><p class="sub">Ringkasan skor kelompok pada pos yang sedang berlangsung.</p><div class="station-top"><div><div class="eyebrow">SKOR TERTINGGI</div><b id="stationTop">Belum ada kelompok yang memperoleh skor.</b></div><strong id="stationTopScore">—</strong></div><div class="table-wrap"><table><thead><tr><th>Peringkat</th><th>Kelompok</th><th>Poin</th><th>Status</th></tr></thead><tbody id="stationLeaderboard"><tr><td colspan="4">Pilih pos untuk melihat peringkat.</td></tr></tbody></table></div></section>
 </main>
+
+<div class="fac-reset-confirm-modal hidden" id="resetConfirmModal" role="dialog" aria-modal="true" aria-labelledby="resetConfirmTitle" aria-hidden="true">
+ <section class="fac-reset-dialog">
+  <header class="fac-reset-dialog-head">
+   <div><div class="eyebrow">KONFIRMASI KEAMANAN</div><h2 id="resetConfirmTitle">Konfirmasi reset poin</h2><p>Periksa cakupan reset sebelum melanjutkan.</p></div>
+   <button class="fac-reset-dialog-close" id="resetConfirmClose" type="button" aria-label="Tutup konfirmasi">×</button>
+  </header>
+  <div class="fac-reset-summary" id="resetConfirmSummary"></div>
+  <div class="notice warn">Sesi permainan yang terdampak akan ditutup agar peserta dapat memulai ulang. Riwayat jawaban, akun kelompok, pendaftaran, dan kehadiran tidak dihapus. QR pos yang masih aktif tetap dapat digunakan untuk scan ulang.</div>
+  <form id="resetConfirmForm">
+   <div class="fac-reset-password">
+    <label for="resetConfirmPassword">Masukkan kembali password akun fasilitator</label>
+    <input id="resetConfirmPassword" type="password" required autocomplete="current-password" placeholder="Password fasilitator">
+   </div>
+   <div class="fac-reset-error hidden" id="resetConfirmError" role="alert" aria-live="polite"></div>
+   <div class="fac-reset-dialog-actions">
+    <button class="btn ghost" id="resetConfirmCancel" type="button">Batal</button>
+    <button class="btn red" id="resetConfirmSubmit" type="submit">Verifikasi & reset</button>
+   </div>
+  </form>
+ </section>
+</div>
 
 <div id="stationStage" class="station-stage hidden" aria-live="polite">
  <header class="stage-header"><div id="stageHostHeader" class="stage-host-header"></div><div class="stage-actions"><button class="stage-btn" id="fullscreenStage" type="button">⛶ Layar penuh</button><button class="stage-btn" id="changeStageStation" type="button">⇄ Ganti Pos</button></div></header>
@@ -572,7 +636,7 @@ const MISSIONS={
 
 
 };
-let db=null,user=null,data={teams:[],accounts:[],attendance:{active:false,teams:[]}},activeSession=null,activeToken=null,activeStationId=null,stationToken=null,stationKey=null,attendanceToken=null,pollTimer=null,refreshing=false,stationReturning=false,startingGame=false,switchingStation=false,managerSelectionKey='';
+let db=null,user=null,data={teams:[],accounts:[],attendance:{active:false,teams:[]}},activeSession=null,activeToken=null,activeStationId=null,stationToken=null,stationKey=null,attendanceToken=null,pollTimer=null,refreshing=false,stationReturning=false,startingGame=false,switchingStation=false,managerSelectionKey='',pendingResetConfig=null,resetInFlight=false;
 const $=id=>document.getElementById(id);
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function toast(s){const el=$('toast');el.textContent=s;el.classList.remove('hidden');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.add('hidden'),2800);}
@@ -758,27 +822,129 @@ async function saveManualScore(mode){
  }catch(e){toast(e.message||'Nilai gagal disimpan.');}
  finally{btn.disabled=false;}
 }
-async function resetPointsForTeam(teamId){
- const team=data.teams.find(t=>t.id===teamId);
- if(!team){toast('Pilih kelompok yang akan direset pada bagian Reset Poin.');return;}
- if(!confirm('Reset poin Pos 1–4 milik '+team.team_name+' menjadi 0? Riwayat jawaban, akun perangkat, pendaftaran, dan kehadiran tetap disimpan. Sesi game aktif kelompok ini akan ditutup agar bisa bermain ulang.'))return;
- const btn=$('resetTeamPoints');btn.disabled=true;
- try{
-  const {data:result,error}=await db.rpc('facilitator_reset_points',{p_team_id:teamId});if(error)throw error;
-  toast('Semua poin '+team.team_name+' pada Pos 1–4 berhasil direset. Riwayat jawaban tetap tersimpan.');
-  managerSelectionKey='';await loadAll();if(stationKey)await refreshStationLeaderboard();if(activeStationId)await refreshGameStatus();
- }catch(e){toast(e.message||'Reset poin kelompok gagal.');}
- finally{btn.disabled=false;}
+function readResetConfig(){
+ const scope=$('resetScope').value;
+ if(scope==='team'){
+  const teamId=$('resetTeamSelect').value;
+  const team=data.teams.find(t=>t.id===teamId);
+  if(!team)throw new Error('Pilih kelompok yang akan direset.');
+  return {scope,teamId,missionKey:null,teamName:team.team_name};
+ }
+ if(scope==='mission'){
+  const missionKey=$('resetMissionSelect').value;
+  if(!MISSION_LABELS[missionKey])throw new Error('Pilih pos yang valid.');
+  return {scope,teamId:null,missionKey,missionLabel:MISSION_LABELS[missionKey]};
+ }
+ if(scope==='all')return {scope,teamId:null,missionKey:null};
+ throw new Error('Jenis reset tidak valid.');
 }
-async function resetAllTeamPoints(){
- if(!confirm('Reset poin seluruh kelompok pada Pos 1–4 menjadi 0? Semua sesi game yang sedang berlangsung akan ditutup. Riwayat jawaban, akun perangkat, pendaftaran, dan kehadiran TIDAK dihapus. Lanjutkan?'))return;
- const btn=$('resetAllPoints');btn.disabled=true;
+function updateResetScopeUI(){
+ const scope=$('resetScope').value;
+ $('resetTeamField').classList.toggle('hidden',scope!=='team');
+ $('resetMissionField').classList.toggle('hidden',scope!=='mission');
+ const help={
+  team:'Seluruh poin dan status Pos 1–4 untuk kelompok terpilih akan dikembalikan ke 0 / belum selesai.',
+  mission:'Poin dan status pos terpilih untuk seluruh kelompok aktif akan dikembalikan ke 0 / belum selesai.',
+  all:'SELURUHNYA: poin Pos 1–4 untuk semua kelompok menjadi 0 dan semua status kembali belum selesai.'
+ };
+ $('resetScopeHelp').textContent=help[scope]||'Pilih jenis reset.';
+ $('resetConfirmOpen').textContent=scope==='all'?'Konfirmasi reset seluruhnya':'Lanjutkan ke konfirmasi reset';
+}
+function closeResetConfirm(){
+ if(resetInFlight)return;
+ $('resetConfirmModal').classList.add('hidden');
+ $('resetConfirmModal').setAttribute('aria-hidden','true');
+ $('resetConfirmPassword').value='';
+ $('resetConfirmError').classList.add('hidden');
+ $('resetConfirmError').textContent='';
+ pendingResetConfig=null;
+}
+function openResetConfirm(){
  try{
-  const {data:result,error}=await db.rpc('facilitator_reset_points',{p_team_id:null});if(error)throw error;
-  toast('Semua poin di seluruh game berhasil direset untuk '+Number(result.team_count||0)+' kelompok. Riwayat jawaban tetap tersimpan.');
-  managerSelectionKey='';await loadAll();if(stationKey)await refreshStationLeaderboard();if(activeStationId)await refreshGameStatus();
- }catch(e){toast(e.message||'Reset semua poin gagal.');}
- finally{btn.disabled=false;}
+  pendingResetConfig=readResetConfig();
+  const cfg=pendingResetConfig;
+  let summary='';
+  if(cfg.scope==='team'){
+   summary='Reset untuk '+cfg.teamName+': semua poin serta status penyelesaian Pos 1–4 kelompok ini akan kembali ke 0 / belum selesai.';
+  }else if(cfg.scope==='mission'){
+   summary='Reset '+cfg.missionLabel+' untuk seluruh '+data.teams.length+' kelompok aktif. Pos ini akan kembali ke 0 / belum selesai pada semua kelompok.';
+  }else{
+   summary='RESET SELURUHNYA untuk '+data.teams.length+' kelompok dan 4 pos. Semua poin menjadi 0, seluruh status menjadi belum selesai, dan peserta dapat mengulangi permainan dari awal.';
+  }
+  $('resetConfirmSummary').textContent=summary;
+  $('resetConfirmPassword').value='';
+  $('resetConfirmError').classList.add('hidden');
+  $('resetConfirmError').textContent='';
+  $('resetConfirmSubmit').textContent=cfg.scope==='all'?'Verifikasi & reset seluruhnya':'Verifikasi & reset';
+  $('resetConfirmModal').classList.remove('hidden');
+  $('resetConfirmModal').setAttribute('aria-hidden','false');
+  $('resetConfirmPassword').focus();
+ }catch(e){toast(e.message||'Pilihan reset tidak valid.');}
+}
+function showResetError(message){
+ const el=$('resetConfirmError');
+ el.textContent=message;
+ el.classList.remove('hidden');
+}
+async function confirmResetPoints(event){
+ event.preventDefault();
+ if(resetInFlight)return;
+ if(!pendingResetConfig){showResetError('Pilihan reset sudah tidak tersedia. Tutup lalu pilih kembali.');return;}
+ const password=$('resetConfirmPassword').value;
+ if(!password){showResetError('Masukkan password fasilitator untuk melanjutkan.');return;}
+ $('resetConfirmPassword').value='';
+ const btn=$('resetConfirmSubmit');
+ resetInFlight=true;btn.disabled=true;btn.textContent='Memverifikasi…';
+ $('resetConfirmCancel').disabled=true;$('resetConfirmClose').disabled=true;
+ try{
+  const {data:authUserData,error:userError}=await db.auth.getUser();
+  if(userError)throw new Error('Sesi fasilitator tidak dapat diverifikasi. Silakan masuk kembali.');
+  const currentUser=authUserData?.user;
+  if(!currentUser?.id||!currentUser.email||currentUser.id!==user?.id){
+   throw new Error('Sesi fasilitator telah berubah atau berakhir. Silakan masuk kembali.');
+  }
+  const {data:loginData,error:passwordError}=await db.auth.signInWithPassword({
+   email:currentUser.email,
+   password
+  });
+  if(passwordError)throw new Error('PASSWORD_CONFIRMATION_FAILED');
+  if(loginData?.user?.id!==currentUser.id)throw new Error('Akun yang diverifikasi tidak sama dengan akun fasilitator aktif.');
+  user=loginData.user;
+  await authorize();
+
+  const cfg=pendingResetConfig;
+  const {data:result,error}=await db.rpc('facilitator_reset_scores',{
+   p_scope:cfg.scope,
+   p_team_id:cfg.teamId,
+   p_mission_key:cfg.missionKey
+  });
+  if(error)throw error;
+
+  const count=Number(result?.team_count||0);
+  const label=cfg.scope==='team'
+   ?'Reset '+cfg.teamName+' berhasil. Seluruh poin Pos 1–4 menjadi 0 dan status kembali belum selesai.'
+   :cfg.scope==='mission'
+    ?'Reset '+cfg.missionLabel+' berhasil untuk '+count+' kelompok. Poin 0 dan status belum selesai.'
+    :'Reset seluruhnya berhasil untuk '+count+' kelompok dan 4 pos. Semua poin 0 dan seluruh pos belum selesai.';
+  $('resetConfirmModal').classList.add('hidden');
+  $('resetConfirmModal').setAttribute('aria-hidden','true');
+  pendingResetConfig=null;
+  managerSelectionKey='';
+  toast(label);
+  await loadAll();
+  if(stationKey)await refreshStationLeaderboard();
+  if(activeStationId)await refreshGameStatus();
+ }catch(e){
+  const message=e.message==='PASSWORD_CONFIRMATION_FAILED'
+   ?'Password salah. Masukkan kembali password akun fasilitator yang sedang digunakan.'
+   :(e.message||'Reset gagal dilakukan. Tidak ada perubahan yang dikonfirmasi.');
+  showResetError(message);
+  $('resetConfirmPassword').focus();
+ }finally{
+  resetInFlight=false;
+  btn.disabled=false;btn.textContent=pendingResetConfig?.scope==='all'?'Verifikasi & reset seluruhnya':'Verifikasi & reset';
+  $('resetConfirmCancel').disabled=false;$('resetConfirmClose').disabled=false;
+ }
 }
 
 async function loadAll(){
@@ -1286,8 +1452,14 @@ $('startGame').addEventListener('click',()=>{requestStageFullscreen();startGame(
 });
 $('saveTeamScore').addEventListener('click',()=>saveManualScore('set'));
  $('addTeamScore').addEventListener('click',()=>saveManualScore('add'));
- $('resetTeamPoints').addEventListener('click',()=>resetPointsForTeam($('resetTeamSelect').value));
- $('resetAllPoints').addEventListener('click',resetAllTeamPoints);
+ $('resetScope').addEventListener('change',updateResetScopeUI);
+ $('resetConfirmOpen').addEventListener('click',openResetConfirm);
+ $('resetConfirmForm').addEventListener('submit',confirmResetPoints);
+ $('resetConfirmCancel').addEventListener('click',closeResetConfirm);
+ $('resetConfirmClose').addEventListener('click',closeResetConfirm);
+ $('resetConfirmModal').addEventListener('click',e=>{if(e.target===$('resetConfirmModal'))closeResetConfirm();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('resetConfirmModal').classList.contains('hidden'))closeResetConfirm();});
+ updateResetScopeUI();
  $('loadGameResults').addEventListener('click',loadGameResults);
  $('resultsMission').addEventListener('change',loadGameResults);
  $('resultsTeam').addEventListener('change',loadGameResults);
