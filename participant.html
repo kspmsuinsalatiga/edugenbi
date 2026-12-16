@@ -388,6 +388,7 @@ body{background:#f2f6f8;color:#1d3550}
    <input id="arisPayPin" class="aris-pay-pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" placeholder="••••••">
    <p class="aris-pay-pin-note">Gunakan 6 digit bebas untuk simulasi. <b>Jangan masukkan PIN bank atau dompet digital sungguhan.</b> PIN ini tidak disimpan dan tidak dikirim ke server.</p>
    <div id="arisPayPinError" class="aris-pay-error" role="alert"></div>
+   <div id="arisPayStatus" class="aris-pay-status" role="status" aria-live="polite"></div>
    <div class="aris-pay-final-actions"><button type="button" id="arisPayBack" class="aris-pay-secondary">← Ubah nominal</button><button type="button" id="arisPayConfirm" class="aris-pay-primary">Konfirmasi & bayar <span>✓</span></button></div>
   </section>
   <footer class="aris-pay-foot"><span>SIMULASI EDUKASI · Tidak terhubung ke PromptPay, bank, atau dompet digital.</span><b>GENBI MISSION</b></footer>
@@ -460,7 +461,7 @@ const ARIS_QR_MERCHANTS={
  bkk:{key:'bkk',name:'GENBI Food Court Bangkok',area:'Pratunam · Bangkok, Thailand',code:'GENBI-TH-BKK-01'}
 };
 
-let arisCart={},arisCategory='all',arisReceipt=null,arisSearchTerm='',arisPaymentMerchantKey=null;
+let arisCart={},arisCategory='all',arisReceipt=null,arisSearchTerm='',arisPaymentMerchantKey=null,arisPaymentInFlight=false;
 const CBPR_FRONT_IMAGE='https://upload.wikimedia.org/wikipedia/commons/1/10/2016_100000_a.jpg';
 const CBPR_BACK_IMAGE='https://upload.wikimedia.org/wikipedia/commons/7/75/2016_100000_b.jpg';
 const CBPR_PIECES_PER_SIDE=16;
@@ -1097,12 +1098,35 @@ function continueArisPayment(){
  $('arisPayPin').focus();
 }
 async function confirmArisPayment(){
+ if(arisPaymentInFlight)return;
  const pin=$('arisPayPin').value.trim();
  if(!/^\d{6}$/.test(pin)){showArisPayError('arisPayPinError','Masukkan 6 digit PIN simulasi. Jangan gunakan PIN bank sungguhan.');return;}
+ if(!gameContext||!arisPaymentMerchantKey){showArisPayError('arisPayPinError','Sesi atau QR merchant belum terhubung. Tutup konfirmasi dan scan ulang QR pembayaran.');return;}
  showArisPayError('arisPayPinError','');
- const btn=$('arisPayConfirm');btn.disabled=true;btn.textContent='Memproses simulasi…';
- try{await checkoutArisCart();}
- finally{if(!arisReceipt){btn.disabled=false;btn.innerHTML='Konfirmasi & bayar <span>✓</span>';}}
+ const btn=$('arisPayConfirm'),close=$('arisPayClose'),back=$('arisPayBack'),status=$('arisPayStatus');
+ arisPaymentInFlight=true;
+ btn.disabled=true;btn.setAttribute('aria-busy','true');btn.innerHTML='<span class="aris-pay-spinner" aria-hidden="true"></span> Memproses pembayaran…';
+ close.disabled=true;back.disabled=true;
+ status.dataset.state='busy';status.textContent='Mengirim transaksi simulasi ke kasir. Jangan tutup halaman ini.';
+ try{
+  await checkoutArisCart();
+ }catch(e){
+  const message=e?.message||'Pembayaran belum dapat dikonfirmasi. Periksa koneksi lalu coba lagi.';
+  if(!$('arisPayModal').classList.contains('hidden')){
+   showArisPayError('arisPayPinError',message);
+   status.dataset.state='error';
+   status.textContent='Belum ada bukti transaksi berhasil tersimpan. Periksa pesan di atas sebelum mencoba kembali.';
+  }
+  toast(message);
+  setArisMessage(message,'error');
+ }finally{
+  arisPaymentInFlight=false;
+  btn.removeAttribute('aria-busy');
+  if(!arisReceipt){
+   btn.disabled=false;btn.innerHTML='Konfirmasi & bayar <span>✓</span>';
+   close.disabled=false;back.disabled=false;
+   if(status.dataset.state==='busy'){status.dataset.state='';status.textContent='';}
+  }
 }
 async function renderArisCart(){
  arisReceipt=null;
@@ -1114,30 +1138,76 @@ async function renderArisCart(){
  if(data?.paid){showArisReceipt(data.receipt);return;}
  if(data?.session_status!=='active'||data?.session_expired){showArisClosed();}
 }
+function arisAwaitWithTimeout(promise,milliseconds){
+ return new Promise((resolve,reject)=>{
+  const timer=window.setTimeout(()=>{
+   const error=new Error('Waktu tunggu pembayaran habis.');
+   error.name='ArisPaymentTimeoutError';reject(error);
+  },milliseconds);
+  Promise.resolve(promise).then(value=>{window.clearTimeout(timer);resolve(value);},error=>{window.clearTimeout(timer);reject(error);});
+ });
+}
+async function reconcileArisPurchase(){
+ try{
+  const {data,error}=await arisAwaitWithTimeout(
+   db.rpc('participant_get_aris_receipt',{p_session_id:gameContext.sessionId,p_access_token:gameContext.token}),8000
+  );
+  if(error)return {paid:false,closed:false};
+  if(data?.paid&&data.receipt)return {paid:true,receipt:data.receipt,closed:false};
+  return {paid:false,closed:data?.session_status!=='active'||!!data?.session_expired};
+ }catch(_){return {paid:false,closed:false};}
+}
+async function completeArisPurchase(receipt){
+ showArisReceipt(receipt);
+ setArisMessage('Pembayaran simulasi berhasil dan struk sudah tersimpan.','success');
+ try{await loadScoreboard();}catch(e){console.warn('Refresh skor setelah pembayaran:',e.message||e);toast('Struk tersimpan. Papan skor akan diperbarui saat koneksi pulih.');}
+}
 async function checkoutArisCart(){
  if(!gameContext||arisReceipt)return;
- if(!arisPaymentMerchantKey){showArisPayError('arisPayPinError','Scan QR merchant terlebih dahulu.');return;}
+ if(!arisPaymentMerchantKey)throw new Error('QR merchant belum terhubung. Tutup konfirmasi dan scan ulang QR pembayaran.');
  const items=arisSelected().map(item=>({id:item.id,qty:arisQty(item.id)}));
- if(!items.length){setArisMessage('Pilih menu terlebih dahulu.','warn');return;}
+ if(!items.length)throw new Error('Keranjang kosong. Kembali ke menu dan pilih pesanan terlebih dahulu.');
  const idrTotal=arisTotal()*538;
- if(idrTotal>100000){
-  setArisMessage('Saldo kelompok tidak mencukupi. Kurangi pesanan sampai total konversi maksimal Rp100.000.','error');
-  showArisPayError('arisPayPinError','Total pesanan setara Rp'+idrTotal.toLocaleString('id-ID')+'. Saldo tersedia Rp100.000.');
-  return;
- }
- const btn=$('arisCheckoutBtn');btn.disabled=true;btn.innerHTML='Memproses pembayaran…';
+ if(idrTotal>100000)throw new Error('Total pesanan Rp'+idrTotal.toLocaleString('id-ID')+' melebihi saldo kelompok Rp100.000. Kurangi pesanan lalu coba lagi.');
+
  setArisMessage('Kasir sedang memeriksa pesanan kelompok.','info');
+ $('arisPayStatus').dataset.state='busy';
+ $('arisPayStatus').textContent='Menunggu konfirmasi kasir…';
+ let result;
  try{
-  const {data,error}=await db.rpc('participant_submit_aris_cart',{p_session_id:gameContext.sessionId,p_access_token:gameContext.token,p_items:items});
-  if(error)throw error;
-  if(data.status==='closed')showArisClosed();
-  else if(data.status==='insufficient'){
-   setArisMessage('Pembayaran gagal karena saldo Rupiah tidak mencukupi. Kurangi beberapa menu, lalu coba bayar kembali.','error');
-   showArisPayError('arisPayPinError','Saldo simulasi tidak mencukupi. Kembali ke keranjang dan sesuaikan pesanan.');
-  }else if(data.status==='paid'){showArisReceipt(data.receipt);await loadScoreboard();}
-  else throw new Error('Status pembayaran tidak dikenali.');
- }catch(e){setArisMessage(e.message||'Pembayaran belum dapat diproses. Coba kembali.','error');}
- finally{if(!arisReceipt){btn.disabled=!arisSelected().length;btn.textContent='Bayar pesanan →';}}
+  result=await arisAwaitWithTimeout(
+   db.rpc('participant_submit_aris_cart',{
+    p_session_id:gameContext.sessionId,p_access_token:gameContext.token,p_items:items
+   }),20000
+  );
+ }catch(error){
+  const settled=await reconcileArisPurchase();
+  if(settled.paid){await completeArisPurchase(settled.receipt);return;}
+  if(settled.closed){
+   showArisClosed();
+   throw new Error('Sesi Pos 1 sudah ditutup dan struk belum ditemukan. Minta fasilitator memeriksa status transaksi sebelum membuka sesi baru.');
+  }
+  if(error?.name==='ArisPaymentTimeoutError'){
+   throw new Error('Server belum memberi konfirmasi dalam 20 detik. Status struk sudah diperiksa dan belum tercatat berhasil. Anda dapat mencoba lagi; sistem akan mencegah transaksi ganda.');
+  }
+  throw new Error(error?.message||'Pembayaran gagal diproses. Periksa koneksi lalu coba kembali.');
+ }
+
+ if(result.error){
+  const settled=await reconcileArisPurchase();
+  if(settled.paid){await completeArisPurchase(settled.receipt);return;}
+  throw new Error(result.error.message||'Kasir menolak transaksi. Periksa data pesanan lalu coba kembali.');
+ }
+ const data=result.data||{};
+ if(data.status==='paid'&&data.receipt){await completeArisPurchase(data.receipt);return;}
+ if(data.status==='insufficient'){
+  throw new Error(data.message||'Saldo kelompok tidak mencukupi. Kurangi pesanan lalu coba kembali.');
+ }
+ if(data.status==='closed'){
+  showArisClosed();
+  throw new Error(data.message||'Sesi Pos 1 sudah ditutup fasilitator.');
+ }
+ throw new Error('Kasir mengirim status yang tidak dikenali. Periksa status struk sebelum mencoba kembali.');
 }
 async function submitAnswer(answer,button){
  if(button)button.disabled=true;
