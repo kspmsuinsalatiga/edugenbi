@@ -39,12 +39,14 @@ The old invite-code RPC `public.join_team(text)` has had client EXECUTE privileg
 - **Pos 4 KE-BANK SENTRALAN (`ekonomi`):** the Rupiah puzzle is scored by completion time (100 points within two minutes, then minus 5 points per additional 30 seconds, floor 20). Twenty Yes/No questions are worth 5 points each. The final post score is the rounded average of puzzle and Yes/No subtotals.
 - **Leaderboard:** existing assessment trigger refreshes `leaderboard_public`; the score sum and completion count include only `aris`, `peka`, `bi`, and `ekonomi`. Legacy Final Challenge records remain in history storage but are excluded from current screens and totals.
 - **Retries:** when an unfinished post starts a new session, its current assessment score resets to zero. Old game sessions and answers remain in history.
+- **ARIS payment fix (16 December 2026):** the legacy `meal_portions >= 10` check has been replaced with `meal_portions >= 0`; any menu combination is accepted if the server-computed debit is within the Rp100,000 balance. Failed checkout errors are shown in the PIN dialog, requests time out visibly, and the participant checks the saved receipt before retrying.
 
 The matching migration files are:
 - `20261215_four_posts_auto_scoring.sql`
 - `20261215_reset_partial_score_when_restarting_pos.sql`
 - `20261215_hide_final_challenge_from_result_rpcs.sql`
 - `20261215_validate_cbpr_puzzle_layout.sql`
+- `20261216_aris_no_minimum_portions.sql`
 
 ## RLS controls
 - Participants may create only their own pending request, read their own request, and delete their own rejected request to reapply.
