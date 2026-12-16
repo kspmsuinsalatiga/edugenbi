@@ -308,6 +308,26 @@ body{background:#f2f6f8;color:#1d3550}
 .cbpr-yesno-choice:disabled{opacity:.65}
 @media(max-width:540px){.cbpr-yesno-options{gap:8px}.cbpr-yesno-choice{min-height:82px;padding:12px 7px}.cbpr-yesno-choice b{font-size:19px}.cbpr-yesno-choice span{font-size:8px}}
 
+
+/* Scanner modal close control and explicit attendance-success notification. */
+#scannerModal .scanner-close-btn{
+  width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;
+  border:1px solid #dfe7df;border-radius:50%;background:#f5f7f2;
+  color:#31533f;font-size:27px;line-height:1;font-weight:500;
+  cursor:pointer;transition:background .15s,border-color .15s,transform .15s;
+}
+#scannerModal .scanner-close-btn:hover{
+  background:#e8f1e8;border-color:#b9d0bd;transform:scale(1.04);
+}
+#scannerModal .scanner-close-btn:focus-visible{
+  outline:3px solid #8db99b;outline-offset:2px;
+}
+.toast.success{
+  background:#16734d;color:#fff;border:1px solid #75bb91;
+  padding:14px 18px;border-radius:13px;font-size:12px;
+  font-weight:850;line-height:1.5;max-width:min(460px,92vw);
+  box-shadow:0 12px 30px rgba(15,75,48,.28);
+}
 </style>
   <link rel="stylesheet" href="./genbi-ui.css?v=20261208">
 <link rel="stylesheet" href="./genbi-refresh.css?v=20261213">
@@ -405,8 +425,8 @@ body{background:#f2f6f8;color:#1d3550}
 </nav>
 </main>
 <div class="gate" id="gate"><div class="gate-card"><div class="gate-logo">G</div><div class="eyebrow">LOGIN AKUN KELOMPOK</div><h2 id="gateTitle">Masuk sebagai satu tim</h2><p id="gateSub">Masukkan kode akun kelompok dari fasilitator. Satu kode hanya dapat diklaim pada satu perangkat/browser.</p><form id="teamLogin"><div class="field"><label for="teamCode">KODE KELOMPOK</label><input id="teamCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Masukkan 8 karakter" required minlength="8" maxlength="8"></div><button type="submit" class="btn" id="loginBtn" style="width:100%;padding:13px">Masuk ke akun kelompok →</button></form><div class="error" id="gateError"></div><div class="note">Setelah login, gunakan perangkat yang sama untuk scan QR kehadiran dan QR setiap pos. Simpan kode kelompok dengan baik. Jika perangkat berganti, minta fasilitator reset akun kelompok.</div></div></div>
-<div class="modal hidden" id="scannerModal"><div class="modal-card"><div class="modal-head"><div><div class="eyebrow">GENBI QR SCANNER</div><h2 id="scannerTitle">Scan QR kehadiran / game</h2></div><button type="button" class="btn secondary" id="closeScanner">Tutup</button></div><div class="reader" id="qr-reader"></div><p class="small" id="scannerHint">Arahkan kamera ke QR yang ditampilkan fasilitator.</p></div></div>
-<div class="toast hidden" id="toast"></div>
+<div class="modal hidden" id="scannerModal"><div class="modal-card"><div class="modal-head"><div><div class="eyebrow">GENBI QR SCANNER</div><h2 id="scannerTitle">Scan QR kehadiran / game</h2></div><button type="button" class="scanner-close-btn" id="closeScanner" aria-label="Batalkan pemindaian" title="Batalkan scan">×</button></div><div class="reader" id="qr-reader"></div><p class="small" id="scannerHint">Arahkan kamera ke QR yang ditampilkan fasilitator.</p></div></div>
+<div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 <script>
 (function(){
 'use strict';
@@ -469,10 +489,10 @@ let cbprPuzzleState=null;
 let econMatchState=null;
 
 
-let db=null,account=null,userId=null,scoreChannel=null,scanner=null,gameContext=null,attendanceChecked=false,pendingUrl=null,currentTab='home',cbprRoundPollTimer=null,cbprRoundPollBusy=false;
+let db=null,account=null,userId=null,scoreChannel=null,scanner=null,scannerRunId=0,gameContext=null,attendanceChecked=false,pendingUrl=null,currentTab='home',cbprRoundPollTimer=null,cbprRoundPollBusy=false;
 const $=id=>document.getElementById(id);
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function toast(msg){const n=$('toast');n.textContent=msg;n.classList.remove('hidden');clearTimeout(toast.timer);toast.timer=setTimeout(()=>n.classList.add('hidden'),2800);}
+function toast(msg,type='info'){const n=$('toast');n.textContent=msg;n.classList.remove('success');if(type==='success')n.classList.add('success');n.setAttribute('role','status');n.setAttribute('aria-live','polite');n.classList.remove('hidden');clearTimeout(toast.timer);toast.timer=setTimeout(()=>n.classList.add('hidden'),type==='success'?4200:2800);}
 function setStatus(msg){$('sync').textContent=msg;}
 function showGateError(msg){$('gateError').textContent=msg;$('gateError').style.display='block';}
 function showGate(){ $('gate').classList.remove('hidden');$('appView').classList.add('hidden');$('scanBtn').disabled=true; }
@@ -559,7 +579,10 @@ async function handleScannedUrl(value){
  if(scan.type==='attendance'){
   const {data,error}=await db.rpc('participant_check_in',{p_token:scan.token});
   if(error)throw error;
-  cleanUrl();await loadScoreboard();toast('Kehadiran '+data.team_name+' berhasil tercatat.');return;
+  cleanUrl();
+  toast('✓ Absensi berhasil tercatat'+(data?.team_name?' untuk '+data.team_name:'')+'.','success');
+  try{await loadScoreboard();}catch(refreshError){setStatus('Absensi tersimpan · pembaruan skor tertunda');}
+  return;
  }
  if(scan.type==='station'){
   const {data:joined,error}=await db.rpc('participant_join_station',{p_station_id:scan.stationId,p_access_token:scan.token});
@@ -1261,14 +1284,17 @@ async function submitAnswer(answer,button){
  }catch(e){if(button)button.disabled=false;toast(e.message||'Jawaban gagal dikirim.');}
 }
 async function startScanner(purpose='game'){
+ const runId=++scannerRunId;
  const payment=purpose==='payment';
  $('scannerTitle').textContent=payment?'Scan QR merchant Thailand':'Scan QR kehadiran / game';
  $('scannerHint').textContent=payment?'Arahkan kamera ke QR Thai QR / PromptPay yang tampil pada layar fasilitator. Setelah terbaca, lanjutkan konfirmasi nominal baht dan nilai rupiah.':'Arahkan kamera ke QR yang ditampilkan fasilitator. Jika kamera tidak bisa dibuka, izinkan akses kamera browser atau gunakan kamera perangkat.';
  $('scannerModal').classList.remove('hidden');
  if(!window.Html5Qrcode){toast('Library kamera gagal dimuat. Gunakan kamera perangkat untuk memindai QR yang tampil di layar fasilitator.');return;}
+ const activeScanner=new Html5Qrcode('qr-reader');
+ scanner=activeScanner;
  try{
-  scanner=new Html5Qrcode('qr-reader');
-  await scanner.start({facingMode:'environment'},{fps:10,qrbox:{width:230,height:230}},async decoded=>{
+  await activeScanner.start({facingMode:'environment'},{fps:10,qrbox:{width:230,height:230}},async decoded=>{
+   if(runId!==scannerRunId)return;
    await stopScanner();
    try{
     const parsed=parseScanUrl(decoded);
@@ -1276,10 +1302,22 @@ async function startScanner(purpose='game'){
     await handleScannedUrl(decoded);
    }catch(e){toast(e.message||'QR tidak dapat diproses.');}
   });
- }catch(e){toast('Kamera tidak dapat dibuka. Periksa izin kamera browser.');}
+  if(runId!==scannerRunId){
+   try{if(activeScanner.isScanning)await activeScanner.stop();await activeScanner.clear();}catch(_){}
+   return;
+  }
+ }catch(e){
+  if(runId!==scannerRunId)return;
+  if(scanner===activeScanner)scanner=null;
+  try{await activeScanner.clear();}catch(_){}
+  toast('Kamera tidak dapat dibuka. Periksa izin kamera browser.');
+ }
 }
 async function stopScanner(){
- if(scanner){try{if(scanner.isScanning)await scanner.stop();await scanner.clear();}catch(_){}scanner=null;}
+ ++scannerRunId;
+ const activeScanner=scanner;
+ scanner=null;
+ if(activeScanner){try{if(activeScanner.isScanning)await activeScanner.stop();await activeScanner.clear();}catch(_){}}
  $('scannerModal').classList.add('hidden');
  $('scannerTitle').textContent='Scan QR kehadiran / game';
  $('scannerHint').textContent='Arahkan kamera ke QR yang ditampilkan fasilitator.';
